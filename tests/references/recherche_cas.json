@@ -1886,8 +1886,8 @@
   ]
  },
  "reel": {
-  "documents": 844,
-  "vocabulaire": 5841,
+  "documents": 846,
+  "vocabulaire": 5885,
   "requetes": [
    [
     "seasons",
@@ -5632,6 +5632,284 @@
     ]
    ],
    [
+    "synthèse d’ouverture",
+    [
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 2,
+      "score": 69,
+      "mots": [
+       "ouverture",
+       "synthese",
+       "synthesis"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_synthese_ouverture",
+      "n": 2,
+      "score": 67,
+      "mots": [
+       "ouverture",
+       "synthese",
+       "synthesis"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_light_gathering_power",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "ouverture"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "antikythera",
+      "n": 1,
+      "score": 5,
+      "mots": [
+       "ouverte"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "fistangle",
+      "n": 1,
+      "score": 5,
+      "mots": [
+       "ouverte"
+      ]
+     }
+    ]
+   ],
+   [
+    "aperture synthesis",
+    [
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 2,
+      "score": 78,
+      "mots": [
+       "aperture",
+       "aperturesynthesis",
+       "synthese",
+       "synthesis"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_synthese_ouverture",
+      "n": 2,
+      "score": 67,
+      "mots": [
+       "aperture",
+       "synthese",
+       "synthesis"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_light_gathering_power",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "aperture"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "telescope10",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "aperture"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "gasdensity",
+      "n": 1,
+      "score": 5,
+      "mots": [
+       "perturb"
+      ]
+     }
+    ]
+   ],
+   [
+    "interférométrie radio",
+    [
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 2,
+      "score": 69,
+      "mots": [
+       "interferometrie",
+       "interferometry",
+       "radio"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_synthese_ouverture",
+      "n": 2,
+      "score": 40,
+      "mots": [
+       "interferometrie",
+       "interferometry",
+       "radio",
+       "radiotelescope"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "interferometry",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "interferometer",
+       "interferometre",
+       "interferometrie",
+       "interferometry"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "solar_radioactivity1",
+      "n": 1,
+      "score": 26,
+      "mots": [
+       "radioactivite",
+       "radioactivity"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "solar_radioactivity2",
+      "n": 1,
+      "score": 25,
+      "mots": [
+       "radioactivite",
+       "radioactivity",
+       "radiometric",
+       "radiometrique"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_wdmassradius",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "radii"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_galaxies_galaxytyperatio",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "ratio"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "stellarprops_slide3",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "ratio",
+       "ratios"
+      ]
+     }
+    ]
+   ],
+   [
+    "dirty beam",
+    [
+     {
+      "g": "fiche",
+      "id": "telescopes_synthese_ouverture",
+      "n": 2,
+      "score": 40,
+      "mots": [
+       "beam",
+       "dirty"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "beam",
+       "dirty"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_beamandlenses",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "beam"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_mirror",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "beau"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_extrasolarplanets_fireflies",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "beam"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_pulsars",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "beams"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "stellarevolution_pulsars",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "beam"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_jupiterformation",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "became"
+      ]
+     }
+    ]
+   ],
+   [
     "telescope",
     [
      {
@@ -6388,6 +6666,15 @@
      },
      {
       "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "scale"
+      ]
+     },
+     {
+      "g": "animation",
       "id": "balloon",
       "n": 1,
       "score": 10,
@@ -6420,15 +6707,6 @@
       "score": 10,
       "mots": [
        "scale"
-      ]
-     },
-     {
-      "g": "question",
-      "id": "ca_cosmology_hdage",
-      "n": 1,
-      "score": 10,
-      "mots": [
-       "scales"
       ]
      }
     ]
@@ -6492,7 +6770,7 @@
      },
      {
       "g": "animation",
-      "id": "gravityorbits",
+      "id": "aperturesynthesis",
       "n": 1,
       "score": 10,
       "mots": [
@@ -6501,7 +6779,7 @@
      },
      {
       "g": "animation",
-      "id": "impactcrater",
+      "id": "gravityorbits",
       "n": 1,
       "score": 10,
       "mots": [

@@ -2,7 +2,7 @@
 
 *Français, puis [English](#english).*
 
-## 0.11.0 — en préparation — Pluies de météores
+## 0.11.0 — en préparation — Pluies de météores, synthèse d’ouverture
 
 Jumeau du calculateur de Coupole 0.13.0 (mêmes données, mêmes nuits ; références communes
 `tests/references/td_meteores_reference.json` et `td_meteores_sage.json`) :
@@ -24,6 +24,22 @@ Jumeau du calculateur de Coupole 0.13.0 (mêmes données, mêmes nuits ; référ
   milieu des doigts ; auparavant seuls les boutons + et − et la molette marchaient.
 - **Molette** : zoom autour du point visé par la souris ; sur un pavé tactile, petits défilements cumulés (un niveau
   par cran) au lieu de sauter plusieurs niveaux d'un geste ; pincement du pavé tactile pris en compte.
+
+### Synthèse d'ouverture (116 animations)
+
+- **Synthèse d'ouverture (interférométrie radio)** (Télescopes), jumelle de la 116ᵉ animation de Coupole 0.13.0
+  (mêmes valeurs au caractère près), d'après les simulateurs de synthèse d'ouverture montrés en cours de
+  radioastronomie (dont APSYNSIM, I. Martí-Vidal, GPL v3 ; code propre, FFT écrite ici). Six panneaux : le réseau
+  (antennes à glisser, double-clic pour en ajouter ou en retirer), le plan (u, v) en kλ (lancez la lecture : la Terre
+  tourne et chaque point s'étire en arc d'ellipse), le dirty beam, le ciel (modèles synthétiques : point, couple,
+  disque, gaussienne, radiogalaxie façon Cygnus A, nébuleuse), la dirty image et l'image restaurée par CLEAN ;
+  réseaux à 2 et 3 antennes (ceux du cours), ligne, anneau, hasard, Y façon VLA (D, C, B, A) ; pondérations
+  naturelle, uniforme et robuste ; lobe primaire. Second montage : **l'optique de Fourier** (garder le centre ou
+  l'extérieur du plan, franges d'un point cliqué).
+- **Fiche « La synthèse d'ouverture »** (module Télescopes) : texte de cours à trois niveaux, nombres vérifiés par
+  SageMath.
+- Tests : `tests/unit/synthese.test.ts` (références du bureau `synthese_reference.json`, produites par
+  `outils/references_synthese.py`, et SageMath `synthese_sage.json`).
 
 ## 0.10.0 — 2026-11-25 — Planificateur de parallaxe
 
@@ -488,7 +504,7 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## English
 
-### 0.11.0 — in preparation — Meteor showers
+### 0.11.0 — in preparation — Meteor showers, aperture synthesis
 
 Twin of Coupole 0.13.0's calculator (same data, same nights; shared references):
 
@@ -508,6 +524,18 @@ Twin of Coupole 0.13.0's calculator (same data, same nights; shared references):
   midpoint; before, only the + and − buttons and the mouse wheel worked.
 - **Mouse wheel**: zooms around the point under the cursor; on a touchpad, small scrolls add up (one level per notch)
   instead of jumping several levels in one gesture; touchpad pinch handled.
+
+#### Aperture synthesis (116 animations)
+
+- **Aperture synthesis (radio interferometry)** (Telescopes), twin of Coupole 0.13.0's 116th animation (same values
+  to the character), after the aperture synthesis simulators shown in radio astronomy lectures (including APSYNSIM,
+  I. Martí-Vidal, GPL v3; own code, FFT written here). Six panels: the array (drag antennas, double-click to add or
+  remove one), the (u, v) plane in kλ (press play: the Earth turns and each point stretches into an arc of an
+  ellipse), the dirty beam, the sky (synthetic models: point, pair, disc, Gaussian, Cygnus A-like radio galaxy,
+  nebula), the dirty image and the image restored by CLEAN; arrays of 2 and 3 antennas (those of the lecture), line,
+  ring, random, VLA-like Y (D, C, B, A); natural, uniform and robust weighting; primary beam. Second set-up: **Fourier
+  optics** (keep the centre or the outside of the plane, fringes of a clicked point).
+- **Outline "Aperture synthesis"** (Telescopes module): a three-level course text, numbers checked with SageMath.
 
 ### 0.10.0 — 2026-11-25 — Parallax planner
 

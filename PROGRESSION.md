@@ -866,3 +866,13 @@ Piège : une méthode `vue` masque `Animation.vue` (vues 3D) → `vue_dessus`.
   radiants et ZHR toute l'année, trois nuits à 0,02°, campagne), e2e « Pluies de météores » (3 formats).
 - [x] Piège : un grand tableau dans un panneau d'onglets débordait sur téléphone (page à 990 px) → `min-width: 0` sur
   les panneaux de `.td-resultats` ; styles d'onglets copiés de classe.css (non chargée hors modules).
+
+## 01/12/2026 — Synthèse d'ouverture (116 animations ; dans l'entrée 0.11.0, non publiée)
+- [x] `src/calc/synthese.ts` (FFT radix 2 écrite ici, Park-Miller, mêmes arrondis floor(x + ½)) et
+  `src/anim/animations/synthese.ts` : jumeaux de Coupole 0.13.0 (valeurs identiques au caractère près, FR et EN ;
+  images par canevas hors écran, absentes des tests unitaires). Textes, catalogue, références (`exporter_coupole.py`,
+  `references_animations.py`), modules (ANIMATIONS_AJOUTEES : telescopes) et recherche (cas de Coupole recopiés,
+  fiche `telescopes_synthese_ouverture`) ; « Ce qu'il faut voir » ; comptes 116 ; NOTICE, CHANGELOG, README.
+- [x] `outils/references_synthese.py` → `tests/references/synthese_reference.json` (9 cas : mesures, grille, lobe,
+  pixels du dirty beam et de la dirty image, CLEAN ; modèles ; optique de Fourier) et `synthese_sage.json` ;
+  `tests/unit/synthese.test.ts` (17 tests).

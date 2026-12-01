@@ -57,6 +57,21 @@ Constantes et données / constants and data:
   - schéma d'intégration : H. Yoshida, « Construction of higher order symplectic integrators », Phys. Lett. A 150
     (1990) 262-268 ; vérification indépendante sous SageMath (DOP853 de SciPy).
 
+Synthèse d'ouverture (0.11.0) / Aperture synthesis (src/calc/synthese.ts, src/anim/animations/synthese.ts)
+-------------------------------------------------------------------------------------------------------------
+Jumelle de l'animation de Coupole 0.13.0, propre à Coupole (pas dans ClassAction), inspirée des simulateurs de synthèse
+d'ouverture utilisés dans les cours de radioastronomie, en particulier APSYNSIM (« Aperture Synthesis Simulator »,
+I. Martí-Vidal, licence GPL v3, https://launchpad.net/apsynsim ; arXiv:1706.00936) : aucune ligne de code, aucun
+dessin, texte ni image n'en est repris ; code, dessins, textes et modèles de ciel (synthétiques) propres ; FFT écrite
+ici / twin of Coupole's own animation, inspired by APSYNSIM (GPL v3); nothing copied from it.
+Formules et valeurs vérifiées par SageMath (outils/verif_anim/synthese_verif.sage de Coupole) / checked with SageMath :
+  - coordonnées (u, v), ellipse de la super-synthèse : A. R. Thompson, J. M. Moran et G. W. Swenson Jr.,
+    Interferometry and Synthesis in Radio Astronomy, 3e éd., Springer (2017, accès libre) ;
+  - CLEAN : J. A. Högbom, Astronomy and Astrophysics Supplement 15, 417 (1974) ; pondération robuste : D. S. Briggs,
+    thèse, New Mexico Institute of Mining and Technology (1995) ;
+  - réseaux en Y « façon VLA » (stylisés) : plus grandes distances entre antennes des configurations D, C, B et A
+    (1,03, 3,4, 11,1 et 36,4 km), antennes de 25 m (NRAO, VLA Observational Status Summary).
+
 Animations de cours de la 0.10.0 / Course animations of 0.10.0 (src/calc/diagramme_ae.ts, assistance.ts, cratere.ts,
 libration.ts, precession.ts, resonances.ts, roche.ts ; src/anim/animations/ mêmes noms)
 ---------------------------------------------------------------------------------------------------------------------

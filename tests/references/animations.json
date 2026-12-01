@@ -2257,6 +2257,1100 @@ true
 },
 "lecture_au_depart": false
 },
+"aperturesynthesis": {
+"animee": true,
+"changements": [
+[
+"montage",
+"fourier"
+],
+[
+"reseau",
+"y_a"
+],
+[
+"modele",
+"nebuleuse"
+],
+[
+"lat",
+21.2
+],
+[
+"dec",
+65.7
+],
+[
+"h0",
+-3.16
+],
+[
+"h1",
+9.02
+],
+[
+"lambda",
+1.0
+],
+[
+"champ",
+21.0
+],
+[
+"diametre",
+1.6
+],
+[
+"ponderation",
+"robuste"
+],
+[
+"robuste",
+-1.2
+],
+[
+"primaire",
+true
+],
+[
+"clean",
+true
+],
+[
+"niter",
+219.0
+],
+[
+"masque",
+"exterieur"
+],
+[
+"rayon",
+29.0
+],
+[
+"fu",
+16.0
+],
+[
+"fv",
+4.0
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"Antennas; baselines N(N − 1)/2",
+"3; 3"
+],
+[
+"Baselines on the ground, from Bₘᵢₙ to Bₘₐₓ",
+"500 m to 1.12 km"
+],
+[
+"Resolution λ / Bₘₐₓ",
+"18″"
+],
+[
+"Largest scale seen λ / Bₘᵢₙ",
+"41″"
+],
+[
+"Field: primary beam 1.03 λ / D",
+"14′"
+],
+[
+"Measured (u, v) points",
+"486 (2 × 3 baselines × 81 times)"
+],
+[
+"(u, v) plane covered up to Bₘₐₓ / λ",
+"45.4 %"
+],
+[
+"Main lobe (full width at half maximum)",
+"13″"
+],
+[
+"Strongest sidelobe",
+"42 %"
+],
+[
+"Hour angle",
+"from −4.0 to 4.0 h (8.0 h)"
+]
+]
+],
+[
+"pas",
+[
+[
+"Antennas; baselines N(N − 1)/2",
+"3; 3"
+],
+[
+"Baselines on the ground, from Bₘᵢₙ to Bₘₐₓ",
+"500 m to 1.12 km"
+],
+[
+"Resolution λ / Bₘₐₓ",
+"18″"
+],
+[
+"Largest scale seen λ / Bₘᵢₙ",
+"41″"
+],
+[
+"Field: primary beam 1.03 λ / D",
+"14′"
+],
+[
+"Measured (u, v) points",
+"102 (2 × 3 baselines × 17 times)"
+],
+[
+"(u, v) plane covered up to Bₘₐₓ / λ",
+"18.6 %"
+],
+[
+"Main lobe (full width at half maximum)",
+"14″"
+],
+[
+"Strongest sidelobe",
+"86 %"
+],
+[
+"Hour angle",
+"H = −2.3 h (from −4.0 to 4.0 h: the Earth turns)"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Components kept",
+"those beyond 29 cycles per field from the centre"
+],
+[
+"Widest fringes kept (period F / r)",
+"0.72″"
+],
+[
+"Image energy kept (Parseval)",
+"1.0 %"
+],
+[
+"Chosen point (fu; fv)",
+"(16; 4) and its mirror point"
+],
+[
+"Its fringes",
+"period 1.3″, lines at 76° from the horizontal"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"Components kept",
+"those beyond 29 cycles per field from the centre"
+],
+[
+"Widest fringes kept (period F / r)",
+"0.72″"
+],
+[
+"Image energy kept (Parseval)",
+"1.0 %"
+],
+[
+"Chosen point (fu; fv)",
+"(16; 4) and its mirror point"
+],
+[
+"Its fringes",
+"period 1.3″, lines at 76° from the horizontal"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Antennas; baselines N(N − 1)/2",
+"3; 3"
+],
+[
+"Baselines on the ground, from Bₘᵢₙ to Bₘₐₓ",
+"500 m to 1.12 km"
+],
+[
+"Resolution λ / Bₘₐₓ",
+"18″"
+],
+[
+"Largest scale seen λ / Bₘᵢₙ",
+"41″"
+],
+[
+"Field: primary beam 1.03 λ / D",
+"14′"
+],
+[
+"Measured (u, v) points",
+"486 (2 × 3 baselines × 81 times)"
+],
+[
+"(u, v) plane covered up to Bₘₐₓ / λ",
+"45.4 %"
+],
+[
+"Main lobe (full width at half maximum)",
+"13″"
+],
+[
+"Strongest sidelobe",
+"42 %"
+],
+[
+"Hour angle",
+"from −4.0 to 4.0 h (8.0 h)"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Animation speed, from 0.1 to 10 times the normal speed (logarithmic scale).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Speed",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "Aperture synthesis: an array of radio antennas, the (u, v) plane it measures and the images it makes from it. Fourier optics: an image broken down into fringe patterns, keeping the centre or the outside.",
+"cle": "montage",
+"defaut": "synthese",
+"options": [
+[
+"aperture synthesis (antenna array)",
+"synthese"
+],
+[
+"Fourier optics (image and fringes)",
+"fourier"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Layout of the antennas on the ground (km). Each pair of antennas is a baseline, which measures one point of the (u, v) plane and its mirror image. Antennas can then be moved with the mouse, added or removed.",
+"cle": "reseau",
+"defaut": "trois",
+"options": [
+[
+"2 antennas (one 1 km east–west baseline)",
+"deux"
+],
+[
+"3 antennas (1 km east–west, 0.5 km north–south)",
+"trois"
+],
+[
+"east–west line of 8 antennas",
+"ligne"
+],
+[
+"ring of 8 antennas (1 km radius)",
+"anneau"
+],
+[
+"12 random antennas (1 km disc)",
+"aleatoire"
+],
+[
+"VLA-like Y, D configuration (Bₘₐₓ = 1.03 km)",
+"y_d"
+],
+[
+"VLA-like Y, C configuration (Bₘₐₓ = 3.4 km)",
+"y_c"
+],
+[
+"VLA-like Y, B configuration (Bₘₐₓ = 11.1 km)",
+"y_b"
+],
+[
+"VLA-like Y, A configuration (Bₘₐₓ = 36.4 km)",
+"y_a"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Model of the observed sky (synthetic, 1 Jy in total), filling the image field: changing the field amounts to changing the size of the object.",
+"cle": "modele",
+"defaut": "point",
+"options": [
+[
+"point source",
+"point"
+],
+[
+"two point sources",
+"couple"
+],
+[
+"uniform disc",
+"disque"
+],
+[
+"Gaussian source",
+"gaussienne"
+],
+[
+"radio galaxy with two lobes and jets (Cygnus A-like)",
+"radiogalaxie"
+],
+[
+"extended nebula (arc and knots)",
+"nebuleuse"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Latitude of the site. Together with the declination, it decides the shape of the arcs that the Earth’s rotation makes the baselines trace, and the hours when the source is up.",
+"cle": "lat",
+"dec": 1,
+"defaut": 45.0,
+"libelle": "Latitude of the array",
+"log": false,
+"maxi": 90.0,
+"mini": -90.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 45.0
+},
+{
+"aide": "Near the pole (δ = 90°), the baselines turn in circles in the (u, v) plane; at the equator (δ = 0), the ellipses flatten into segments: an east–west line then only measures frequencies along u.",
+"cle": "dec",
+"dec": 1,
+"defaut": 45.0,
+"libelle": "Declination of the source δ",
+"log": false,
+"maxi": 90.0,
+"mini": -90.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 45.0
+},
+{
+"aide": "Start of the observation, in hours before (−) or after (+) the source crosses the meridian. H₁ ≤ H₀: a single measurement (a snapshot).",
+"cle": "h0",
+"dec": 2,
+"defaut": -4.0,
+"libelle": "Starting hour angle H₀",
+"log": false,
+"maxi": 12.0,
+"mini": -12.0,
+"type": "curseur",
+"unite": "h",
+"valeur": -4.0
+},
+{
+"aide": "End of the observation. The longer it lasts, the more the Earth turns and the longer the arcs in the (u, v) plane: this is Earth-rotation synthesis. Press play to watch the arcs being drawn.",
+"cle": "h1",
+"dec": 2,
+"defaut": 4.0,
+"libelle": "Ending hour angle H₁",
+"log": false,
+"maxi": 12.0,
+"mini": -12.0,
+"type": "curseur",
+"unite": "h",
+"valeur": 4.0
+},
+{
+"aide": "The (u, v) points are the baselines measured in wavelengths: halving λ doubles every frequency (scaling of the (u, v) plane) and gives twice the detail. 210 mm: the hydrogen line.",
+"cle": "lambda",
+"dec": 1,
+"defaut": 100.0,
+"libelle": "Wavelength λ",
+"log": true,
+"maxi": 3000.0,
+"mini": 0.3,
+"type": "curseur",
+"unite": "mm",
+"valeur": 100.0
+},
+{
+"aide": "Width of the image in arcseconds. The (u, v) grid has a spacing of 1/F: a wider field packs the grid more tightly, but the longest baselines eventually fall off the grid (details finer than a pixel).",
+"cle": "champ",
+"dec": 0,
+"defaut": 100.0,
+"libelle": "Image field F",
+"log": true,
+"maxi": 3000.0,
+"mini": 10.0,
+"type": "curseur",
+"unite": "″",
+"valeur": 100.0
+},
+{
+"aide": "Each antenna only sees a small patch of sky, its primary beam (full width at half maximum 1.03 λ / D): this is the field of the interferometer. 25 m as at the VLA.",
+"cle": "diametre",
+"dec": 1,
+"defaut": 25.0,
+"libelle": "Diameter of one antenna D",
+"log": true,
+"maxi": 100.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "m",
+"valeur": 25.0
+},
+{
+"aide": "Weight given to each cell of the (u, v) plane. Natural: as many as measurements (best sensitivity, wider beam, short baselines dominate). Uniform: one cell = one weight (sharper beam, more sidelobes). Robust (Briggs): in between.",
+"cle": "ponderation",
+"defaut": "naturelle",
+"options": [
+[
+"natural",
+"naturelle"
+],
+[
+"uniform",
+"uniforme"
+],
+[
+"robust (Briggs)",
+"robuste"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Robust weighting only: R = −2 is nearly uniform, R = +2 nearly natural.",
+"cle": "robuste",
+"dec": 1,
+"defaut": 0.0,
+"libelle": "Robust parameter R",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "",
+"valeur": 0.0
+},
+{
+"aide": "Multiplies the sky by the response of one antenna (Airy pattern of diameter D): what lies outside the primary beam disappears from the image. The dotted circle shows its full width at half maximum.",
+"cle": "primaire",
+"defaut": false,
+"libelle": "Primary beam",
+"type": "coche"
+},
+{
+"aide": "Högbom cleaning: find the brightest point of the dirty image, subtract a fraction (gain 0.1) of the dirty beam centred there, repeat; the removed components, smoothed by a clean beam, plus the residual give the restored image (last panel).",
+"cle": "clean",
+"defaut": false,
+"libelle": "CLEAN",
+"type": "coche"
+},
+{
+"aide": "Maximum number of components removed. Too few: sidelobes remain; too many: you clean the noise.",
+"cle": "niter",
+"dec": 0,
+"defaut": 200.0,
+"libelle": "CLEAN iterations",
+"log": false,
+"maxi": 500,
+"mini": 0.0,
+"type": "curseur",
+"unite": "",
+"valeur": 200.0
+},
+{
+"aide": "Keep the centre of the Fourier plane (wide fringes: large structures), the outside (tight fringes: the details) or everything (the image comes back exactly: the decomposition is unique).",
+"cle": "masque",
+"defaut": "centre",
+"options": [
+[
+"everything",
+"tout"
+],
+[
+"the centre (large structures)",
+"centre"
+],
+[
+"the outside (details)",
+"exterieur"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Cut-off frequency: r cycles across the width of the image, hence fringes of period F / r. Enlarge the circle: details appear little by little.",
+"cle": "rayon",
+"dec": 0,
+"defaut": 8.0,
+"libelle": "Mask radius r (cycles per field)",
+"log": false,
+"maxi": 63.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "",
+"valeur": 8.0
+},
+{
+"aide": "Horizontal frequency of the chosen point (cycles per field; a click in the Fourier plane sets it). A point moved horizontally away from the centre gives vertical fringes.",
+"cle": "fu",
+"dec": 0,
+"defaut": 4.0,
+"libelle": "Point of the plane: fu",
+"log": false,
+"maxi": 40.0,
+"mini": -40.0,
+"type": "curseur",
+"unite": "",
+"valeur": 4.0
+},
+{
+"aide": "Vertical frequency of the chosen point. The farther the point from the centre, the tighter the fringes; they are always perpendicular to the direction of the point.",
+"cle": "fv",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Point of the plane: fv",
+"log": false,
+"maxi": 40.0,
+"mini": -40.0,
+"type": "curseur",
+"unite": "",
+"valeur": 0.0
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"Antennes ; bases N(N − 1)/2",
+"3 ; 3"
+],
+[
+"Bases au sol, de Bₘᵢₙ à Bₘₐₓ",
+"500 m à 1,12 km"
+],
+[
+"Résolution λ / Bₘₐₓ",
+"18″"
+],
+[
+"Plus grande échelle vue λ / Bₘᵢₙ",
+"41″"
+],
+[
+"Champ : lobe primaire 1,03 λ / D",
+"14′"
+],
+[
+"Points (u, v) mesurés",
+"486 (2 × 3 bases × 81 instants)"
+],
+[
+"Plan (u, v) couvert jusqu’à Bₘₐₓ / λ",
+"45,4 %"
+],
+[
+"Lobe principal (largeur à mi-hauteur)",
+"13″"
+],
+[
+"Lobe secondaire le plus fort",
+"42 %"
+],
+[
+"Angle horaire",
+"de −4,0 à 4,0 h (8,0 h)"
+]
+]
+],
+[
+"pas",
+[
+[
+"Antennes ; bases N(N − 1)/2",
+"3 ; 3"
+],
+[
+"Bases au sol, de Bₘᵢₙ à Bₘₐₓ",
+"500 m à 1,12 km"
+],
+[
+"Résolution λ / Bₘₐₓ",
+"18″"
+],
+[
+"Plus grande échelle vue λ / Bₘᵢₙ",
+"41″"
+],
+[
+"Champ : lobe primaire 1,03 λ / D",
+"14′"
+],
+[
+"Points (u, v) mesurés",
+"102 (2 × 3 bases × 17 instants)"
+],
+[
+"Plan (u, v) couvert jusqu’à Bₘₐₓ / λ",
+"18,6 %"
+],
+[
+"Lobe principal (largeur à mi-hauteur)",
+"14″"
+],
+[
+"Lobe secondaire le plus fort",
+"86 %"
+],
+[
+"Angle horaire",
+"H = −2,3 h (de −4,0 à 4,0 h : la Terre tourne)"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Composantes gardées",
+"celles à plus de 29 cycles par champ du centre"
+],
+[
+"Franges les plus larges gardées (période F / r)",
+"0,72″"
+],
+[
+"Énergie de l’image gardée (Parseval)",
+"1,0 %"
+],
+[
+"Point choisi (fu ; fv)",
+"(16 ; 4) et son symétrique"
+],
+[
+"Ses franges",
+"période 1,3″, traits orientés à 76° de l’horizontale"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"Composantes gardées",
+"celles à plus de 29 cycles par champ du centre"
+],
+[
+"Franges les plus larges gardées (période F / r)",
+"0,72″"
+],
+[
+"Énergie de l’image gardée (Parseval)",
+"1,0 %"
+],
+[
+"Point choisi (fu ; fv)",
+"(16 ; 4) et son symétrique"
+],
+[
+"Ses franges",
+"période 1,3″, traits orientés à 76° de l’horizontale"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Antennes ; bases N(N − 1)/2",
+"3 ; 3"
+],
+[
+"Bases au sol, de Bₘᵢₙ à Bₘₐₓ",
+"500 m à 1,12 km"
+],
+[
+"Résolution λ / Bₘₐₓ",
+"18″"
+],
+[
+"Plus grande échelle vue λ / Bₘᵢₙ",
+"41″"
+],
+[
+"Champ : lobe primaire 1,03 λ / D",
+"14′"
+],
+[
+"Points (u, v) mesurés",
+"486 (2 × 3 bases × 81 instants)"
+],
+[
+"Plan (u, v) couvert jusqu’à Bₘₐₓ / λ",
+"45,4 %"
+],
+[
+"Lobe principal (largeur à mi-hauteur)",
+"13″"
+],
+[
+"Lobe secondaire le plus fort",
+"42 %"
+],
+[
+"Angle horaire",
+"de −4,0 à 4,0 h (8,0 h)"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Vitesse de l’animation, de 0,1 à 10 fois la vitesse normale (échelle logarithmique).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Vitesse",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "Synthèse d’ouverture : un réseau d’antennes radio, le plan (u, v) qu’il mesure et les images qu’il en tire. Optique de Fourier : une image décomposée en réseaux de franges, dont on garde le centre ou l’extérieur.",
+"cle": "montage",
+"defaut": "synthese",
+"options": [
+[
+"synthèse d’ouverture (réseau d’antennes)",
+"synthese"
+],
+[
+"optique de Fourier (image et franges)",
+"fourier"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Disposition des antennes au sol (km). Chaque couple d’antennes est une ligne de base, qui mesure un point du plan (u, v) et son symétrique. On peut ensuite déplacer les antennes à la souris, en ajouter ou en retirer.",
+"cle": "reseau",
+"defaut": "trois",
+"options": [
+[
+"2 antennes (une base de 1 km est-ouest)",
+"deux"
+],
+[
+"3 antennes (1 km est-ouest, 0,5 km nord-sud)",
+"trois"
+],
+[
+"ligne est-ouest de 8 antennes",
+"ligne"
+],
+[
+"anneau de 8 antennes (1 km de rayon)",
+"anneau"
+],
+[
+"12 antennes au hasard (disque de 1 km)",
+"aleatoire"
+],
+[
+"Y façon VLA, configuration D (Bₘₐₓ = 1,03 km)",
+"y_d"
+],
+[
+"Y façon VLA, configuration C (Bₘₐₓ = 3,4 km)",
+"y_c"
+],
+[
+"Y façon VLA, configuration B (Bₘₐₓ = 11,1 km)",
+"y_b"
+],
+[
+"Y façon VLA, configuration A (Bₘₐₓ = 36,4 km)",
+"y_a"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Modèle du ciel observé (synthétique, 1 Jy au total), qui remplit le champ de l’image : changer le champ revient à changer la taille de l’objet.",
+"cle": "modele",
+"defaut": "point",
+"options": [
+[
+"source ponctuelle",
+"point"
+],
+[
+"deux sources ponctuelles",
+"couple"
+],
+[
+"disque uniforme",
+"disque"
+],
+[
+"source gaussienne",
+"gaussienne"
+],
+[
+"radiogalaxie à deux lobes et jets (façon Cygnus A)",
+"radiogalaxie"
+],
+[
+"nébuleuse étendue (arc et nodules)",
+"nebuleuse"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Latitude du site. Avec la déclinaison, elle décide de la forme des arcs que la rotation de la Terre fait décrire aux bases, et des heures où la source est levée.",
+"cle": "lat",
+"dec": 1,
+"defaut": 45.0,
+"libelle": "Latitude du réseau",
+"log": false,
+"maxi": 90.0,
+"mini": -90.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 45.0
+},
+{
+"aide": "Près du pôle (δ = 90°), les bases tournent en cercles dans le plan (u, v) ; à l’équateur (δ = 0), les ellipses s’aplatissent en segments : une ligne est-ouest ne mesure plus que des fréquences selon u.",
+"cle": "dec",
+"dec": 1,
+"defaut": 45.0,
+"libelle": "Déclinaison de la source δ",
+"log": false,
+"maxi": 90.0,
+"mini": -90.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 45.0
+},
+{
+"aide": "Début de l’observation, en heures avant (−) ou après (+) le passage de la source au méridien. H₁ ≤ H₀ : une seule mesure (un instantané).",
+"cle": "h0",
+"dec": 2,
+"defaut": -4.0,
+"libelle": "Angle horaire du début H₀",
+"log": false,
+"maxi": 12.0,
+"mini": -12.0,
+"type": "curseur",
+"unite": "h",
+"valeur": -4.0
+},
+{
+"aide": "Fin de l’observation. Plus elle dure, plus la Terre tourne et plus les arcs s’allongent dans le plan (u, v) : c’est la super-synthèse. Lancez la lecture pour voir les arcs se dessiner.",
+"cle": "h1",
+"dec": 2,
+"defaut": 4.0,
+"libelle": "Angle horaire de fin H₁",
+"log": false,
+"maxi": 12.0,
+"mini": -12.0,
+"type": "curseur",
+"unite": "h",
+"valeur": 4.0
+},
+{
+"aide": "Les points (u, v) sont les bases mesurées en longueurs d’onde : diviser λ par deux double toutes les fréquences (homothétie du plan (u, v)) et donne deux fois plus de détails. 210 mm : raie de l’hydrogène.",
+"cle": "lambda",
+"dec": 1,
+"defaut": 100.0,
+"libelle": "Longueur d’onde λ",
+"log": true,
+"maxi": 3000.0,
+"mini": 0.3,
+"type": "curseur",
+"unite": "mm",
+"valeur": 100.0
+},
+{
+"aide": "Largeur de l’image en secondes d’arc. La grille (u, v) a un pas de 1/F : un champ plus large resserre la grille, mais les bases les plus longues finissent par tomber hors de la grille (détails plus fins qu’un pixel).",
+"cle": "champ",
+"dec": 0,
+"defaut": 100.0,
+"libelle": "Champ de l’image F",
+"log": true,
+"maxi": 3000.0,
+"mini": 10.0,
+"type": "curseur",
+"unite": "″",
+"valeur": 100.0
+},
+{
+"aide": "Chaque antenne ne voit qu’un petit morceau du ciel, son lobe primaire (largeur à mi-hauteur 1,03 λ / D) : c’est le champ de l’interféromètre. 25 m comme au VLA.",
+"cle": "diametre",
+"dec": 1,
+"defaut": 25.0,
+"libelle": "Diamètre d’une antenne D",
+"log": true,
+"maxi": 100.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "m",
+"valeur": 25.0
+},
+{
+"aide": "Poids donné à chaque case du plan (u, v). Naturelle : autant que de mesures (meilleure sensibilité, lobe plus large, les bases courtes dominent). Uniforme : une case = un poids (lobe plus fin, plus de lobes secondaires). Robuste (Briggs) : entre les deux.",
+"cle": "ponderation",
+"defaut": "naturelle",
+"options": [
+[
+"naturelle",
+"naturelle"
+],
+[
+"uniforme",
+"uniforme"
+],
+[
+"robuste (Briggs)",
+"robuste"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Pondération robuste seulement : R = −2 donne presque l’uniforme, R = +2 presque la naturelle.",
+"cle": "robuste",
+"dec": 1,
+"defaut": 0.0,
+"libelle": "Paramètre robuste R",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "",
+"valeur": 0.0
+},
+{
+"aide": "Multiplie le ciel par la réponse d’une antenne (tache d’Airy de diamètre D) : ce qui sort du lobe primaire disparaît de l’image. Le cercle pointillé en montre la largeur à mi-hauteur.",
+"cle": "primaire",
+"defaut": false,
+"libelle": "Lobe primaire",
+"type": "coche"
+},
+{
+"aide": "Nettoyage de Högbom : on cherche le point le plus brillant de l’image sale, on retire une fraction (gain 0,1) du dirty beam centrée là, on recommence ; les composantes retirées, lissées par un faisceau propre, plus le résidu donnent l’image restaurée (dernier panneau).",
+"cle": "clean",
+"defaut": false,
+"libelle": "CLEAN",
+"type": "coche"
+},
+{
+"aide": "Nombre de composantes retirées au plus. Trop peu : il reste des lobes secondaires ; trop : on nettoie le bruit.",
+"cle": "niter",
+"dec": 0,
+"defaut": 200.0,
+"libelle": "Itérations de CLEAN",
+"log": false,
+"maxi": 500,
+"mini": 0.0,
+"type": "curseur",
+"unite": "",
+"valeur": 200.0
+},
+{
+"aide": "Garder le centre du plan de Fourier (les franges larges : les grandes structures), l’extérieur (les franges serrées : les détails) ou tout (l’image revient exactement : la décomposition est unique).",
+"cle": "masque",
+"defaut": "centre",
+"options": [
+[
+"tout",
+"tout"
+],
+[
+"le centre (grandes structures)",
+"centre"
+],
+[
+"l’extérieur (détails)",
+"exterieur"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Fréquence limite : r cycles sur la largeur de l’image, donc des franges de période F / r. Agrandissez le cercle : les détails apparaissent peu à peu.",
+"cle": "rayon",
+"dec": 0,
+"defaut": 8.0,
+"libelle": "Rayon du masque r (cycles par champ)",
+"log": false,
+"maxi": 63.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "",
+"valeur": 8.0
+},
+{
+"aide": "Fréquence horizontale du point choisi (cycles par champ ; un clic dans le plan de Fourier la règle). Un point écarté horizontalement du centre donne des franges verticales.",
+"cle": "fu",
+"dec": 0,
+"defaut": 4.0,
+"libelle": "Point du plan : fu",
+"log": false,
+"maxi": 40.0,
+"mini": -40.0,
+"type": "curseur",
+"unite": "",
+"valeur": 4.0
+},
+{
+"aide": "Fréquence verticale du point choisi. Plus le point est loin du centre, plus les franges sont serrées ; elles sont toujours perpendiculaires à la direction du point.",
+"cle": "fv",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Point du plan : fv",
+"log": false,
+"maxi": 40.0,
+"mini": -40.0,
+"type": "curseur",
+"unite": "",
+"valeur": 0.0
+}
+]
+},
+"lecture_au_depart": false
+},
 "balloon": {
 "animee": true,
 "changements": [
