@@ -121,6 +121,20 @@ test('schéma : molette, pincement aux doigts et « gesturechange » de Safari c
   await expect(curseur).toHaveValue('40');
 });
 
+/** Open-Meteo simulé (réponses réelles enregistrées par Coupole) : jamais de réseau ; rend les adresses demandées. */
+async function meteoSimulee(page: import('@playwright/test').Page): Promise<string[]> {
+  const rep = JSON.parse(readFileSync(new URL('../references/td_meteo_reponses.json', import.meta.url), 'utf-8')) as Record<string, unknown>;
+  const urls: string[] = [];
+  await page.route(/https:\/\/(ensemble-api|archive-api)\.open-meteo\.com\/.*|https:\/\/api\.open-meteo\.com\/v1\/forecast.*/, (r) => {
+    const u = r.request().url();
+    urls.push(u);
+    const t = u.includes('ensemble-api') ? 'ensemble' : u.includes('archive-api') ? 'archive' : 'prevision';
+    return r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' },
+      body: JSON.stringify(rep['paris_' + t]) });
+  });
+  return urls;
+}
+
 test.describe('Planificateur de parallaxe', () => {
   test.use({ serviceWorkers: 'block' });
   test('ISS : CelesTrak en panne → ARISS ; créneaux, ciel, détail, agenda ; Lune', async ({ page }, info) => {
@@ -135,10 +149,12 @@ test.describe('Planificateur de parallaxe', () => {
       ariss++;
       return r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'text/plain' }, body: 'ISS (ZARYA)\n' + ref.tle.join('\n') + '\n' });
     });
+    const meteo = await meteoSimulee(page);
     await page.goto('./#/');
     await page.evaluate(() => localStorage.clear());
     await page.goto('./#/td/planif');
     await page.getByRole('button', { name: /^(Exemple|Example)$/ }).click();
+    await expect(page.locator('#pl-meteo')).toBeChecked();
     await page.locator('#pl-debut').fill('2026-11-25');
     await page.locator('#pl-jours').fill('7');
     await page.getByRole('button', { name: /^(Chercher|Search)$/ }).click();
@@ -157,6 +173,10 @@ test.describe('Planificateur de parallaxe', () => {
     await page.getByRole('button', { name: /^(Chercher|Search)$/ }).click();
     await expect(page.locator('.pl-tableau tbody tr').first()).toContainText('Δφ');
     expect(await page.locator('.pl-tableau tbody tr').count()).toBeGreaterThan(5);
+    // météo des deux lieux : colonne, état ; au plus une requête par lieu et par type (jamais une par créneau)
+    await expect(page.locator('.pl-tableau thead')).toContainText(/Météo|Weather/);
+    await expect(page.locator('.td-etat')).toContainText(/météo|weather/i);
+    expect(meteo.length).toBeLessThanOrEqual(6);
     if (info.project.name.startsWith('chromium')) await page.screenshot({ path: info.outputPath('planif_lune.png'), fullPage: true });
     // tendance de l'ISS sur 60 jours : heures indicatives « ± n min », classement par date
     await page.locator('#pl-cible').selectOption('iss');
@@ -177,6 +197,7 @@ test.describe('Pluies de météores', () => {
     page.on('console', (m) => {
       if (m.type() === 'error' && !/Refused to apply a stylesheet/i.test(m.text())) erreurs.push(m.text());
     });
+    const meteo = await meteoSimulee(page);
     await page.goto('./#/');
     await page.evaluate(() => localStorage.clear());
     await page.goto('./#/td');
@@ -199,6 +220,8 @@ test.describe('Pluies de météores', () => {
     await page.locator('#mt-pluie').selectOption('');
     await page.getByRole('button', { name: /^(Calculer|Compute)$/ }).click();
     await expect(page.locator('#panneau-mt-nuit .td-detail')).toContainText(/452 météores attendus|452 meteors expected/);
+    await expect(page.locator('#panneau-mt-nuit .td-detail')).toContainText(/Météo de la nuit noire|Weather during full darkness/);
+    expect(meteo.length).toBeLessThanOrEqual(4);
     await page.locator('#onglet-mt-campagne').click();
     await page.locator('#mt-du').fill('2026-12-10');
     await page.locator('#mt-au').fill('2026-12-16');

@@ -61,7 +61,7 @@ const CSP = [
   "img-src 'self' data: blob: https://tile.openstreetmap.org",
   "font-src 'self'",
   // CelesTrak seulement : TLE de l'ISS du calculateur de TD (source libre, sans compte, CORS ouvert)
-  "connect-src 'self' https://celestrak.org https://live.ariss.org https://nominatim.openstreetmap.org https://api.open-meteo.com",
+  "connect-src 'self' https://celestrak.org https://live.ariss.org https://nominatim.openstreetmap.org https://api.open-meteo.com https://ensemble-api.open-meteo.com https://archive-api.open-meteo.com",
   "manifest-src 'self'",
   "worker-src 'self'",
   "media-src 'none'",

@@ -8,6 +8,7 @@
 import { lunePosition } from './lune_meeus';
 import { soleil } from './astro';
 import { ecef, enu, type V3 } from './td_parallaxe';
+import * as MT from './td_meteo';
 
 const RAD = Math.PI / 180;
 const R_EQ = 6378.137;
@@ -62,6 +63,8 @@ export interface Creneau {
   trace: Point[];
   remarques: string[];
   marge_s: number;
+  /** Météo des deux lieux à l'heure du créneau (td_meteo.ts), après completerMeteo(). */
+  meteo?: MT.MeteoCreneau | null;
 }
 
 export interface Resultat {
@@ -75,6 +78,7 @@ export interface Resultat {
   sites: [Site, Site];
   alertes: string[];
   tendance: boolean;
+  meteo?: MT.Info | null;
 }
 
 // ------------------------------------------------------------------ vecteurs
@@ -428,17 +432,32 @@ function finir(out: Creneau[], c: Criteres, B: Base, age: number | null, source:
 // ------------------------------------------------------------------ exports
 const iso = (x: Date): string => x.toISOString().replace(/\.\d{3}Z$/, 'Z');
 
+/** Ajoute la météo (Open-Meteo) aux créneaux : jamais d'exception, « indisponible » en cas d'échec. */
+export async function completerMeteo(r: Resultat, maintenant = new Date(), lire: MT.Lecteur | null = null): Promise<Resultat> {
+  let d: MT.Donnees[];
+  let info: MT.Info;
+  try {
+    [d, info] = await MT.donneesSites(r.sites, r.creneaux.map((c) => c.meilleur), maintenant, lire);
+  } catch (e) {
+    [d, info] = [[{}, {}], { etat: 'indisponible', obtenue: null, erreurs: [String(e).slice(0, 200)], types: [] }];
+  }
+  for (const c of r.creneaux) c.meteo = MT.evaluerCreneau(d[0]!, d[1]!, c.meilleur, maintenant);
+  r.meteo = info;
+  return r;
+}
+
 export function csv(r: Resultat): string {
   const t = (x: Date): string => iso(x).replace('T', ' ').replace('Z', '+0000');
   const f = (x: number | null, c: number): string => (x === null || !Number.isFinite(x) ? '' : String(Math.round(x * 10 ** c) / 10 ** c));
-  const l = ['cible;debut;fin;meilleur;note;h1;az1;h2;az2;d1_km;d2_km;soleil1;soleil2;parallaxe_deg;ecart_plan_deg;entre;erreur_sujet_pct;vitesse_deg_s;synchro_s;mag1;mag2;phase;etoile;V;delta_arcmin;marge_s'];
+  const l = ['cible;debut;fin;meilleur;note;h1;az1;h2;az2;d1_km;d2_km;soleil1;soleil2;parallaxe_deg;ecart_plan_deg;entre;erreur_sujet_pct;vitesse_deg_s;synchro_s;mag1;mag2;phase;etoile;V;delta_arcmin;marge_s;' + MT.colonnesCsv().join(';')];
+  const obtenue = r.meteo?.obtenue ?? null;
   for (const c of r.creneaux) {
     const e = c.etoile;
     l.push([c.cible, t(c.debut), t(c.fin), t(c.meilleur), f(c.note, 1), f(c.h[0], 2), f(c.az[0], 2), f(c.h[1], 2), f(c.az[1], 2),
       f(c.distance_km[0], 1), f(c.distance_km[1], 1), f(c.soleil[0], 1), f(c.soleil[1], 1), f(c.parallaxe_deg, 4), f(c.ecart_plan_deg, 2),
       c.entre ? '1' : '0', f(c.erreur_sujet_pct, 1), f(c.vitesse_deg_s, 4), f(c.synchro_s, 3),
       c.magnitude.length ? c.magnitude[0]!.toFixed(1) : '', c.magnitude.length ? c.magnitude[1]!.toFixed(1) : '',
-      f(c.phase, 3), e?.nom ?? '', e ? String(e.V) : '', e ? f(e.delta_arcmin, 2) : '', c.marge_s ? String(Math.round(c.marge_s)) : ''].join(';'));
+      f(c.phase, 3), e?.nom ?? '', e ? String(e.V) : '', e ? f(e.delta_arcmin, 2) : '', c.marge_s ? String(Math.round(c.marge_s)) : '', ...MT.valeursCsv(c.meteo, obtenue)].join(';'));
   }
   return l.join('\n') + '\n';
 }
@@ -447,11 +466,14 @@ export function ics(r: Resultat): string {
   const f = (x: Date): string => iso(x).replace(/[-:]/g, '');
   const now = f(new Date());
   const out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Coupole Web//Planificateur parallaxe//FR'];
+  const noms = r.sites.map((s, k) => s.nom || `lieu ${k + 1}`);
   r.creneaux.forEach((c, k) => {
     const titre = (c.cible === 'iss' ? 'Parallaxe ISS' : 'Parallaxe Lune') + ` (${Math.round(c.note)}/100)`;
     let desc = `h1 ${c.h[0].toFixed(1)}° az1 ${c.az[0].toFixed(1)}° / h2 ${c.h[1].toFixed(1)}° az2 ${c.az[1].toFixed(1)}° ; meilleur instant ${iso(c.meilleur).slice(11, 19)} UTC`;
     if (c.marge_s > 120) desc += ` ; heure indicative à ± ${Math.round(c.marge_s / 60)} min`;
     if (c.etoile) desc += ` ; étoile ${c.etoile.nom} (V ${c.etoile.V.toFixed(1)}), Δφ ${c.etoile.delta_arcmin.toFixed(2)}′`;
+    const m = MT.resumeIcs(c.meteo, r.meteo?.obtenue ?? null, noms);
+    if (m) desc += ' ; ' + m;
     out.push('BEGIN:VEVENT', `UID:coupole-planif-${f(c.meilleur)}-${k}@coupole`, 'DTSTAMP:' + now, 'DTSTART:' + f(c.debut),
       'DTEND:' + f(new Date(c.fin.getTime() + 1000)), 'SUMMARY:' + titre, 'DESCRIPTION:' + desc.replace(/;/g, '\\;').replace(/,/g, '\\,'), 'END:VEVENT');
   });

@@ -189,6 +189,15 @@ approach and formulas only, no text or image of the subject is reused.
   - ISS : satellite.js 6.0.1 (licence MIT, Copyright (C) 2013 Shashwat Kandadai, UCSC Jack Baskin School of Engineering,
     https://github.com/shashwatak/satellite-js), SGP4 de Vallado et al. (2006), éléments orbitaux (TLE) de CelesTrak
     (https://celestrak.org) téléchargés à la demande ;
+  - choix d'un lieu : carte et adresses © contributeurs d'OpenStreetMap (ODbL), service Nominatim ; altitude du
+    terrain : Open-Meteo (CC BY 4.0), modèle Copernicus DEM GLO-90 ;
+  - météo des créneaux (src/calc/td_meteo.ts ; planificateur et pluies de météores) : « Weather data by
+    Open-Meteo.com » (https://open-meteo.com/), licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
+    attribution affichée à côté des données ; prévision « best_match » (modèles des services météorologiques
+    nationaux et de l'ECMWF, chacun sous sa licence : https://open-meteo.com/en/licence), ensemble ECMWF IFS 0,25°,
+    réanalyse ERA5 « Generated using Copernicus Climate Change Service information » (Hersbach et al., DOI
+    10.24381/cds.adbb2d47) ; usage gratuit non commercial ; réponses enregistrées pour les tests
+    (tests/references/td_meteo_reponses.json, mêmes licences) ;
   - références des essais : SageMath, skyfield (MIT) et JPL DE440 (domaine public), via Coupole.
 
 Animations d'après ClassAction / Animations after ClassAction

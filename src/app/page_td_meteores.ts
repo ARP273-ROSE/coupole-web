@@ -5,6 +5,8 @@
  */
 import { CoordonneeIllisible, lireAltitude, lirePosition } from '../calc/coordonnees';
 import * as M from '../calc/td_meteores';
+import * as MT from '../calc/td_meteo';
+import * as V from './meteo_vue';
 import type { Site } from '../calc/td_planif';
 import { tr } from '../i18n/i18n';
 import { onglets } from './composants';
@@ -197,11 +199,16 @@ export function pageMeteores(): Page {
   const toile = h('canvas', { class: 'pl-ciel mt-graphe', role: 'img', 'aria-label': tr('mt_graphe_aide') });
   const dNuit = h('div', { class: 'td-detail' });
   let N: M.Nuit | null = null;
+  let meteoNuit: { heures: Date[]; ms: MT.MeteoSite[]; info: MT.Info } | null = null;
+  const caseMeteo = h('input', { type: 'checkbox', id: 'mt-meteo', title: tr('wx_nuit_aide') });
+  caseMeteo.checked = memo.meteo !== '0';
+  caseMeteo.addEventListener('change', () => garder('meteo', caseMeteo.checked ? '1' : '0'));
   const panNuit = h('div', {},
     h('div', { class: 'td-sigmas' }, champ('nuit', tr('mt_nuit_date'), 'mt_nuit_date_aide', 'mt_nuit_indice', { value: aujourdhui() }, false),
       h('label', { class: 'td-champ', for: 'mt-pluie' }, h('span', { text: tr('mt_nuit_pluie') }), choixPluie),
       nombreChamp('zhr', tr('mt_zhr_force'), 'mt_zhr_force_aide', 0, 0, 10000, 1, false)),
-    h('div', { class: 'td-boutons' }, bNuit), toile, dNuit);
+    h('div', { class: 'td-boutons' }, bNuit, h('label', { class: 'pl-case', for: 'mt-meteo' }, caseMeteo, h('span', { text: tr('wx_nuit') }))),
+    toile, dNuit);
 
   function calculerNuit(): void {
     try {
@@ -211,10 +218,36 @@ export function pageMeteores(): Page {
       const force: Record<string, number> = code && v('zhr') > 0 ? { [code]: v('zhr') } : {};
       N = M.nuit(s, jour, v('lm'), v('f'), code ? [code] : null, 5, force);
       etat.textContent = '';
+      meteoNuit = null;
       montrerNuit();
+      if (caseMeteo.checked && N.nuit) void chercherMeteo(N, s);
     } catch (e) {
       probleme(e);
     }
+  }
+
+  /** Météo du lieu à chaque heure pleine de la nuit noire : une requête (Open-Meteo), même module que le planificateur. */
+  async function chercherMeteo(n: M.Nuit, s: Site): Promise<void> {
+    const heures = MT.heuresNuit(M.instant(n, n.nuit![0]), M.instant(n, n.nuit![1]));
+    if (!heures.length) return;
+    etat.textContent = tr('wx_nuit_en_cours');
+    const maintenant = new Date();
+    let d: MT.Donnees[] = [{}];
+    let info: MT.Info;
+    try {
+      [d, info] = await MT.donneesSites([s], heures, maintenant);
+    } catch (e) {
+      info = { etat: 'indisponible', obtenue: null, erreurs: [String(e)], types: [] };
+    }
+    if (n !== N) return;                                       // une autre nuit a été demandée entre-temps
+    meteoNuit = { heures, ms: heures.map((t) => MT.evaluerSite(d[0]!, t, maintenant)), info };
+    etat.textContent = V.etat(info, quandMeteo());
+    montrerNuit();
+  }
+
+  function quandMeteo(): string {
+    const o = meteoNuit?.info.obtenue;
+    return o ? fmt(o, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
   }
 
   function montrerNuit(): void {
@@ -242,6 +275,9 @@ export function pageMeteores(): Page {
       }
       if (x.variable) s += tr('mt_n_var');
       dNuit.append(p(s));
+    }
+    if (meteoNuit) {
+      dNuit.append(h('h3', { text: tr('wx_d_titre_nuit') }), ...V.lignesNuit(meteoNuit.ms, meteoNuit.heures, heure, quandMeteo()).map(p));
     }
     dNuit.append(h('p', {}, h('i', { text: tr('mt_n_conseil') })), h('p', {}, h('small', { text: tr('mt_sources') })));
   }

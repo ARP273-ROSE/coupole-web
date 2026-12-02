@@ -6,6 +6,7 @@
  */
 import { CoordonneeIllisible, lireAltitude, lirePosition } from '../calc/coordonnees';
 import * as P from '../calc/td_planif';
+import * as V from './meteo_vue';
 import { tr } from '../i18n/i18n';
 import { h, icone } from './dom';
 import { boutonLieu } from './page_td';
@@ -113,6 +114,8 @@ export function pagePlanif(): Page {
   const tendance = h('input', { type: 'checkbox', id: 'pl-tendance', title: tr('pl_tendance_aide') });
   tendance.checked = memo.tendance === '1';
   const caseTendance = h('label', { class: 'pl-case', for: 'pl-tendance' }, tendance, h('span', { text: tr('pl_tendance') }));
+  const meteo = h('input', { type: 'checkbox', id: 'pl-meteo', title: tr('pl_meteo_aide') });
+  meteo.checked = memo.meteo !== '0';
   const locale = h('input', { type: 'checkbox', id: 'pl-locale', title: tr('pl_locale_aide') });
   locale.checked = memo.locale === '1';
   const bChercher = h('button', { type: 'button', class: 'bouton principal', text: tr('pl_chercher'), title: tr('pl_chercher_aide') });
@@ -135,6 +138,7 @@ export function pagePlanif(): Page {
       nombreChamp('hmin', tr('pl_hmin') + ' (°)', 'pl_hmin_aide', 20, 0, 85, 1),
       nombreChamp('soleil', tr('pl_soleil') + ' (°)', 'pl_soleil_aide', -6, -18, 0, 1)),
     groupeLune, caseTendance,
+    h('label', { class: 'pl-case', for: 'pl-meteo' }, meteo, h('span', { text: tr('pl_meteo') })),
     h('label', { class: 'pl-case', for: 'pl-locale' }, locale, h('span', { text: tr('pl_locale') })),
     h('div', { class: 'td-boutons' }, bChercher, bExemple, bCsv, bIcs), etat);
   const el = h('div', { class: 'page page-td' },
@@ -156,6 +160,7 @@ export function pagePlanif(): Page {
     garder('tendance', tendance.checked ? '1' : '0');
     majCible();
   });
+  meteo.addEventListener('change', () => garder('meteo', meteo.checked ? '1' : '0'));
   locale.addEventListener('change', () => {
     garder('locale', locale.checked ? '1' : '0');
     remplir();
@@ -240,18 +245,34 @@ export function pagePlanif(): Page {
         etat.textContent = tr('pl_aucun');
         return;
       }
-      etat.textContent = [tr('pl_fini', { n: res.nombre_total, debut: t(res.debut, true, false), fin: t(res.fin, true, false),
+      const fini = [tr('pl_fini', { n: res.nombre_total, debut: t(res.debut, true, false), fin: t(res.fin, true, false),
         base: nombre(res.base_km, 1), source: res.source }), ...res.alertes.map((a) => tr(a))].join(' ');
+      etat.textContent = fini;
+      if (meteo.checked) {
+        // la météo arrive après les créneaux : le tableau est déjà utilisable pendant les requêtes
+        etat.textContent = fini + ' ' + tr('wx_nuit_en_cours');
+        const r = res;
+        await P.completerMeteo(r);
+        if (r !== res) return;                                 // une autre recherche a été lancée entre-temps
+        remplir();
+        const m = V.etat(r.meteo, quand());
+        etat.textContent = m ? fini + ' ' + m : fini;
+      }
     } finally {
       bChercher.removeAttribute('disabled');
     }
+  }
+
+  function quand(): string {
+    const o = res?.meteo?.obtenue;
+    return o ? t(o, true).replace(/:\d\d( UTC)?$/, '$1') : '';
   }
 
   function remplir(): void {
     tableau.replaceChildren();
     detail.replaceChildren();
     if (!res) return dessiner();
-    const tete = h('tr', {}, ...['pl_col_date', 'pl_col_heure', 'pl_col_note', 'pl_col_h', 'pl_col_mesure', 'pl_col_sujet', 'pl_col_infos']
+    const tete = h('tr', {}, ...['pl_col_date', 'pl_col_heure', 'pl_col_note', 'pl_col_h', 'pl_col_mesure', 'pl_col_sujet', 'pl_col_meteo', 'pl_col_infos']
       .map((k) => h('th', { scope: 'col', text: tr(k) })));
     tableau.append(h('thead', {}, tete));
     const corps = h('tbody', {});
@@ -261,7 +282,7 @@ export function pagePlanif(): Page {
         h('td', { text: t(c.meilleur, true, false) }), h('td', { text: c.marge_s > 120 ? `${t(c.meilleur, false).replace(/:\d\d( UTC)?$/, '$1')} ± ${Math.round(c.marge_s / 60)} min` : t(c.meilleur, false) }), h('td', { class: 'nb', text: String(Math.round(c.note)) }),
         h('td', { text: `${nombre(c.h[0], 0)}° / ${nombre(c.h[1], 0)}°` }), h('td', { text: mesure }),
         h('td', { class: 'nb', text: c.erreur_sujet_pct === null ? '—' : nombre(c.erreur_sujet_pct, 1) + ' %' }),
-        h('td', { text: c.remarques.map((k) => tr(k)).join(', ') }));
+        celluleMeteo(c), h('td', { text: c.remarques.map((k) => tr(k)).join(', ') }));
       const choisir = (): void => {
         choisi = i;
         for (const x of corps.children) {
@@ -281,6 +302,17 @@ export function pagePlanif(): Page {
     });
     tableau.append(corps);
     montrer();
+  }
+
+  function celluleMeteo(c: P.Creneau): HTMLElement {
+    const td = h('td', { class: 'wx-cellule' });
+    if (!c.meteo) return td;
+    td.innerHTML = V.pastilles(c.meteo) + ' ';
+    td.append(document.createTextNode(V.texteCourt(c.meteo)));
+    const bulle = h('div', {});
+    bulle.innerHTML = V.lignesDetail(c.meteo, noms(), quand()).join('\n');
+    td.title = (bulle.textContent ?? '').trim();
+    return td;
   }
 
   function noms(): [string, string] {
@@ -332,6 +364,9 @@ export function pagePlanif(): Page {
       detail.append(p(tr('pl_d_synchro_lune', { s: nombre(c.synchro_s, 0) })));
     }
     if (c.remarques.length) detail.append(p(tr('pl_d_remarques', { liste: c.remarques.map((k) => tr(k)).join(', ') })));
+    if (c.meteo) {
+      detail.append(h('h3', { text: tr('wx_d_titre') }), ...V.lignesDetail(c.meteo, n, quand()).map(p));
+    }
     const fin = h('p', {}, h('i', { text: tr('pl_d_conseil') }));
     detail.append(fin);
   }

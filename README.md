@@ -28,7 +28,8 @@ démarche du sujet (élévations, 2α = h₁ − h₂, distance entre les lieux,
 calcul exact (courbure, flèche de la corde, éphémérides de la Lune et de l'ISS, incertitudes) et le dessin de tout
 l'exercice ; depuis 0.10.0, le *Planificateur de parallaxe* cherche, pour deux lieux, les passages de l'ISS et les
 soirées de Lune visibles des deux à la fois et les classe (formule du sujet juste, précision d'horloge, étoile de
-repère), avec le ciel des deux lieux, un export CSV et un agenda .ics pour son binôme ; depuis 0.11.0, *Pluies de
+repère), avec le ciel des deux lieux, un export CSV et un agenda .ics pour son binôme, et (0.11.0) la météo des
+deux lieux à l'heure de chaque créneau (Open-Meteo : prévision, probabilité d'ensemble, puis statistique de dix ans) ; depuis 0.11.0, *Pluies de
 météores* (TP du cours) : calendrier de l'IMO, nuit d'observation à son lieu (radiant, Lune, taux attendu, champ à
 viser), meilleures nuits d'une campagne et calcul du ZHR de ses comptages.
 
@@ -137,7 +138,8 @@ reads. Since 0.6.2, **Course calculators**: *Parallax (course practical)* follow
 calculation (curvature, the chord's sagitta, Moon and ISS ephemerides, uncertainties) and a drawing of the whole
 exercise; since 0.10.0, the *Parallax planner* finds, for two places, the ISS passes and Moon evenings visible from
 both at once and ranks them (where the practical's formula holds, clock accuracy, reference star), with both places'
-skies, a CSV export and an .ics calendar for one's partner; since 0.11.0, *Meteor showers* (course practical): IMO
+skies, a CSV export and an .ics calendar for one's partner, and (0.11.0) the weather at both places at each slot's
+time (Open-Meteo: forecast, ensemble probability, then ten-year statistics); since 0.11.0, *Meteor showers* (course practical): IMO
 calendar, observing night at one's place (radiant, Moon, expected rate, field to aim at), best nights of a campaign
 and ZHR of one's counts.
 

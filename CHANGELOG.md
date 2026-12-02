@@ -20,6 +20,17 @@ Jumeau du calculateur de Coupole 0.13.0 (mêmes données, mêmes nuits ; référ
 - Vérifié par SageMath (`outils/verif_meteores/meteores_verif_sage.py` de Coupole) : exemple du cours (N ≈ 10 et 23), tableau 1 de la fiche IMO, longitude solaire
   contre les instants de maximum publiés par l'IMO (à 0,02° près), hauteur du radiant, profils. Le calendrier IMO 2027
   donne pour les η-Aquarides « 6 mai, 09 h UT », l'heure de 2026 : λ = 45,5° tombe vers 15 h en 2027.
+- **Météo des créneaux** (Planificateur de parallaxe), jumelle de Coupole 0.13.0 (mêmes seuils, mêmes résultats sur
+  des réponses réelles enregistrées : `tests/references/td_meteo_reference.json`) : pour chaque créneau et chaque lieu,
+  à l'heure du créneau, nuages total, bas, moyens et hauts, probabilité de précipitation, humidité et point de rosée
+  (buée), vent ; pastille par lieu et, pour le créneau, la pire des deux. Prévision Open-Meteo (« best_match ») de J0
+  à J2, « tendance » de J3 à J7, puis probabilité de ciel dégagé d'après les 51 scénarios de l'ensemble ECMWF IFS
+  (≈ 15 jours), puis une **statistique** de dix ans de réanalyse ERA5 (pas une prévision). Colonne « Météo », détail,
+  colonnes CSV, ligne datée dans l'agenda. Requêtes directes depuis le navigateur (Open-Meteo autorise CORS ;
+  politique de sécurité : `ensemble-api` et `archive-api.open-meteo.com` ajoutés), trois au plus par lieu, gardées
+  une heure (trente jours pour la statistique) ; sans réseau, « météo indisponible » et les créneaux restent.
+  Données Open-Meteo.com (CC BY 4.0).
+- **Pluies de météores** : l'onglet « Une nuit » montre aussi la météo du lieu à chaque heure de la nuit noire.
 - **Choisir un lieu** : la carte se zoome et se dézoome au pincement à deux doigts (téléphone, tablette), autour du
   milieu des doigts ; auparavant seuls les boutons + et − et la molette marchaient.
 - **Molette** : zoom autour du point visé par la souris ; sur un pavé tactile, petits défilements cumulés (un niveau
@@ -522,6 +533,16 @@ Twin of Coupole 0.13.0's calculator (same data, same nights; shared references):
 - Checked with SageMath (Coupole's `outils/verif_meteores/meteores_verif_sage.py`): the course example (N ≈ 10 and 23), table 1 of the IMO sheet, solar longitude
   against the times of maximum published by the IMO (within 0.02°), radiant altitude, profiles. The IMO 2027 calendar
   gives “May 6, 09h UT” for the η-Aquariids, the 2026 time: λ = 45.5° falls around 15h in 2027.
+- **Weather for the slots** (Parallax planner), twin of Coupole 0.13.0 (same thresholds, same results on recorded
+  real answers: `tests/references/td_meteo_reference.json`): for each slot and each place, at the slot time, total,
+  low, mid and high clouds, precipitation probability, humidity and dew point (dew), wind; a dot per place and, for
+  the slot, the worse of the two. Open-Meteo forecast (“best_match”) from D0 to D2, “trend” from D3 to D7, then
+  clear-sky probability from the 51 scenarios of the ECMWF IFS ensemble (≈ 15 days), then ten-year **statistics**
+  from the ERA5 reanalysis (not a forecast). “Weather” column, details, CSV columns, dated calendar line. Requests
+  straight from the browser (Open-Meteo allows CORS; security policy: `ensemble-api` and `archive-api.open-meteo.com`
+  added), at most three per place, kept for an hour (thirty days for the statistics); offline, “weather unavailable”
+  and the slots stay. Data by Open-Meteo.com (CC BY 4.0).
+- **Meteor showers**: the “One night” tab also shows the weather at the place for each hour of full darkness.
 - **Choose a place**: the map now zooms in and out with a two-finger pinch (phone, tablet), around the fingers'
   midpoint; before, only the + and − buttons and the mouse wheel worked.
 - **Mouse wheel**: zooms around the point under the cursor; on a touchpad, small scrolls add up (one level per notch)

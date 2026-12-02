@@ -880,3 +880,22 @@ Piège : une méthode `vue` masque `Animation.vue` (vues 3D) → `vue_dessus`.
 ## 02/12/2026 — provenance des animations propres à Coupole (fc2aaee)
 - [x] Même défaut que le bureau (clé `anim_<id>_adapte` affichée sous le titre) : textes réexportés de Coupole
   (`outils/exporter_coupole.py ../Coupole`), test `tests/unit/provenance.test.ts`. Pages redéployé au push. Non publiée (0.11.0).
+
+## 02/12/2026 — météo des créneaux (dans l'entrée 0.11.0, non publiée)
+Demande : une météo adaptée au planificateur du TP de parallaxe (deux observateurs : le créneau ne vaut que si les
+deux lieux sont dégagés), et à la nuit des pluies de météores, jumelle de Coupole 0.13.0.
+- [x] `src/calc/td_meteo.ts` (jumeau de `coupole/modules/td/meteo.py` : échéances, lecture des réponses, interpolation,
+  pastilles, ensemble, statistique ERA5, requêtes regroupées, cache `localStorage` « coupole-meteo:… » 1 h / 30 j,
+  colonnes CSV, ligne d'agenda) ; `td_planif.ts` : `completerMeteo()`, CSV et ICS ; vue `src/app/meteo_vue.ts`
+  (mêmes textes, exportés de Coupole : clés `wx_*`, `pl_meteo*`, `pl_col_meteo`).
+- [x] Pages : case « Météo des deux lieux » (cochée par défaut, mémorisée), colonne « Météo » (pastilles par classes
+  `.wx-vert/.wx-orange/.wx-rouge` : la politique de sécurité refuse `style="…"`, trouvé par l'e2e), détail au survol
+  et dans le panneau ; la météo arrive après les créneaux (tableau utilisable pendant les requêtes). Pluies de
+  météores, onglet « Une nuit » : case « Météo du lieu », une requête pour toutes les heures de la nuit noire.
+- [x] CSP (`vite.config.ts`) : `ensemble-api.open-meteo.com` et `archive-api.open-meteo.com` ajoutés ; CORS vérifié
+  (les trois API répondent `Access-Control-Allow-Origin: *`).
+- [x] Tests : `tests/unit/td_meteo.test.ts` (27 : les 17 cas de référence du bureau sur réponses réelles enregistrées —
+  niveaux, pastilles, valeurs, probabilités, colonnes CSV et lignes d'agenda identiques ; échéances, interpolation,
+  pastilles, statistique, adresses ; requêtes regroupées ; repli sans réseau ; nuit de météores) ; e2e
+  `td.spec.ts` : Open-Meteo simulé (réponses enregistrées), colonne, état, au plus une requête par lieu et par type.
+  Références : `python3 ../Coupole/outils/verif_meteo/reference_web.py tests/references`.

@@ -2647,6 +2647,32 @@ math {
   color: #3a9be0;
 }
 
+/* Météo des créneaux : grande pastille = le créneau (la pire des deux lieux), petites = chaque lieu */
+.wx-cellule {
+  white-space: nowrap;
+}
+
+.wx-pt.wx-grand {
+  font-size: 1.15em;
+}
+
+.wx-vert {
+  color: #2e9d4a;
+}
+
+.wx-orange {
+  color: #e08a1e;
+}
+
+.wx-rouge {
+  color: #d23c3c;
+}
+
+.wx-pt.wx-petit {
+  font-size: 0.7em;
+  margin-left: 1px;
+}
+
 /* Choisir un lieu (carte OpenStreetMap, adresse) */
 .lieu-dialogue {
   width: min(920px, 96vw);

@@ -97,6 +97,6 @@ describe('ISS : tendance (90 jours au plus)', () => {
     expect(cs.at(-1)!.remarques).toContain('pl_r_indicatif');
     const semaine = cs.filter((c) => c.meilleur.getTime() < DEBUT.getTime() + 7 * 86_400_000);
     expect(semaine.length).toBe(REF.iss.length);
-    expect(P.csv(r).split('\n')[0]!.endsWith(';marge_s')).toBe(true);
+    expect(P.csv(r).split('\n')[0]!.includes(';marge_s;meteo_niveau;')).toBe(true);
   });
 });
