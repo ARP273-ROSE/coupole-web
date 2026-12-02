@@ -65,7 +65,7 @@ test('recherche et module : le canon de Newton est trouvé et proposé', async (
 });
 
 test('Feu, Espace, repères, flèche, préréglage, défi, zoom', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
   const s = await surveiller(page);
   await page.goto('./#/a/newtoncannon');
   await expect.poll(() => valeur(page, 'À l’altitude du canon')).toContain('v₁ = 7,84');
@@ -105,7 +105,7 @@ test('Feu, Espace, repères, flèche, préréglage, défi, zoom', async ({ page 
   // défi « Satellite de Dimorphos » : un tour au ras du sol, accéléré ×1 000
   await page.locator('select').filter({ hasText: 'Satellite de Dimorphos' }).selectOption({ label: 'Satellite de Dimorphos' });
   await page.getByRole('button', { name: 'Tour au ras du sol' }).click();
-  await expect.poll(() => valeur(page, 'Défi'), { timeout: 90_000 }).toContain('Réussi');
+  await expect.poll(() => valeur(page, 'Défi'), { timeout: 200_000 }).toContain('Réussi'); // WebKit logiciel en CI : le tour accéléré peut dépasser 90 s
   // molette : zoom manuel, double-clic : recadrage automatique
   const toile = page.locator('.scene canvas');
   if (!mobile) {
