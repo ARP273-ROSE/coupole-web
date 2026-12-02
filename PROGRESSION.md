@@ -902,3 +902,12 @@ deux lieux sont dégagés), et à la nuit des pluies de météores, jumelle de C
 
 ## 02/12/2026 — publication 0.11.0
 - Version publiée sur demande (« publie ») : 0.11.0 (pluies de météores, synthèse d’ouverture, météo des créneaux), avec Coupole 0.13.0. Test e2e canon WebKit téléphone : délai du défi 200 s (CI lente).
+
+### NOTE DE REPRISE (02/12/2026)
+- **En production** : **0.11.0** (Pages déployé), jumelle de Coupole 0.13.0.
+- **Météo des créneaux** : `src/calc/td_meteo.ts`, `src/app/meteo_vue.ts` ; requêtes directes vers Open-Meteo (CORS vérifié) ;
+  CSP élargie à `ensemble-api` et `archive-api.open-meteo.com` ; pastilles par classes CSS (la CSP bloque les styles en ligne) ;
+  statistique ERA5 en stockage local (~350 Ko par lieu, ignorée si quota plein).
+- **Vérifié** : vitest 1 395 réussis, tsc OK, mêmes 17 cas de référence que le bureau ; e2e planificateur/météores 54/54.
+- **À surveiller** : `canon.spec.ts` en WebKit téléphone est lent en CI (délai du défi porté à 200 s).
+- **Prochaines étapes** : comme Coupole ; textes exportés par `python3 outils/exporter_coupole.py ../Coupole`.
