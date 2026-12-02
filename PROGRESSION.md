@@ -899,3 +899,6 @@ deux lieux sont dégagés), et à la nuit des pluies de météores, jumelle de C
   pastilles, statistique, adresses ; requêtes regroupées ; repli sans réseau ; nuit de météores) ; e2e
   `td.spec.ts` : Open-Meteo simulé (réponses enregistrées), colonne, état, au plus une requête par lieu et par type.
   Références : `python3 ../Coupole/outils/verif_meteo/reference_web.py tests/references`.
+
+## 02/12/2026 — publication 0.11.0
+- Version publiée sur demande (« publie ») : 0.11.0 (pluies de météores, synthèse d’ouverture, météo des créneaux), avec Coupole 0.13.0. Test e2e canon WebKit téléphone : délai du défi 200 s (CI lente).
