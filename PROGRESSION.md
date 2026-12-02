@@ -876,3 +876,7 @@ Piège : une méthode `vue` masque `Animation.vue` (vues 3D) → `vue_dessus`.
 - [x] `outils/references_synthese.py` → `tests/references/synthese_reference.json` (9 cas : mesures, grille, lobe,
   pixels du dirty beam et de la dirty image, CLEAN ; modèles ; optique de Fourier) et `synthese_sage.json` ;
   `tests/unit/synthese.test.ts` (17 tests).
+
+## 02/12/2026 — provenance des animations propres à Coupole (fc2aaee)
+- [x] Même défaut que le bureau (clé `anim_<id>_adapte` affichée sous le titre) : textes réexportés de Coupole
+  (`outils/exporter_coupole.py ../Coupole`), test `tests/unit/provenance.test.ts`. Pages redéployé au push. Non publiée (0.11.0).
