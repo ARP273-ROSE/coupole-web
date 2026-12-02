@@ -2,7 +2,7 @@
 
 *Français, puis [English](#english).*
 
-## 0.11.0 — en préparation — Pluies de météores, synthèse d’ouverture
+## 0.11.0 — 2026-12-02 — Pluies de météores, synthèse d’ouverture, météo des créneaux
 
 Jumeau du calculateur de Coupole 0.13.0 (mêmes données, mêmes nuits ; références communes
 `tests/references/td_meteores_reference.json` et `td_meteores_sage.json`) :
