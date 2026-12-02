@@ -40,6 +40,8 @@ Jumeau du calculateur de Coupole 0.13.0 (mêmes données, mêmes nuits ; référ
   SageMath.
 - Tests : `tests/unit/synthese.test.ts` (références du bureau `synthese_reference.json`, produites par
   `outils/references_synthese.py`, et SageMath `synthese_sage.json`).
+- **Correctif** : la provenance affichée sous le titre des 18 animations propres à Coupole tirées des
+  cours (diffraction, Hohmann, interférométrie…) était une clé brute (`anim_…_adapte`) ; textes réexportés de Coupole, test `tests/unit/provenance.test.ts`.
 
 ## 0.10.0 — 2026-11-25 — Planificateur de parallaxe
 
