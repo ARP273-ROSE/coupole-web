@@ -158,7 +158,7 @@ export function pageTrouNoir(): Page {
   let image = 0;
   let detruit = false;
   let dernier = 0;
-  let echelle = 1;                     // part de la résolution de l'écran réellement calculée
+  let echelle = 0.35;                  // part de la résolution de l'écran réellement calculée : on part bas, on affine
   let duree = 1 / IMAGES_PAR_S_VISEES;
   let compte = 0;
 
@@ -205,7 +205,7 @@ export function pageTrouNoir(): Page {
     if (++compte % 5 === 0) {
       if (duree > 2 * cible && echelle > ECHELLE_MIN) echelle = Math.max(echelle * Math.max(0.4, Math.sqrt(cible / duree)), ECHELLE_MIN);
       else if (compte % 20 === 0 && duree > 1.15 * cible && echelle > ECHELLE_MIN) echelle = Math.max(echelle * 0.88, ECHELLE_MIN);
-      else if (compte % 20 === 0 && duree < 0.75 * cible && echelle < 1) echelle = Math.min(echelle * 1.08, 1);
+      else if (compte % 10 === 0 && duree < 0.75 * cible && echelle < 1) echelle = Math.min(echelle * (duree < 0.6 * cible ? 1.25 : 1.08), 1);
     }
     const rapport = Math.min(window.devicePixelRatio || 1, 2) * echelle;
     const l = Math.max(160, Math.round(canevas.clientWidth * rapport));

@@ -6,6 +6,7 @@
 import { expect, test } from '@playwright/test';
 
 test('Autour d’un trou noir : image calculée, étapes, repli', async ({ page }, info) => {
+  test.setTimeout(180_000);      // rendu logiciel des machines d'intégration : chaque image coûte cher
   const erreurs: string[] = [];
   page.on('pageerror', (e) => erreurs.push(String(e)));
   page.on('console', (m) => {
@@ -17,7 +18,7 @@ test('Autour d’un trou noir : image calculée, étapes, repli', async ({ page 
   await expect(page.locator('.tn-compteur')).toHaveText(/1 (sur|of) 9/);
   const vue = page.locator('canvas.tn-vue[data-pret]');
   const repli = page.locator('.tn-sans-webgl');
-  await expect(vue.or(repli)).toBeVisible({ timeout: 30_000 });
+  await expect(vue.or(repli)).toBeVisible({ timeout: 90_000 });
   if (await vue.count()) {
     // étape 1 : des étoiles sur fond noir (ni image vide, ni image uniforme)
     await page.waitForTimeout(1500);
