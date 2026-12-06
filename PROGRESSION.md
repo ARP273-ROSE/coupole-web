@@ -912,7 +912,7 @@ deux lieux sont dégagés), et à la nuit des pluies de météores, jumelle de C
 - **À surveiller** : `canon.spec.ts` en WebKit téléphone est lent en CI (délai du défi porté à 200 s).
 - **Prochaines étapes** : comme Coupole ; textes exportés par `python3 outils/exporter_coupole.py ../Coupole`.
 
-## 06/12/2026 — « Autour d'un trou noir » (non publié)
+## 06/12/2026 — « Autour d'un trou noir » (0.12.0, publiée sur demande)
 Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape retenue, la visite guidée.
 - [x] `outils/exporter_ergosphere.py ../Ergosphere` : nuanceur Godot → GLSL ES 3.00 (`src/relativite/genere/nuanceur.ts`),
   scènes calculées par le cœur d'Ergosphère (`ergosphere visite` → `src/donnees/genere/trou_noir.json`), étoiles
@@ -922,6 +922,6 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   carte dans `#/td` ; textes `src/i18n/ui_trou_noir.ts`.
 - [x] Tests : `tests/unit/visite_trou_noir.test.ts` (repère orthonormé dans la métrique le long de l'orbite, exposition,
   étoiles) ; `tests/e2e/trou_noir.spec.ts` (9 projets) ; vitest 1 400, axe-core verts.
-- [ ] Non publié (un push sur main déploie le site) : attendre « publie ». Pas vu sur un vrai téléphone ni une vraie
+- [x] Publié le 06/12 (« publie ») : 0.12.0, web seul (pas de version jumelle de Coupole). Pas vu sur un vrai téléphone ni une vraie
   carte graphique (les essais tournent en rendu logiciel). Pas de jumeau dans l'appli de bureau. Suite possible : vol
   libre et instruments.

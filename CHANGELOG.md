@@ -2,7 +2,7 @@
 
 *Français, puis [English](#english).*
 
-## Non publié — Autour d’un trou noir
+## 0.12.0 — 2026-12-06 — Autour d’un trou noir
 
 - **Autour d’un trou noir** (`#/trou-noir`, carte dans les Calculateurs de TD) : visite guidée en neuf étapes
   commentées, sans rien piloter — ombre de Sagittarius A*, mirage gravitationnel des étoiles, disque d’accrétion de
