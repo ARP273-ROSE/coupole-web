@@ -1,0 +1,42 @@
+/**
+ * Visite guidée « Autour d'un trou noir » (#/trou-noir) : la page s'ouvre depuis les calculateurs, le nuanceur
+ * compile et l'image n'est pas vide (là où le navigateur fournit WebGL 2 ; sinon le repli est dit), les étapes
+ * s'enchaînent au bouton ; aucune erreur dans la console.
+ */
+import { expect, test } from '@playwright/test';
+
+test('Autour d’un trou noir : image calculée, étapes, repli', async ({ page }, info) => {
+  const erreurs: string[] = [];
+  page.on('pageerror', (e) => erreurs.push(String(e)));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/Refused to apply a stylesheet/i.test(m.text())) erreurs.push(m.text());
+  });
+  await page.goto('./#/td');
+  await page.locator('a.carte-td[href="#/trou-noir"]').click();
+  await expect(page.locator('h1')).toHaveText(/Autour d’un trou noir|Around a black hole/);
+  await expect(page.locator('.tn-compteur')).toHaveText(/1 (sur|of) 9/);
+  const vue = page.locator('canvas.tn-vue[data-pret]');
+  const repli = page.locator('.tn-sans-webgl');
+  await expect(vue.or(repli)).toBeVisible({ timeout: 30_000 });
+  if (await vue.count()) {
+    // étape 1 : des étoiles sur fond noir (ni image vide, ni image uniforme)
+    await page.waitForTimeout(1500);
+    const image = await vue.screenshot({ path: `test-results/captures/trou-noir-1-${info.project.name}.png` });
+    expect(image.length).toBeGreaterThan(8000);
+  } else if (info.project.name.startsWith('chromium')) {
+    throw new Error('Chromium fournit WebGL 2 : l’image aurait dû être calculée');
+  }
+  const suivant = page.getByRole('button', { name: /^(Suivante|Next)$/ });
+  for (let i = 0; i < 4; i++) await suivant.click();
+  await expect(page.locator('.tn-compteur')).toHaveText(/5 (sur|of) 9/);
+  await expect(page.locator('.tn-legende')).toContainText('Cygnus X-1');
+  if (await vue.count()) {
+    await page.waitForTimeout(1500);
+    await vue.screenshot({ path: `test-results/captures/trou-noir-5-${info.project.name}.png` });
+  }
+  for (let i = 0; i < 4; i++) await suivant.click();
+  await expect(suivant).toBeDisabled();
+  await page.getByRole('button', { name: /^(Précédente|Previous)$/ }).click();
+  await expect(page.locator('.tn-compteur')).toHaveText(/8 (sur|of) 9/);
+  expect(erreurs).toEqual([]);
+});

@@ -122,7 +122,7 @@ async function changerLangue(l: Langue): Promise<void> {
 
 // ------------------------------------------------------------------ pages
 function marquerNav(route: Route): void {
-  const p = route.page === 'module' || route.page === 'question' ? (route.perso ? 'favoris' : 'accueil') : route.page === 'animation' ? 'catalogue' : route.page === 'mes-modules' ? 'favoris' : route.page;
+  const p = route.page === 'module' || route.page === 'question' ? (route.perso ? 'favoris' : 'accueil') : route.page === 'animation' ? 'catalogue' : route.page === 'mes-modules' ? 'favoris' : route.page === 'trou-noir' ? 'td' : route.page;
   document.querySelectorAll<HTMLAnchorElement>('#nav a').forEach((a) => {
     const actif = a.dataset.page === p;
     if (actif) a.setAttribute('aria-current', 'page');
@@ -145,6 +145,10 @@ async function afficher(route: Route, deplacerFocus = true): Promise<void> {
     const m = await import('./app/page_animation');
     nouvelle = await m.pageAnimation(route.id, route.etat);
   } else if (route.page === 'apropos') nouvelle = pageApropos(route.installer);
+  else if (route.page === 'trou-noir') {
+    const m = await import('./app/page_trou_noir');
+    nouvelle = m.pageTrouNoir();
+  }
   else if (route.page === 'td') {
     const m = await import('./app/page_td');
     nouvelle = await m.pageTD(route.id);

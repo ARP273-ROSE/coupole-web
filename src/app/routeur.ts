@@ -10,6 +10,7 @@
  *   #/bibliotheque[/<onglet>]?m=<module>&f=1   tout le contenu d'un type, par module (présentation de ClassAction)
  *   #/mes-modules, #/progression, #/recherche?q=…, #/r/<fiche|table|image>/<id>, #/apropos[?installer]
  *   #/td, #/td/<calculateur>     les « Calculateurs de TD » (0.6.2)
+ *   #/trou-noir                  visite guidée « Autour d'un trou noir » (tracé de rayons WebGL repris d'Ergosphère)
  */
 import type { EtatReglages } from '../anim/base';
 
@@ -26,7 +27,8 @@ export type Route =
   | { page: 'catalogue'; q: string; theme: string }
   | { page: 'animation'; id: string; etat: EtatReglages }
   | { page: 'apropos'; installer: boolean }
-  | { page: 'td'; id: string };
+  | { page: 'td'; id: string }
+  | { page: 'trou-noir' };
 
 export function lireRoute(hash = location.hash): Route {
   const brut = hash.replace(/^#/, '');
@@ -44,6 +46,7 @@ export function lireRoute(hash = location.hash): Route {
     return { page: 'animation', id: decodeURIComponent(morceaux[1]), etat };
   }
   if (morceaux[0] === 'apropos') return { page: 'apropos', installer: params.has('installer') };
+  if (morceaux[0] === 'trou-noir') return { page: 'trou-noir' };
   if (morceaux[0] === 'td') return { page: 'td', id: decodeURIComponent(morceaux[1] ?? '').slice(0, 40) };
   const id = (x: string | undefined): string => decodeURIComponent(x ?? '').slice(0, 80);
   if ((morceaux[0] === 'm' || morceaux[0] === 'mm') && morceaux[1]) {

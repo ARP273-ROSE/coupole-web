@@ -1,0 +1,26 @@
+/** Textes de la page « Autour d'un trou noir » (visite guidée reprise d'Ergosphère) : [français, anglais]. */
+export const UI_TROU_NOIR: Record<string, [string, string]> = {
+  tn_titre: ['Autour d’un trou noir', 'Around a black hole'],
+  tn_carte: ['Visite guidée en images calculées : ombre, mirage gravitationnel, disque d’accrétion, étoile à neutrons.', 'A guided tour in computed pictures: shadow, gravitational lensing, accretion disc, neutron star.'],
+  tn_intro: [
+    'Neuf étapes commentées, sans rien piloter. Chaque image est calculée à l’instant : pour chaque pixel, la carte graphique remonte le trajet d’un rayon de lumière dans l’espace-temps courbe de l’astre. Rien n’est une image enregistrée.',
+    'Nine steps with captions and nothing to fly. Every picture is computed on the spot: for each pixel, the graphics card traces a light ray back through the curved space-time of the body. Nothing is a recorded picture.',
+  ],
+  tn_visite_1: ['Vous êtes à bord d’un vaisseau en orbite autour du trou noir du centre de notre Galaxie, Sagittarius A*, quatre millions de fois la masse du Soleil.', 'You are aboard a ship orbiting the black hole at the centre of our Galaxy, Sagittarius A*, four million times the mass of the Sun.'],
+  tn_visite_2: ['Le disque noir est l’ombre du trou noir : la lumière qui passe trop près y tombe et ne revient jamais. Il n’y a rien à voir dedans.', 'The black disc is the black hole’s shadow: light passing too close falls in and never returns. There is nothing to see inside.'],
+  tn_visite_3: ['Les points sont de vraies étoiles du catalogue. Près de l’ombre, le trou noir courbe leur lumière : chaque étoile y apparaît une seconde fois, écrasée contre le bord. C’est le mirage gravitationnel.', 'The dots are real catalogue stars. Near the shadow the black hole bends their light: each star appears a second time, squashed against the edge. This is gravitational lensing.'],
+  tn_visite_4: ['Même trou noir, vu de près. L’ombre remplit le ciel, et les étoiles glissent autour d’elle à mesure que le vaisseau tourne.', 'Same black hole, seen from close up. The shadow fills the sky, and the stars slide around it as the ship orbits.'],
+  tn_visite_5: ['Autre trou noir : Cygnus X-1, vingt et une fois la masse du Soleil. Il arrache du gaz à une étoile voisine ; ce gaz forme un disque à des millions de degrés. Il est si lumineux qu’on ne voit plus aucune étoile, comme en plein jour. L’image est arrêtée.', 'Another black hole: Cygnus X-1, twenty-one times the mass of the Sun. It strips gas from a neighbouring star; the gas forms a disc at millions of degrees. It is so bright that no star shows any more, as in daylight. The picture is frozen.'],
+  tn_visite_6: ['Le même disque, montré bien plus froid qu’en vrai pour distinguer ses couleurs : le point noir au centre est l’ombre du trou noir.', 'The same disc, shown much cooler than it really is so its colours can be told apart: the black dot at the centre is the black hole’s shadow.'],
+  tn_visite_7: ['On retire le disque : les étoiles réapparaissent, déviées autour de l’ombre du trou noir.', 'The disc is removed: the stars come back, bent around the black hole’s shadow.'],
+  tn_visite_8: ['Dernier astre : une étoile à neutrons, deux fois la masse du Soleil dans vingt-cinq kilomètres. Sa gravité courbe tant la lumière qu’on voit plus de la moitié de sa surface à la fois.', 'Last body: a neutron star, twice the mass of the Sun within twenty-five kilometres. Its gravity bends light so much that more than half of its surface is visible at once.'],
+  tn_visite_9: ['Fin de la visite. Le simulateur complet, Ergosphère (application de bureau libre), permet de piloter soi-même et d’afficher les instruments de bord.', 'End of the tour. The full simulator, Ergosphère (a free desktop application), lets you fly yourself and shows the flight instruments.'],
+  tn_etape: ['Étape {i} sur {total}', 'Step {i} of {total}'],
+  tn_precedent: ['Précédente', 'Previous'],
+  tn_suivant: ['Suivante', 'Next'],
+  tn_pause: ['Pause', 'Pause'],
+  tn_reprendre: ['Reprendre', 'Resume'],
+  tn_image: ['Image calculée de l’étape : {texte}', 'Computed picture of the step: {texte}'],
+  tn_sans_webgl: ['Ce navigateur ne fournit pas WebGL 2 : l’image ne peut pas être calculée ici. Les textes de la visite restent lisibles.', 'This browser does not provide WebGL 2: the picture cannot be computed here. The tour captions remain readable.'],
+  tn_source: ['Calcul repris d’Ergosphère (licence MIT) ; étoiles du Bright Star Catalogue, 5ᵉ édition.', 'Computation taken from Ergosphère (MIT licence); stars from the Bright Star Catalogue, 5th edition.'],
+};

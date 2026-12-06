@@ -2785,3 +2785,33 @@ math {
 .lieu-fin {
   justify-content: flex-end;
 }
+
+/* Page « Autour d'un trou noir » : image calculée (WebGL), légende, commandes. */
+.tn-vue {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 8px;
+}
+.tn-legende {
+  min-height: 4.5em;
+  margin: 0.8rem 0 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.tn-commandes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tn-compteur {
+  margin-left: auto;
+  color: var(--texte-discret, inherit);
+}
+.tn-source,
+.tn-sans-webgl {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}

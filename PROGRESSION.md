@@ -911,3 +911,17 @@ deux lieux sont dégagés), et à la nuit des pluies de météores, jumelle de C
 - **Vérifié** : vitest 1 395 réussis, tsc OK, mêmes 17 cas de référence que le bureau ; e2e planificateur/météores 54/54.
 - **À surveiller** : `canon.spec.ts` en WebKit téléphone est lent en CI (délai du défi porté à 200 s).
 - **Prochaines étapes** : comme Coupole ; textes exportés par `python3 outils/exporter_coupole.py ../Coupole`.
+
+## 06/12/2026 — « Autour d'un trou noir » (non publié)
+Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape retenue, la visite guidée.
+- [x] `outils/exporter_ergosphere.py ../Ergosphere` : nuanceur Godot → GLSL ES 3.00 (`src/relativite/genere/nuanceur.ts`),
+  scènes calculées par le cœur d'Ergosphère (`ergosphere visite` → `src/donnees/genere/trou_noir.json`), étoiles
+  (`public/trou-noir/etoiles.bin`). Ni WebAssembly ni changement de la politique de sécurité.
+- [x] `src/relativite/visite.ts` (étapes, rotation du repère le long de l'orbite, exposition unique, étoiles en cases) ;
+  `src/app/page_trou_noir.ts` (WebGL 2, résolution réglée sur la cadence, repli sans WebGL) ; route `#/trou-noir`,
+  carte dans `#/td` ; textes `src/i18n/ui_trou_noir.ts`.
+- [x] Tests : `tests/unit/visite_trou_noir.test.ts` (repère orthonormé dans la métrique le long de l'orbite, exposition,
+  étoiles) ; `tests/e2e/trou_noir.spec.ts` (9 projets) ; vitest 1 400, axe-core verts.
+- [ ] Non publié (un push sur main déploie le site) : attendre « publie ». Pas vu sur un vrai téléphone ni une vraie
+  carte graphique (les essais tournent en rendu logiciel). Pas de jumeau dans l'appli de bureau. Suite possible : vol
+  libre et instruments.

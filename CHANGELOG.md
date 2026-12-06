@@ -2,6 +2,16 @@
 
 *Français, puis [English](#english).*
 
+## Non publié — Autour d’un trou noir
+
+- **Autour d’un trou noir** (`#/trou-noir`, carte dans les Calculateurs de TD) : visite guidée en neuf étapes
+  commentées, sans rien piloter — ombre de Sagittarius A*, mirage gravitationnel des étoiles, disque d’accrétion de
+  Cygnus X-1 (à sa température calculée, puis montré à 9 000 K, puis retiré), étoile à neutrons. Chaque image est
+  calculée à l’instant par WebGL 2 : un rayon de lumière par pixel, remonté dans la métrique de Kerr. Le nuanceur,
+  les scènes (repère du vaisseau, profil de température de Novikov-Thorne) et les étoiles (Bright Star Catalogue)
+  sont repris d’Ergosphère par `outils/exporter_ergosphere.py`. La résolution calculée suit la cadence de l’appareil ;
+  sans WebGL 2, les textes restent lisibles. Propre à Coupole Web : pas d’équivalent dans l’appli de bureau.
+
 ## 0.11.0 — 2026-12-02 — Pluies de météores, synthèse d’ouverture, météo des créneaux
 
 Jumeau du calculateur de Coupole 0.13.0 (mêmes données, mêmes nuits ; références communes
@@ -517,7 +527,17 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## English
 
-### 0.11.0 — in preparation — Meteor showers, aperture synthesis
+### Unreleased — Around a black hole
+
+- **Around a black hole** (`#/trou-noir`, card in the Course calculators): a guided tour in nine captioned steps with
+  nothing to fly — the shadow of Sagittarius A*, gravitational lensing of the stars, the accretion disc of Cygnus X-1
+  (at its computed temperature, then shown at 9,000 K, then removed), a neutron star. Every picture is computed on
+  the spot with WebGL 2: one light ray per pixel, traced back through the Kerr metric. The shader, the scenes (ship
+  frame, Novikov-Thorne temperature profile) and the stars (Bright Star Catalogue) are taken from Ergosphère by
+  `outils/exporter_ergosphere.py`. The computed resolution follows the device's frame rate; without WebGL 2 the
+  captions remain readable. Specific to Coupole Web: no counterpart in the desktop application.
+
+## 0.11.0 — in preparation — Meteor showers, aperture synthesis
 
 Twin of Coupole 0.13.0's calculator (same data, same nights; shared references):
 
