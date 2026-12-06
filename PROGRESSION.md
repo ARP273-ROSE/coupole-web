@@ -927,3 +927,9 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   libre et instruments.
 - 0.12.1 (06/12) : la CI échouait sur `trou_noir.spec.ts` en chromium-tablette (rendu logiciel, délai d'une minute) ;
   la résolution part de 0,35 puis monte, délai du test porté à 180 s.
+- 0.13.0 (06/12) — retour de l'utilisateur : « un peu pourri, c'est statique, et ne le mets pas dans les TD ».
+  Films de 480 images clés par scène, calculés par `ergosphere visite` (`public/trou-noir/films.bin`, 19 valeurs par
+  image) : orbites intégrées, chute dans Sgr A* (nouvelle étape, 10 au total), tour de Cygnus X-1 par observateurs
+  immobiles. Regard au doigt ou à la souris (`regarder`). Carte déplacée des TD vers l'accueil.
+  Non élucidé : si son téléphone demande « réduire les animations », la page démarre en pause (comme les autres
+  animations du site) ; à vérifier avec lui si l'image reste figée.

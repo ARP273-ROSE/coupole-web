@@ -122,7 +122,7 @@ async function changerLangue(l: Langue): Promise<void> {
 
 // ------------------------------------------------------------------ pages
 function marquerNav(route: Route): void {
-  const p = route.page === 'module' || route.page === 'question' ? (route.perso ? 'favoris' : 'accueil') : route.page === 'animation' ? 'catalogue' : route.page === 'mes-modules' ? 'favoris' : route.page === 'trou-noir' ? 'td' : route.page;
+  const p = route.page === 'module' || route.page === 'question' ? (route.perso ? 'favoris' : 'accueil') : route.page === 'animation' ? 'catalogue' : route.page === 'mes-modules' ? 'favoris' : route.page === 'trou-noir' ? 'accueil' : route.page;
   document.querySelectorAll<HTMLAnchorElement>('#nav a').forEach((a) => {
     const actif = a.dataset.page === p;
     if (actif) a.setAttribute('aria-current', 'page');

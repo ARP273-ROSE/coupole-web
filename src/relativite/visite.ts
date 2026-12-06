@@ -4,7 +4,7 @@
  * Toute la physique vient d'Ergosphère (même auteur, licence MIT) : le nuanceur remonte un rayon de lumière par pixel
  * dans la métrique de Kerr, et les scènes (repère du vaisseau, température du disque d'accrétion, table des corps
  * noirs) sont calculées par son cœur puis exportées par outils/exporter_ergosphere.py.  Ici : l'enchaînement des
- * étapes, la rotation du repère le long de l'orbite, l'exposition et le rangement des étoiles en texture.
+ * étapes, la lecture du film de chaque scène, le regard, l'exposition et le rangement des étoiles en texture.
  */
 
 export interface Scene {
@@ -19,10 +19,12 @@ export interface Scene {
   disque_externe: number;
   disque_temperature: number;
   disque_profil: number[];
-  /** position (3), puis covecteurs u, droite, haut, avant (4 chacun) */
-  camera: number[];
-  immobile: boolean;
-  normale: [number, number, number];
+  /** nombre d'images clés du film */
+  images: number;
+  /** le film se referme sur lui-même (orbite, tour) ; sinon il se rejoue depuis le début (chute) */
+  boucle: boolean;
+  /** film du mouvement, rattaché au chargement : par image clé, position (3) puis covecteurs u, droite, haut, avant */
+  film?: Float32Array;
   temps_s: number;
 }
 
@@ -45,50 +47,73 @@ export interface Etape {
   sansDisque: boolean;
 }
 
-/** Les mêmes neuf étapes que la visite guidée d'Ergosphère (jeu/scripts/principal.gd, VISITE). */
+/** Les étapes de la visite guidée d'Ergosphère (jeu/scripts/principal.gd, VISITE), plus la chute dans le trou noir. */
 export const ETAPES: readonly Etape[] = [
   { duree: 14, cle: 'tn_visite_1', scene: 0, froid: false, sansDisque: false },
   { duree: 14, cle: 'tn_visite_2', scene: 0, froid: false, sansDisque: false },
   { duree: 16, cle: 'tn_visite_3', scene: 0, froid: false, sansDisque: false },
   { duree: 16, cle: 'tn_visite_4', scene: 1, froid: false, sansDisque: false },
-  { duree: 16, cle: 'tn_visite_5', scene: 2, froid: false, sansDisque: false },
-  { duree: 14, cle: 'tn_visite_6', scene: 2, froid: true, sansDisque: false },
-  { duree: 16, cle: 'tn_visite_7', scene: 2, froid: false, sansDisque: true },
-  { duree: 16, cle: 'tn_visite_8', scene: 3, froid: false, sansDisque: false },
-  { duree: Infinity, cle: 'tn_visite_9', scene: 3, froid: false, sansDisque: false },
+  { duree: 30, cle: 'tn_visite_chute', scene: 2, froid: false, sansDisque: false },
+  { duree: 20, cle: 'tn_visite_5', scene: 3, froid: false, sansDisque: false },
+  { duree: 20, cle: 'tn_visite_6', scene: 3, froid: true, sansDisque: false },
+  { duree: 20, cle: 'tn_visite_7', scene: 3, froid: false, sansDisque: true },
+  { duree: 16, cle: 'tn_visite_8', scene: 4, froid: false, sansDisque: false },
+  { duree: Infinity, cle: 'tn_visite_9', scene: 4, froid: false, sansDisque: false },
 ];
 
-/** Une orbite complète en soixante secondes d'horloge murale, quel que soit l'astre. */
-export const PERIODE_AFFICHEE_S = 60;
+/** Durée d'un passage du film de chaque scène, en secondes d'horloge murale (le temps réel est comprimé ou étiré). */
+export const DUREE_FILM_S: readonly number[] = [28, 22, 24, 40, 22];
+/** Fin de la chute : l'image reste un instant sur la dernière avant de reprendre. */
+export const ARRET_FIN_S = 1.5;
+export const VALEURS_PAR_IMAGE = 19;
 export const TABLE_N = 256;
 export const CASES_ETOILES = 128;
 /** demi-champ vertical : tan = 0,7 (comme Ergosphère) */
 export const TAN_DEMI_CHAMP = 0.7;
 const T_FROID = 9000;
 
-/** Rotation d'angle `phi` autour de l'axe unitaire `n` (formule de Rodrigues). */
-export function tourner(v: readonly number[], n: readonly number[], phi: number): [number, number, number] {
-  const [x, y, z] = [v[0]!, v[1]!, v[2]!];
-  const [a, b, c] = [n[0]!, n[1]!, n[2]!];
-  const cs = Math.cos(phi);
-  const sn = Math.sin(phi);
-  const d = (a * x + b * y + c * z) * (1 - cs);
-  return [x * cs + (b * z - c * y) * sn + a * d, y * cs + (c * x - a * z) * sn + b * d, z * cs + (a * y - b * x) * sn + c * d];
+/** Découpe le fichier des films (toutes les scènes à la suite) et rattache à chaque scène le sien. */
+export function rattacherFilms(d: Donnees, films: Float32Array): void {
+  let debut = 0;
+  for (const s of d.scenes) {
+    const n = VALEURS_PAR_IMAGE * s.images;
+    if (debut + n > films.length) throw new Error('films : fichier trop court');
+    s.film = films.subarray(debut, debut + n);
+    debut += n;
+  }
 }
 
 /**
- * Repère du vaisseau à la phase `phi` de son orbite.  Autour d'un astre sans rotation l'espace-temps (en coordonnées
- * de Kerr-Schild) a la symétrie sphérique : la position et la partie spatiale des covecteurs tournent en bloc autour
- * de la normale au plan de l'orbite, les composantes de temps ne changent pas.  Le vaisseau garde l'astre devant lui.
+ * Repère du vaisseau à l'avancement `p` (0 : début du film, 1 : fin).  Chaque image clé est calculée par le cœur
+ * d'Ergosphère (géodésique intégrée, ou observateur immobile) ; entre deux images clés voisines on interpole
+ * linéairement, ce qui déplace l'image de bien moins d'un pixel (480 images clés par film).
  */
-export function cameraA(scene: Scene, phi: number): number[] {
-  if (scene.immobile || phi === 0) return scene.camera.slice();
-  if (scene.rotation !== 0) throw new Error('orbite animée : astre sans rotation seulement');
-  const c = scene.camera;
-  const r = [...tourner(c.slice(0, 3), scene.normale, phi)];
+export function cameraFilm(scene: Scene, p: number): number[] {
+  const f = scene.film;
+  if (!f) throw new Error('film absent');
+  const n = scene.images;
+  const x = scene.boucle ? (((p % 1) + 1) % 1) * n : Math.min(Math.max(p, 0), 1) * (n - 1);
+  const i = Math.min(Math.floor(x), n - 1);
+  const j = scene.boucle ? (i + 1) % n : Math.min(i + 1, n - 1);
+  const t = x - i;
+  const r = new Array<number>(VALEURS_PAR_IMAGE);
+  for (let k = 0; k < VALEURS_PAR_IMAGE; k++) r[k] = f[VALEURS_PAR_IMAGE * i + k]! * (1 - t) + f[VALEURS_PAR_IMAGE * j + k]! * t;
+  return r;
+}
+
+/**
+ * Tourne le regard : `lacet` vers la droite, `tangage` vers le haut (radians).  C'est une rotation du repère de bord
+ * (droite, haut, avant) sur lui-même : il reste orthonormé, la vitesse du vaisseau ne change pas.
+ */
+export function regarder(camera: readonly number[], lacet: number, tangage: number): number[] {
+  const r = camera.slice();
+  const [cl, sl, ct, st] = [Math.cos(lacet), Math.sin(lacet), Math.cos(tangage), Math.sin(tangage)];
   for (let k = 0; k < 4; k++) {
-    const i = 3 + 4 * k;
-    r.push(c[i]!, ...tourner(c.slice(i + 1, i + 4), scene.normale, phi));
+    const [d, h, a] = [camera[7 + k]!, camera[11 + k]!, camera[15 + k]!];
+    const a1 = a * cl + d * sl;            // lacet : l'avant vire vers la droite
+    r[7 + k] = d * cl - a * sl;
+    r[11 + k] = h * ct - a1 * st;          // tangage : l'avant monte
+    r[15 + k] = a1 * ct + h * st;
   }
   return r;
 }

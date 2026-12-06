@@ -44,8 +44,7 @@ export async function pageTD(id: string): Promise<Page> {
   if (id === 'meteores') return (await import('./page_td_meteores')).pageMeteores();
   const liste = h('div', { class: 'grille-td' },
     ...CALCULATEURS.map(([i, cle]) => h('a', { class: 'carte carte-td', href: '#/td/' + i },
-      h('h2', { text: tr(cle) }), h('p', { text: tr(cle + '_aide') }))),
-    h('a', { class: 'carte carte-td', href: '#/trou-noir' }, h('h2', { text: tr('tn_titre') }), h('p', { text: tr('tn_carte') })));
+      h('h2', { text: tr(cle) }), h('p', { text: tr(cle + '_aide') }))));
   const el = h('div', { class: 'page page-td' }, h('h1', { text: tr('web_nav_td') }), h('p', { class: 'chapo', text: tr('td_rubrique_intro') }), liste);
   return { el, titre: tr('web_nav_td') + ' — Coupole Web', detruire() {} };
 }

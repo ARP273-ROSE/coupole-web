@@ -142,16 +142,18 @@ export function pageTrouNoir(): Page {
   const bSuiv = h('button', { type: 'button', class: 'bouton principal' }, tr('tn_suivant'));
   const etat = h('p', { class: 'chargement', role: 'status', text: tr('web_chargement') });
   const el = h('div', { class: 'page page-trou-noir' },
-    h('nav', { class: 'fil', 'aria-label': tr('web_retour') }, h('a', { href: '#/td' }, icone('retour'), tr('web_nav_td'))),
+    h('nav', { class: 'fil', 'aria-label': tr('web_retour') }, h('a', { href: '#/' }, icone('retour'), tr('web_nav_modules'))),
     h('h1', { text: tr('tn_titre') }), h('p', { class: 'chapo', text: tr('tn_intro') }),
-    etat, canevas, legende,
+    etat, canevas, h('p', { class: 'tn-source', text: tr('tn_geste') }), legende,
     h('div', { class: 'tn-commandes' }, bPrec, bPause, bSuiv, compteur),
     h('p', { class: 'tn-source', text: tr('tn_source') }));
 
   const reduit = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   let etape = 0;
   let reste = V.ETAPES[0]!.duree;      // secondes avant l'étape suivante
-  let phase = 0;                       // phase de l'orbite dans la scène en cours
+  let temps = 0;                       // secondes écoulées dans le film de la scène en cours
+  let lacet = 0;                       // regard tourné par l'utilisateur (radians)
+  let tangage = 0;
   let pause = reduit;                  // mouvement réduit demandé : rien ne bouge ni n'avance seul
   let rendu: Rendu | null = null;
   let donnees: V.Donnees | null = null;
@@ -173,7 +175,11 @@ export function pageTrouNoir(): Page {
   };
   const aller = (n: number): void => {
     const cible = Math.min(Math.max(n, 0), V.ETAPES.length - 1);
-    if (V.ETAPES[cible]!.scene !== V.ETAPES[etape]!.scene) phase = 0;
+    if (V.ETAPES[cible]!.scene !== V.ETAPES[etape]!.scene) {
+      temps = 0;
+      lacet = 0;
+      tangage = 0;
+    }
     etape = cible;
     reste = V.ETAPES[etape]!.duree;
     afficher();
@@ -186,6 +192,31 @@ export function pageTrouNoir(): Page {
   });
   afficher();
 
+  // Regard : glisser sur l'image tourne la tête (un demi-champ pour une demi-image), deux touches le recentrent.
+  // Le glissement vertical au doigt reste au défilement de la page (touch-action: pan-y).
+  let pointeur: { id: number; x: number; y: number; doigt: boolean } | null = null;
+  canevas.addEventListener('pointerdown', (ev) => {
+    pointeur = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, doigt: ev.pointerType === 'touch' };
+    if (!pointeur.doigt) canevas.setPointerCapture(ev.pointerId);
+  });
+  canevas.addEventListener('pointermove', (ev) => {
+    if (!pointeur || ev.pointerId !== pointeur.id) return;
+    const parPixel = (2 * Math.atan(V.TAN_DEMI_CHAMP)) / Math.max(canevas.clientHeight, 1);
+    lacet -= (ev.clientX - pointeur.x) * parPixel;
+    if (!pointeur.doigt) tangage = Math.min(Math.max(tangage + (ev.clientY - pointeur.y) * parPixel, -1.4), 1.4);
+    pointeur.x = ev.clientX;
+    pointeur.y = ev.clientY;
+  });
+  const lacher = (ev: PointerEvent): void => {
+    if (pointeur && ev.pointerId === pointeur.id) pointeur = null;
+  };
+  canevas.addEventListener('pointerup', lacher);
+  canevas.addEventListener('pointercancel', lacher);
+  canevas.addEventListener('dblclick', () => {
+    lacet = 0;
+    tangage = 0;
+  });
+
   const boucle = (t: number): void => {
     if (detruit) return;
     image = requestAnimationFrame(boucle);
@@ -194,7 +225,7 @@ export function pageTrouNoir(): Page {
     const dt = Math.min(brut, 0.1);
     dernier = t;
     if (!pause) {
-      phase += (2 * Math.PI * dt) / V.PERIODE_AFFICHEE_S;
+      temps += dt;
       reste -= dt;
       if (reste <= 0) aller(etape + 1);
     }
@@ -216,16 +247,21 @@ export function pageTrouNoir(): Page {
     }
     const e = V.ETAPES[etape]!;
     const scene = donnees.scenes[e.scene]!;
-    rendu.dessiner(V.cameraA(scene, phase), scene, V.reglages(donnees, e), l, hh);
+    const film = V.DUREE_FILM_S[e.scene]!;
+    // un film qui boucle tourne sans fin ; la chute s'arrête un instant sur sa dernière image, puis reprend
+    const p = scene.boucle ? temps / film : Math.min((temps % (film + V.ARRET_FIN_S)) / film, 1);
+    rendu.dessiner(V.regarder(V.cameraFilm(scene, p), lacet, tangage), scene, V.reglages(donnees, e), l, hh);
   };
 
   void (async () => {
     try {
-      const [json, reponse] = await Promise.all([import('../donnees/genere/trou_noir.json'), fetch('trou-noir/etoiles.bin')]);
-      if (!reponse.ok) throw new Error('étoiles : ' + reponse.status);
+      const [json, reponse, repFilms] = await Promise.all([import('../donnees/genere/trou_noir.json'), fetch('trou-noir/etoiles.bin'), fetch('trou-noir/films.bin')]);
+      if (!reponse.ok || !repFilms.ok) throw new Error('données : ' + reponse.status + ' ' + repFilms.status);
+      const films = new Float32Array(await repFilms.arrayBuffer());
       const etoiles = new Float32Array(await reponse.arrayBuffer());
       if (detruit) return;
       donnees = json.default as unknown as V.Donnees;
+      V.rattacherFilms(donnees, films);
       rendu = creerRendu(canevas, donnees, etoiles);
     } catch (erreur) {
       console.error(erreur);

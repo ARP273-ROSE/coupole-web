@@ -2,6 +2,15 @@
 
 *Français, puis [English](#english).*
 
+## 0.13.0 — 2026-12-06 — Autour d’un trou noir : ça bouge
+
+- Le vaisseau se déplace vraiment dans chaque scène : orbites, **chute dans Sagittarius A\*** à travers l’horizon
+  jusqu’au centre (nouvelle étape), tour du disque de Cygnus X-1 vu de plus ou moins haut. Le mouvement de chaque
+  scène est un film de 480 images clés calculées par le cœur d’Ergosphère (géodésique intégrée, ou observateurs
+  immobiles).
+- **Tourner le regard** : glisser le doigt ou la souris sur l’image ; toucher deux fois pour recentrer.
+- La page quitte les Calculateurs de TD : elle s’ouvre depuis une carte de l’accueil.
+
 ## 0.12.1 — 2026-12-06
 
 - Autour d’un trou noir : l’image démarre à résolution réduite puis s’affine, au lieu de démarrer fine et de saccader
@@ -531,6 +540,14 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 ---
 
 ## English
+
+## 0.13.0 — 2026-12-06 — Around a black hole: it moves
+
+- The ship now really moves in every scene: orbits, a **fall into Sagittarius A\*** through the horizon down to the
+  centre (new step), and a flight around the disc of Cygnus X-1 from higher and lower. Each scene's motion is a film
+  of 480 key frames computed by Ergosphère's core (integrated geodesic, or hovering observers).
+- **Look around**: drag a finger or the mouse across the picture; double-tap to recentre.
+- The page leaves the Course calculators: it opens from a card on the home page.
 
 ## 0.12.1 — 2026-12-06
 

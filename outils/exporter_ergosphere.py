@@ -8,11 +8,13 @@ Usage : python3 outils/exporter_ergosphere.py CHEMIN_DU_DEPOT_ERGOSPHERE
 Écrit (fichiers suivis par git, à régénérer quand Ergosphère change) :
   src/relativite/genere/nuanceur.ts       le nuanceur, transposé de la syntaxe de Godot vers GLSL ES 3.00 (WebGL 2)
   src/donnees/genere/trou_noir.json       table des corps noirs et scènes (repère du vaisseau, disque d'accrétion)
+  public/trou-noir/films.bin              mouvement du vaisseau, scène par scène : 19 valeurs par image clé (float32)
   public/trou-noir/etoiles.bin            étoiles du Bright Star Catalogue (x, y, z, flux, température ; float32)
 
 Seules les bibliothèques standard sont nécessaires."""
 from __future__ import annotations
 
+import array
 import json
 import re
 import shutil
@@ -66,8 +68,16 @@ def principal() -> None:
     scenes = json.loads(subprocess.run([str(outil), 'visite'], capture_output=True, check=True, timeout=120).stdout)
     # flottants simple précision : sept chiffres suffisent (textures et uniformes sont sur 32 bits)
     scenes['table_couleur'] = [float(f'{v:.7g}') for v in scenes['table_couleur']]
+    films = array.array('f')
     for scene in scenes['scenes']:
         scene['disque_profil'] = [float(f'{v:.7g}') for v in scene['disque_profil']]
+        film = scene.pop('film')
+        assert len(film) == 19 * scene['images']
+        films.extend(film)
+    if sys.byteorder != 'little':
+        films.byteswap()
+    (ICI / 'public/trou-noir').mkdir(parents=True, exist_ok=True)
+    (ICI / 'public/trou-noir/films.bin').write_bytes(films.tobytes())
     (ICI / 'src/donnees/genere/trou_noir.json').write_text(
         json.dumps(scenes, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     (ICI / 'public/trou-noir').mkdir(parents=True, exist_ok=True)

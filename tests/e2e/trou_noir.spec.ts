@@ -1,5 +1,5 @@
 /**
- * Visite guidée « Autour d'un trou noir » (#/trou-noir) : la page s'ouvre depuis les calculateurs, le nuanceur
+ * Visite guidée « Autour d'un trou noir » (#/trou-noir) : la page s'ouvre depuis l'accueil, le nuanceur
  * compile et l'image n'est pas vide (là où le navigateur fournit WebGL 2 ; sinon le repli est dit), les étapes
  * s'enchaînent au bouton ; aucune erreur dans la console.
  */
@@ -13,9 +13,11 @@ test('Autour d’un trou noir : image calculée, étapes, repli', async ({ page 
     if (m.type() === 'error' && !/Refused to apply a stylesheet/i.test(m.text())) erreurs.push(m.text());
   });
   await page.goto('./#/td');
-  await page.locator('a.carte-td[href="#/trou-noir"]').click();
+  await expect(page.locator('a[href="#/trou-noir"]')).toHaveCount(0);      // pas un calculateur de TD
+  await page.goto('./#/');
+  await page.locator('a.carte-bibliotheque[href="#/trou-noir"]').click();
   await expect(page.locator('h1')).toHaveText(/Autour d’un trou noir|Around a black hole/);
-  await expect(page.locator('.tn-compteur')).toHaveText(/1 (sur|of) 9/);
+  await expect(page.locator('.tn-compteur')).toHaveText(/1 (sur|of) 10/);
   const vue = page.locator('canvas.tn-vue[data-pret]');
   const repli = page.locator('.tn-sans-webgl');
   await expect(vue.or(repli)).toBeVisible({ timeout: 90_000 });
@@ -29,15 +31,25 @@ test('Autour d’un trou noir : image calculée, étapes, repli', async ({ page 
   }
   const suivant = page.getByRole('button', { name: /^(Suivante|Next)$/ });
   for (let i = 0; i < 4; i++) await suivant.click();
-  await expect(page.locator('.tn-compteur')).toHaveText(/5 (sur|of) 9/);
-  await expect(page.locator('.tn-legende')).toContainText('Cygnus X-1');
+  await expect(page.locator('.tn-compteur')).toHaveText(/5 (sur|of) 10/);
+  await expect(page.locator('.tn-legende')).toContainText(/horizon/);
   if (await vue.count()) {
     await page.waitForTimeout(1500);
     await vue.screenshot({ path: `test-results/captures/trou-noir-5-${info.project.name}.png` });
   }
+  await suivant.click();
+  await expect(page.locator('.tn-legende')).toContainText('Cygnus X-1');
+  if (await vue.count()) {
+    // l'image bouge toute seule, et le regard se tourne à la souris
+    await page.waitForTimeout(1500);
+    const a = await vue.screenshot({ path: `test-results/captures/trou-noir-6-${info.project.name}.png` });
+    await page.waitForTimeout(2500);
+    const b = await vue.screenshot();
+    expect(a.equals(b)).toBe(false);
+  }
   for (let i = 0; i < 4; i++) await suivant.click();
   await expect(suivant).toBeDisabled();
   await page.getByRole('button', { name: /^(Précédente|Previous)$/ }).click();
-  await expect(page.locator('.tn-compteur')).toHaveText(/8 (sur|of) 9/);
+  await expect(page.locator('.tn-compteur')).toHaveText(/9 (sur|of) 10/);
   expect(erreurs).toEqual([]);
 });

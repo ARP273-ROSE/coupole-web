@@ -70,6 +70,11 @@ export function pageAccueil(): Page {
     h('span', { class: 'carte-bibliotheque-icone', 'aria-hidden': 'true' }, icone('bibliotheque')),
     h('span', { class: 'carte-bibliotheque-titre', text: tr('web_bibliotheque_carte_titre') }),
     h('span', { class: 'carte-bibliotheque-texte' }));
+  // hors programme : la visite « Autour d'un trou noir » (images calculées, reprises d'Ergosphère)
+  const trouNoir = h('a', { class: 'carte-bibliotheque', href: '#/trou-noir' },
+    h('span', { class: 'carte-bibliotheque-icone', 'aria-hidden': 'true' }, icone('oeil')),
+    h('span', { class: 'carte-bibliotheque-titre', text: tr('tn_titre') }),
+    h('span', { class: 'carte-bibliotheque-texte', text: tr('tn_carte') }));
   const reprise = h('div', { class: 'reprise', hidden: true });
 
   const themes = h('div', { class: 'puces' });
@@ -125,7 +130,7 @@ export function pageAccueil(): Page {
       reprise,
     ),
     h('section', { class: 'section-accueil', 'aria-labelledby': 'titre-mes' }, h('div', { class: 'titre-section' }, h('h2', { id: 'titre-mes' }, icone('etoile'), tr('web_favoris')), h('a', { href: '#/favoris', text: tr('web_tout_voir') })), favoris),
-    h('section', { class: 'section-accueil', 'aria-labelledby': 'titre-modules' }, h('h2', { id: 'titre-modules', text: tr('web_modules') }), grille, biblio),
+    h('section', { class: 'section-accueil', 'aria-labelledby': 'titre-modules' }, h('h2', { id: 'titre-modules', text: tr('web_modules') }), grille, biblio, trouNoir),
     sectionBonus,
     h('section', { class: 'section-accueil', 'aria-labelledby': 'titre-themes' }, h('h2', { id: 'titre-themes', text: tr('web_animations_par_theme') }), themes),
   );
