@@ -155,7 +155,7 @@ test('import d’une sauvegarde version 1 (Mes modules) : les modules deviennent
 test('bibliothèque : onglets par type, tout le contenu rangé par module, filtres module et favoris, vignettes', async ({ page }) => {
   const s = await surveiller(page);
   await page.goto('./');
-  await page.locator('.carte-bibliotheque').click();
+  await page.locator('a.carte-bibliotheque[href="#/bibliotheque"]').click();
   await expect(page).toHaveURL(/#\/bibliotheque/);
   await expect(page.getByRole('tab', { name: /Questions/ })).toContainText('522');
   await expect(page.locator('#panneau-questions .groupe-biblio').first()).toContainText('Notions de base');
