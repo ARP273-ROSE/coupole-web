@@ -925,3 +925,5 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
 - [x] Publié le 06/12 (« publie ») : 0.12.0, web seul (pas de version jumelle de Coupole). Pas vu sur un vrai téléphone ni une vraie
   carte graphique (les essais tournent en rendu logiciel). Pas de jumeau dans l'appli de bureau. Suite possible : vol
   libre et instruments.
+- 0.12.1 (06/12) : la CI échouait sur `trou_noir.spec.ts` en chromium-tablette (rendu logiciel, délai d'une minute) ;
+  la résolution part de 0,35 puis monte, délai du test porté à 180 s.

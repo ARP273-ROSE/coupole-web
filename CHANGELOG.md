@@ -2,6 +2,11 @@
 
 *Français, puis [English](#english).*
 
+## 0.12.1 — 2026-12-06
+
+- Autour d’un trou noir : l’image démarre à résolution réduite puis s’affine, au lieu de démarrer fine et de saccader
+  sur un appareil lent.
+
 ## 0.12.0 — 2026-12-06 — Autour d’un trou noir
 
 - **Autour d’un trou noir** (`#/trou-noir`, carte dans les Calculateurs de TD) : visite guidée en neuf étapes
@@ -527,7 +532,12 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## English
 
-### Unreleased — Around a black hole
+## 0.12.1 — 2026-12-06
+
+- Around a black hole: the picture starts at reduced resolution and then sharpens, instead of starting sharp and
+  stuttering on a slow device.
+
+## 0.12.0 — 2026-12-06 — Around a black hole
 
 - **Around a black hole** (`#/trou-noir`, card in the Course calculators): a guided tour in nine captioned steps with
   nothing to fly — the shadow of Sagittarius A*, gravitational lensing of the stars, the accretion disc of Cygnus X-1
