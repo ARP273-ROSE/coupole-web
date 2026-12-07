@@ -2,6 +2,25 @@
 
 *Français, puis [English](#english).*
 
+## Non publié
+
+- **Gaia DR4** (publiée par l'ESA le 2 décembre 2026) dans les étoiles réelles d'Orion en 3D et des fiches au survol
+  (requêtes du 7 décembre 2026, réponses brutes gardées dans `outils/gaia_dr4/brut/` de Coupole). Parallaxe corrigée du
+  biais publié avec DR4 (`parallax − tentative_parallax_bias`, Lindegren et al. 2026), pour les seules solutions
+  principales (RUWE < 1,4, astrométrie non marquée peu fiable) ; correspondance des sources DR3 → DR4 de l'archive.
+  23 des 60 étoiles du jeu d'Orion passent en Gaia DR4, dont 17 qui étaient en Hipparcos 2007 (Tabit : 8,03 pc au
+  lieu de 8,07 ; Meissa : 357 pc au lieu de 337) ; 117 fiches des animations aussi (Merak : 24,2 pc au lieu de 25,9) ;
+  rayons et luminosités FLAME de DR4.
+- **Trapèze** : 388 ± 5 pc (VLBA) reste la distance affichée ; la fiche montre en comparaison la moyenne Gaia DR4 de
+  θ¹ Ori A, C et D, 399,7 ± 2,7 pc (au lieu de la moyenne Gaia DR3, 402 ± 4 pc) ; θ¹ Ori B, dont la solution DR4 n'a
+  pas de biais publié, est écartée. Vérifié par SageMath.
+- Écarts DR3 → DR4 calculés par SageMath (dépôt Coupole, `outils/gaia_dr4/comparaison_dr3_dr4.txt`) : 171 sources appariées, incertitude de parallaxe divisée par 2,8 en
+  médiane, 25 écarts de parallaxe supérieurs à 3σ, surtout des binaires (Wolf 424 A et B, 70 Oph A) et des étoiles
+  dont la source DR4 appariée n'est plus la même (ρ Ori, θ² Ori A).
+- Crédit : Gaia Collaboration 2016 (la mission) et Gaia Collaboration 2026, « Gaia Data Release 4: content and
+  properties » ; phrase de l'ESA et du DPAC dans `NOTICE`.
+- Mêmes données que Coupole (bureau).
+
 ## 0.13.0 — 2026-12-06 — Autour d’un trou noir : ça bouge
 
 - Le vaisseau se déplace vraiment dans chaque scène : orbites, **chute dans Sagittarius A\*** à travers l’horizon
@@ -540,6 +559,25 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 ---
 
 ## English
+
+## Unreleased
+
+- **Gaia DR4** (released by ESA on 2 December 2026) for the real stars of Orion in 3D and of the hover data sheets
+  (queries of 7 December 2026, raw answers kept in `outils/gaia_dr4/brut/` of Coupole). Parallax corrected for the
+  bias published with DR4 (`parallax − tentative_parallax_bias`, Lindegren et al. 2026), for main solutions only
+  (RUWE < 1.4, astrometry not flagged as unreliable); DR3 → DR4 source match from the archive. 23 of the 60 stars of
+  the Orion data set move to Gaia DR4, 17 of them from Hipparcos 2007 (Tabit: 8.03 pc instead of 8.07; Meissa: 357 pc
+  instead of 337); 117 data sheets of the animations too (Merak: 24.2 pc instead of 25.9); DR4 FLAME radii and
+  luminosities.
+- **Trapezium**: 388 ± 5 pc (VLBA) remains the displayed distance; the sheet shows for comparison the Gaia DR4 mean of
+  θ¹ Ori A, C and D, 399.7 ± 2.7 pc (instead of the Gaia DR3 mean, 402 ± 4 pc); θ¹ Ori B, whose DR4 solution has no
+  published bias, is left out. Checked by SageMath.
+- DR3 → DR4 differences computed by SageMath (Coupole repository, `outils/gaia_dr4/comparaison_dr3_dr4.txt`): 171 matched sources, parallax uncertainty divided by 2.8
+  (median), 25 parallax differences above 3σ, mostly binaries (Wolf 424 A and B, 70 Oph A) and stars whose matched DR4
+  source is no longer the same (ρ Ori, θ² Ori A).
+- Credit: Gaia Collaboration 2016 (the mission) and Gaia Collaboration 2026, “Gaia Data Release 4: content and
+  properties”; ESA/DPAC acknowledgement in `NOTICE`.
+- Same data as Coupole (desktop).
 
 ## 0.13.0 — 2026-12-06 — Around a black hole: it moves
 

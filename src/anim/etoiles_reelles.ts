@@ -1,8 +1,8 @@
 /**
  * Étoiles réelles dessinées par les animations (Grande Ourse 3D, horloge de la Grande Ourse, lever héliaque,
  * comparaison des repères, diagramme HR) : identifiant de leur fiche au survol, T_eff et couleur vraie (corps noir →
- * CIE 1931 → sRGB, src/calc/couleur_etoile.ts), distance (al) mise à jour.  Données : SIMBAD, Gaia DR3, Hipparcos 2007
- * (requêtes du 14/10/2026) ; même fichier que l'application de bureau.
+ * CIE 1931 → sRGB, src/calc/couleur_etoile.ts), distance (al) mise à jour.  Données : SIMBAD, Gaia DR4 et DR3, Hipparcos 2007
+ * (requêtes du 14/10/2026 ; Gaia DR4 : 07/12/2026) ; même fichier que l’application de bureau.
  */
 import DONNEES from '../donnees/genere/etoiles_reelles.json';
 import { couleur_etoile, rvb_hex } from '../calc/couleur_etoile';

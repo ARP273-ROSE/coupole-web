@@ -1,6 +1,6 @@
 /**
  * Fiches au survol (étoiles et nébuleuses) : chargées à la demande (morceau séparé), la première fois qu'une fiche est
- * demandée.  Chaque valeur porte sa source (SIMBAD, Gaia DR3, Hipparcos 2007, article) ; schéma :
+ * demandée.  Chaque valeur porte sa source (SIMBAD, Gaia DR4 et DR3, Hipparcos 2007, article) ; schéma :
  * fiche.schema.json du jeu de données d'Orion en 3D.  Même fichier que l'application de bureau.
  */
 

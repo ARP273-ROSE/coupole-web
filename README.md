@@ -116,7 +116,7 @@ TypeScript, Playwright, axe-core, types de Node), aucune à l’exécution.
 
 Licence Apache 2.0 (`LICENSE`). D’après ClassAction, University of Nebraska-Lincoln Astronomy Education (Apache 2.0) ;
 machine d’Anticythère adaptée d’Anticythere3D (même auteur), d’après Freeth et al. (Nature 2006, 2008 ; Scientific
-Reports 2021) ; Orion en 3D : SIMBAD (CDS), Gaia DR3 (ESA/DPAC), Hipparcos 2007, articles cités ; Gravité et orbites
+Reports 2021) ; Orion en 3D : SIMBAD (CDS), Gaia DR4 et DR3 (ESA/DPAC), Hipparcos 2007, articles cités ; Gravité et orbites
 d’après la simulation PhET « Gravity and Orbits » (PhET Interactive Simulations, University of Colorado Boulder), sans
 rien en reprendre (voir `NOTICE`) ; questions d’après
 ClassAction (Apache 2.0), fiches, tables et schémas écrits pour Coupole, photographies libres (crédits exacts) ; données et sources citées dans `NOTICE`. Polices Inter et STIX Two Math (SIL Open Font License 1.1) ; côtes Natural Earth (domaine public).
@@ -209,7 +209,7 @@ Playwright, axe-core, Node types), none at run time.
 
 Apache License 2.0 (`LICENSE`). After ClassAction, University of Nebraska-Lincoln Astronomy Education (Apache 2.0);
 Antikythera Mechanism adapted from Anticythere3D (same author), after Freeth et al. (Nature 2006, 2008; Scientific
-Reports 2021); Orion in 3D: SIMBAD (CDS), Gaia DR3 (ESA/DPAC), Hipparcos 2007, cited papers; Gravity and Orbits after
+Reports 2021); Orion in 3D: SIMBAD (CDS), Gaia DR4 and DR3 (ESA/DPAC), Hipparcos 2007, cited papers; Gravity and Orbits after
 the PhET simulation “Gravity and Orbits” (PhET Interactive Simulations, University of Colorado Boulder), reusing none
 of it (see `NOTICE`); questions after
 ClassAction (Apache 2.0), outlines, tables and diagrams written for Coupole, free photographs (exact credits);

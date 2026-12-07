@@ -933,3 +933,13 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   immobiles. Regard au doigt ou à la souris (`regarder`). Carte déplacée des TD vers l'accueil.
   Non élucidé : si son téléphone demande « réduire les animations », la page démarre en pause (comme les autres
   animations du site) ; à vérifier avec lui si l'image reste figée.
+
+## 07/12/2026 — Gaia DR4 (non publié)
+- Mêmes données que Coupole (bureau), exportées par `outils/exporter_coupole.py` : étoiles réelles d'Orion (23 sur 60 en
+  Gaia DR4, parallaxe corrigée du biais `tentative_parallax_bias`), 117 fiches des animations, textes FR/EN ; Trapèze en
+  comparaison DR4 399,7 ± 2,7 pc (défaut inchangé : VLBA 388 ± 5 pc).
+- `src/anim/fiche_texte.ts` : traductions des nouvelles méthodes (« Gaia DR4 (peu fiable) », « parallaxe brute »,
+  « biais de parallaxe »), identiques au bureau. Références `tests/references/{animations,orion3d_reference}.json`
+  régénérées ; NOTICE et README (crédits Gaia DR4 et DR3).
+- **Vérifié** : vitest 1 407 réussis, build OK ; e2e : fiches des animations à étoiles réelles, Orion en 3D.
+- Pas de version publiée.

@@ -63,7 +63,7 @@ describe('géométrie d’Orion en 3D (mêmes nombres que le bureau)', () => {
     expect(d['alf_ori']).toBeCloseTo(168.1, 1);
     expect(d['gam_ori']).toBeCloseTo(77.4, 1);
     expect(d['tet01_ori_c']).toBe(388);
-    expect(d['pi_03_ori']).toBeCloseTo(8.07, 2);
+    expect(d['pi_03_ori']).toBeCloseTo(8.03, 2); // Tabit : Gaia DR4 (Hipparcos 2007 avant : 8,07)
   });
 
   it('vue du ciel : œil au Soleil, perspective = gnomonique (nord en haut, est à gauche)', () => {

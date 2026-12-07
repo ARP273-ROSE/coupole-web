@@ -30,6 +30,8 @@ const METHODES_EN: Record<string, string> = {
   publiée: 'published',
   'SIMBAD (peu fiable)': 'SIMBAD (unreliable)',
   'Gaia DR3 (peu fiable)': 'Gaia DR3 (unreliable)',
+  'Gaia DR4 (peu fiable)': 'Gaia DR4 (unreliable)',
+  'Gaia DR4 (parallaxe brute)': 'Gaia DR4 (raw parallax)',
 };
 
 const EXPRESSIONS_EN: [RegExp, string][] = [
@@ -45,6 +47,11 @@ const EXPRESSIONS_EN: [RegExp, string][] = [
   [/naine de même sous-type/g, 'dwarf of the same subtype'],
   [/table révisée/g, 'revised table'],
   [/point zéro/g, 'zero point'],
+  [/\(correspondance de Gaia DR3 /g, '(match of Gaia DR3 '],
+  [/astrométrie des étoiles très brillantes/g, 'astrometry of the very bright stars'],
+  [/sans correction de biais/g, 'no bias correction'],
+  [/biais de parallaxe/g, 'parallax bias'],
+  [/\bbiais /g, 'bias '],
   // notes et commentaires des fiches d'Orion (âges, distances) : traduits plutôt que coupés
   [/Tête \(ISF\) ; la Queue s'étend jusqu'à ≈ 470 pc/g, 'Head (ISF); the Tail extends to ≈ 470 pc'],
   [/squelette 3D \(plage /g, '3D skeleton (range '],

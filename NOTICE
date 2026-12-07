@@ -303,14 +303,19 @@ interpolés, magnitude absolue de l'ancien étalonnage là où aucune n'est publ
 
 Orion en 3D, fiches au survol, couleur vraie des étoiles / Orion in 3D, hover data sheets, true star colours
 -------------------------------------------------------------------------------------------------------------
-Données préparées pour ce projet par son auteur (requêtes du 14/10/2026, gardées avec leur date) ; chaque valeur des
-fiches cite sa source / data prepared for this project by its author; each value of the data sheets cites its source.
+Données préparées pour ce projet par son auteur (requêtes du 14/10/2026 ; Gaia DR4 : 07/12/2026 ; gardées avec leur
+date) ; chaque valeur des fiches cite sa source / data prepared for this project by its author (Gaia DR4 queries of
+7 December 2026); each value of the data sheets cites its source.
   - This research has made use of the SIMBAD database, operated at CDS, Strasbourg, France.
   - This work has made use of data from the European Space Agency (ESA) mission Gaia
     (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC,
-    https://www.cosmos.esa.int/web/gaia/dpac/consortium). Gaia DR3 : Gaia Collaboration, Vallenari et al. 2023,
-    A&A 674, A1 ; point zéro des parallaxes : Lindegren et al. 2021, A&A 649, A4 ; FLAME : Creevey et al. 2023,
-    A&A 674, A26.
+    https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national
+    institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
+    Gaia : Gaia Collaboration, Prusti et al. 2016, A&A 595, A1 (la mission). Gaia DR4 (depuis le 07/12/2026 :
+    distances, FLAME, correspondance DR3 → DR4) : Gaia Collaboration 2026, « Gaia Data Release 4: content and
+    properties » ; biais des parallaxes (colonne tentative_parallax_bias) : Lindegren et al. 2026. Gaia DR3
+    (comparaison, et étoiles sans solution DR4 retenue) : Gaia Collaboration, Vallenari et al. 2023, A&A 674, A1 ;
+    point zéro des parallaxes : Lindegren et al. 2021, A&A 649, A4 ; FLAME : Creevey et al. 2023, A&A 674, A26.
   - Hipparcos, nouvelle réduction : F. van Leeuwen 2007, A&A 474, 653 (VizieR I/311).
   - Squelettes 3D d'Orion A, d'Orion B et de λ Orionis : Zucker et al. 2021, ApJ 919, 35, Harvard Dataverse
     doi:10.7910/DVN/YQYBRD, CC0 1.0.
