@@ -2817,3 +2817,137 @@ math {
   margin-top: 1rem;
   font-size: 0.9rem;
 }
+
+/* Panneau « Les équations, en direct » : cartes, formules à indices, valeurs vivantes alignées. */
+.tn-equations {
+  margin-top: 1.2rem;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.tn-equations > summary {
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.eq-intro,
+.eq-panneau {
+  margin: 0;
+  padding: 0 1rem;
+}
+.eq-panneau {
+  padding-bottom: 1rem;
+}
+.eq-unites,
+.eq-manuel {
+  font-size: 0.85rem;
+  color: var(--texte-2);
+}
+.eq-carte {
+  border-top: 1px solid var(--bord);
+  padding-top: 0.7rem;
+  margin-top: 0.9rem;
+}
+.eq-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+}
+.eq-entete h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.eq-cours {
+  font-size: 0.85rem;
+  color: var(--texte-2);
+  white-space: nowrap;
+}
+.eq-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  margin: 0.55rem 0;
+}
+.eq-formule {
+  font-size: 1.08rem;
+  white-space: nowrap;
+}
+.eq-ligne > .eq-formule + .eq-formule {
+  margin-left: 1.5rem;
+}
+.eq-formule sub,
+.eq-formule sup,
+.eq-texte sub,
+.eq-texte sup,
+.eq-note sub,
+.eq-note sup,
+.eq-sens sup,
+.eq-valeur sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+.eq-valeur {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--accent-fonce);
+  white-space: nowrap;
+}
+.eq-valeur.eq-terne,
+.eq-valeur.eq-total {
+  color: var(--texte-2);
+  font-weight: 400;
+}
+.eq-valeur.eq-total {
+  color: inherit;
+}
+.eq-note {
+  font-size: 0.85rem;
+  color: var(--texte-2);
+}
+.eq-defile {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  overflow-x: auto;
+  margin: 0.4rem 0;
+}
+.eq-matrice {
+  border-collapse: collapse;
+}
+.eq-matrice th {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--texte-2);
+  padding: 0.15rem 0.6rem;
+  text-align: right;
+  white-space: nowrap;
+}
+.eq-matrice td {
+  padding: 0.15rem 0.6rem;
+  text-align: right;
+}
+.eq-matrice:not(.eq-geodesique) td:first-of-type {
+  border-left: 2px solid var(--bord-fort);
+}
+.eq-matrice:not(.eq-geodesique) td:last-child {
+  border-right: 2px solid var(--bord-fort);
+}
+.eq-sens {
+  margin: 0.5rem 0 0.3rem;
+  color: var(--texte-2);
+  line-height: 1.5;
+}
+.eq-plus {
+  font-size: 0.92rem;
+}
+.eq-plus > summary {
+  cursor: pointer;
+  color: var(--texte-2);
+}
+.eq-plus p {
+  margin: 0.4rem 0;
+  line-height: 1.5;
+}

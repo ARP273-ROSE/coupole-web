@@ -1,7 +1,7 @@
 /**
  * Visite guidée « Autour d'un trou noir » (#/trou-noir) : la page s'ouvre depuis l'accueil, le nuanceur
  * compile et l'image n'est pas vide (là où le navigateur fournit WebGL 2 ; sinon le repli est dit), les étapes
- * s'enchaînent au bouton ; aucune erreur dans la console.
+ * s'enchaînent au bouton, le panneau des équations affiche les valeurs du film ; aucune erreur dans la console.
  */
 import { expect, test } from '@playwright/test';
 
@@ -26,6 +26,16 @@ test('Autour d’un trou noir : image calculée, étapes, repli', async ({ page 
     await page.waitForTimeout(1500);
     const image = await vue.screenshot({ path: `test-results/captures/trou-noir-1-${info.project.name}.png` });
     expect(image.length).toBeGreaterThan(8000);
+    // les équations en direct : orbite à r = 30, la norme vaut −1 et l'énergie (1 − 2/r)/√(1 − 3/r) = 0,9838
+    await page.locator('.tn-equations > summary').click();
+    const cartes = page.locator('.eq-carte');
+    await expect(cartes).toHaveCount(5);
+    await expect(cartes.nth(1).locator('.eq-valeur').last()).toHaveText(/^−1[.,]0000$/);
+    await expect(cartes.nth(3).locator('.eq-valeur').first()).toHaveText(/^0[.,]9838$/);
+    await expect(cartes.nth(0).locator('.eq-matrice .eq-valeur').first()).toHaveText(/^−0[.,]93\d\d$/);
+    await expect(cartes.nth(0).locator('.eq-cours')).toHaveText(/9c, 14b/);
+    await page.locator('.tn-equations').screenshot({ path: `test-results/captures/trou-noir-equations-${info.project.name}.png` });
+    await page.locator('.tn-equations > summary').click();
   } else if (info.project.name.startsWith('chromium')) {
     throw new Error('Chromium fournit WebGL 2 : l’image aurait dû être calculée');
   }

@@ -72,7 +72,7 @@ def principal() -> None:
     for scene in scenes['scenes']:
         scene['disque_profil'] = [float(f'{v:.7g}') for v in scene['disque_profil']]
         film = scene.pop('film')
-        assert len(film) == 19 * scene['images']
+        assert len(film) == 25 * scene['images']
         films.extend(film)
     if sys.byteorder != 'little':
         films.byteswap()

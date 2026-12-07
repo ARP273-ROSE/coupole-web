@@ -8,6 +8,7 @@ import { NUANCEUR } from '../relativite/genere/nuanceur';
 import * as V from '../relativite/visite';
 import { h, icone } from './dom';
 import type { Page } from './page_apropos';
+import { panneauEquations } from './panneau_equations';
 
 const SOMMETS = `#version 300 es
 in vec2 a_pos;
@@ -140,12 +141,15 @@ export function pageTrouNoir(): Page {
   const bPrec = h('button', { type: 'button', class: 'bouton' }, tr('tn_precedent'));
   const bPause = h('button', { type: 'button', class: 'bouton' }, tr('tn_pause'));
   const bSuiv = h('button', { type: 'button', class: 'bouton principal' }, tr('tn_suivant'));
+  const equations = panneauEquations();
+  const tiroir = h('details', { class: 'tn-equations' }, h('summary', { text: tr('tn_eq_ouvrir') }), h('p', { class: 'eq-intro', text: tr('tn_eq_intro') }), equations.el);
   const etat = h('p', { class: 'chargement', role: 'status', text: tr('web_chargement') });
   const el = h('div', { class: 'page page-trou-noir' },
     h('nav', { class: 'fil', 'aria-label': tr('web_retour') }, h('a', { href: '#/' }, icone('retour'), tr('web_nav_modules'))),
     h('h1', { text: tr('tn_titre') }), h('p', { class: 'chapo', text: tr('tn_intro') }),
     etat, canevas, h('p', { class: 'tn-source', text: tr('tn_geste') }), legende,
     h('div', { class: 'tn-commandes' }, bPrec, bPause, bSuiv, compteur),
+    tiroir,
     h('p', { class: 'tn-source', text: tr('tn_source') }));
 
   const reduit = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -163,6 +167,7 @@ export function pageTrouNoir(): Page {
   let echelle = 0.35;                  // part de la résolution de l'écran réellement calculée : on part bas, on affine
   let duree = 1 / IMAGES_PAR_S_VISEES;
   let compte = 0;
+  let majEquations = 0;              // instant (ms) de la dernière mise à jour des valeurs du panneau
 
   const afficher = (): void => {
     const texte = tr(V.ETAPES[etape]!.cle);
@@ -191,6 +196,9 @@ export function pageTrouNoir(): Page {
     afficher();
   });
   afficher();
+  tiroir.addEventListener('toggle', () => {
+    majEquations = 0;
+  });
 
   // Regard : glisser sur l'image tourne la tête (un demi-champ pour une demi-image), deux touches le recentrent.
   // Le glissement vertical au doigt reste au défilement de la page (touch-action: pan-y).
@@ -250,7 +258,13 @@ export function pageTrouNoir(): Page {
     const film = V.DUREE_FILM_S[e.scene]!;
     // un film qui boucle tourne sans fin ; la chute s'arrête un instant sur sa dernière image, puis reprend
     const p = scene.boucle ? temps / film : Math.min((temps % (film + V.ARRET_FIN_S)) / film, 1);
-    rendu.dessiner(V.regarder(V.cameraFilm(scene, p), lacet, tangage), scene, V.reglages(donnees, e), l, hh);
+    const cam = V.cameraFilm(scene, p);
+    rendu.dessiner(V.regarder(cam, lacet, tangage), scene, V.reglages(donnees, e), l, hh);
+    // les valeurs des équations suivent le film, quatre fois par seconde (lisible, et sans peser sur l'image)
+    if (tiroir.open && t - majEquations > 250) {
+      majEquations = t;
+      equations.maj(scene, cam);
+    }
   };
 
   void (async () => {
@@ -276,6 +290,7 @@ export function pageTrouNoir(): Page {
       etat.textContent = tr('tn_sans_webgl');
       canevas.remove();
       bPause.remove();
+      tiroir.remove();           // sans image, pas de film qui avance : les valeurs resteraient vides
     }
   })();
 

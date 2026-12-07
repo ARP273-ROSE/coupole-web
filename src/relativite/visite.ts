@@ -23,9 +23,17 @@ export interface Scene {
   images: number;
   /** le film se referme sur lui-même (orbite, tour) ; sinon il se rejoue depuis le début (chute) */
   boucle: boolean;
-  /** film du mouvement, rattaché au chargement : par image clé, position (3) puis covecteurs u, droite, haut, avant */
+  /**
+   * film du mouvement, rattaché au chargement : par image clé, position (3), covecteurs u, droite, haut, avant (16),
+   * puis pour les équations : −Γ^μ_αβ u^α u^β (4), invariant de Kretschmann, plus grande composante de Ricci
+   */
   film?: Float32Array;
+  /** unités géométriques de l'astre : GM/c³ en secondes, GM/c² en mètres, c⁴/GM en m/s² */
   temps_s: number;
+  longueur_m: number;
+  acceleration_ms2: number;
+  /** observateurs immobiles : les moteurs compensent exactement le terme de courbure */
+  moteurs: boolean;
 }
 
 export interface Donnees {
@@ -65,7 +73,7 @@ export const ETAPES: readonly Etape[] = [
 export const DUREE_FILM_S: readonly number[] = [28, 22, 24, 40, 22];
 /** Fin de la chute : l'image reste un instant sur la dernière avant de reprendre. */
 export const ARRET_FIN_S = 1.5;
-export const VALEURS_PAR_IMAGE = 19;
+export const VALEURS_PAR_IMAGE = 25;
 export const TABLE_N = 256;
 export const CASES_ETOILES = 128;
 /** demi-champ vertical : tan = 0,7 (comme Ergosphère) */
