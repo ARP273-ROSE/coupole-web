@@ -4,6 +4,12 @@
 
 ## Non publié
 
+- **Autour d'un trou noir : les équations, en direct.** Sous l'image, un panneau à ouvrir montre cinq cartes
+  (métrique g_μν, quadrivitesse, équation géodésique, grandeurs conservées, courbure et équation d'Einstein) : la
+  formule, ses valeurs à l'endroit où se trouve le vaisseau, ce qu'elle signifie, deux niveaux pour aller plus loin
+  et la séance du cours de relativité générale où elle est établie. Les nombres suivent le film ; les termes qui
+  demandent de dériver la métrique (Γ, Kretschmann, Ricci) sont calculés par le cœur d'Ergosphère et exportés image
+  par image.
 - **Gaia DR4** (publiée par l'ESA le 2 décembre 2026) dans les étoiles réelles d'Orion en 3D et des fiches au survol
   (requêtes du 7 décembre 2026, réponses brutes gardées dans `outils/gaia_dr4/brut/` de Coupole). Parallaxe corrigée du
   biais publié avec DR4 (`parallax − tentative_parallax_bias`, Lindegren et al. 2026), pour les seules solutions
@@ -562,6 +568,11 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## Unreleased
 
+- **Around a black hole: the equations, live.** Below the picture, a panel to open shows five cards (metric g_μν,
+  four-velocity, geodesic equation, conserved quantities, curvature and Einstein's equation): the formula, its
+  values where the ship is, what it means, two levels to go further and the general relativity course session
+  where it is established. The numbers follow the film; the terms that require differentiating the metric
+  (Γ, Kretschmann, Ricci) are computed by the Ergosphère core and exported frame by frame.
 - **Gaia DR4** (released by ESA on 2 December 2026) for the real stars of Orion in 3D and of the hover data sheets
   (queries of 7 December 2026, raw answers kept in `outils/gaia_dr4/brut/` of Coupole). Parallax corrected for the
   bias published with DR4 (`parallax − tentative_parallax_bias`, Lindegren et al. 2026), for main solutions only
