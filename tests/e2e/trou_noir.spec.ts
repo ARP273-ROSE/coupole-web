@@ -46,7 +46,13 @@ test('Autour d’un trou noir : image calculée, étapes, repli', async ({ page 
     throw new Error('Chromium fournit WebGL 2 : l’image aurait dû être calculée');
   }
   const suivant = page.getByRole('button', { name: /^(Suivante|Next)$/ });
-  for (let i = 0; i < 4; i++) await suivant.click();
+  // la visite avance seule : sur une machine lente, l'étape 1 a pu se terminer pendant la lecture des équations
+  const precedent = page.getByRole('button', { name: /^(Précédente|Previous)$/ });
+  for (let i = 0; i < 12; i++) {
+    const n = Number(/(\d+) (sur|of)/.exec((await page.locator('.tn-compteur').textContent()) ?? '')?.[1]);
+    if (n === 5) break;
+    await (n < 5 ? suivant : precedent).click();
+  }
   await expect(page.locator('.tn-compteur')).toHaveText(/5 (sur|of) 10/);
   await expect(page.locator('.tn-legende')).toContainText(/horizon/);
   if (await vue.count()) {
