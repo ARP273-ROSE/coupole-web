@@ -10,15 +10,107 @@ import { h } from './dom';
 
 const AXES = ['t', 'x', 'y', 'z'];
 
-/** Formule avec indices `_{…}` et exposants `^{…}`, rendue en <sub> et <sup>. */
+const NS_MATHS = 'http://www.w3.org/1998/Math/MathML';
+const EXPOSANTS: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−' };
+
+function m(nom: string, ...enfants: (Element | string)[]): Element {
+  const el = document.createElementNS(NS_MATHS, nom);
+  el.append(...enfants);
+  return el;
+}
+
+/** Lit le groupe `{…}` qui commence en `i` (accolades équilibrées) : son contenu et l'indice qui le suit. */
+function groupe(car: string[], i: number): [string, number] {
+  let niveau = 0;
+  for (let k = i; k < car.length; k++) {
+    if (car[k] === '{') niveau++;
+    else if (car[k] === '}' && --niveau === 0) return [car.slice(i + 1, k).join(''), k + 1];
+  }
+  return [car.slice(i + 1).join(''), car.length];
+}
+
+/** Les atomes MathML d'une formule : lettres en italique, indices et exposants superposés, fractions empilées. */
+function atomes(texte: string): Element[] {
+  const car = [...texte];
+  const out: Element[] = [];
+  const attacher = (genre: '_' | '^', script: Element): void => {
+    const base = out.pop() ?? m('mrow');
+    const autre = genre === '_' ? 'msup' : 'msub';
+    if (base.localName === autre && base.children.length === 2) {
+      const [b, s] = [base.children[0]!, base.children[1]!];
+      out.push(genre === '_' ? m('msubsup', b, script, s) : m('msubsup', b, s, script));
+    } else out.push(m(genre === '_' ? 'msub' : 'msup', base, script));
+  };
+  let i = 0;
+  while (i < car.length) {
+    const c = car[i]!;
+    if (c === ' ' || c === ' ') i++;
+    else if (c === '\\' && car.slice(i, i + 6).join('') === '\\frac{') {
+      const [haut, j] = groupe(car, i + 5);
+      const [bas, k] = groupe(car, j);
+      out.push(m('mfrac', m('mrow', ...atomes(haut)), m('mrow', ...atomes(bas))));
+      i = k;
+    } else if ((c === '_' || c === '^') && car[i + 1] === '{') {
+      const [contenu, j] = groupe(car, i + 1);
+      attacher(c, m('mrow', ...atomes(contenu)));
+      i = j;
+    } else if (c in EXPOSANTS) {
+      let v = '';
+      while (i < car.length && car[i]! in EXPOSANTS) v += EXPOSANTS[car[i++]!];
+      attacher('^', m('mn', v));
+    } else if (/[0-9½]/.test(c)) {
+      let v = '';
+      while (i < car.length && (/[0-9½]/.test(car[i]!) || (/[.,]/.test(car[i]!) && /[0-9]/.test(car[i + 1] ?? '')))) v += car[i++];
+      out.push(m('mn', v));
+    } else if (car.slice(i, i + 3).join('') === 'max') {
+      out.push(m('mi', 'max'), m('mo', '⁡'));
+      i += 3;
+    } else if (/[A-Za-zΑ-Ωα-ω∂]/u.test(c)) {
+      const lettre = m('mi', c);
+      if (/[Α-Ω]/u.test(c)) lettre.setAttribute('mathvariant', 'normal');     // capitales grecques droites, comme en LaTeX
+      out.push(lettre);
+      i++;
+    } else {
+      const op = m('mo', c);
+      if ('()|'.includes(c)) {
+        // parenthèses et barres à leur taille : celles d'une ligne entourent des valeurs écrites hors de la formule
+        op.setAttribute('stretchy', 'false');
+        if (c === '|') (op.setAttribute('lspace', '0.1em'), op.setAttribute('rspace', '0.1em'));
+      }
+      out.push(op);
+      i++;
+    }
+  }
+  return out;
+}
+
+/** Une formule (indices `_{…}`, exposants `^{…}` ou ²³, fractions `\frac{…}{…}`) rendue en MathML. */
+export function maths(texte: string): Element {
+  const el = m('math', ...atomes(texte));
+  el.setAttribute('alttext', texte.replace(/[_^]\{([^{}]*)\}/g, '$1').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)'));
+  return el;
+}
+
+/** Dans une phrase, une suite de mots à indices ou exposants est une formule. */
+const MOT_MATHS = String.raw`[^\s]*[_^]\{[^}]*\}[^\s]*`;
+const SUITE_MATHS = new RegExp(`${MOT_MATHS}(?:\\s+(?:[=+−]\\s+)?${MOT_MATHS})*`, 'gu');
+
+/** Formule seule (classe `eq-formule`) ou phrase contenant des formules (autres classes). */
 export function formule(texte: string, classe = 'eq-formule'): HTMLElement {
   const el = h('span', { class: classe });
-  const motif = /([_^])\{([^}]*)\}/g;
+  if (classe === 'eq-formule') {
+    el.append(maths(texte));
+    return el;
+  }
   let debut = 0;
-  for (let m = motif.exec(texte); m; m = motif.exec(texte)) {
-    if (m.index > debut) el.append(texte.slice(debut, m.index));
-    el.append(h(m[1] === '_' ? 'sub' : 'sup', { text: m[2]! }));
-    debut = m.index + m[0].length;
+  for (const trouve of texte.matchAll(SUITE_MATHS)) {
+    // la ponctuation finale reste dans la phrase, ainsi qu'une parenthèse fermante sans ouvrante
+    let corps = trouve[0].replace(/[.,;:…]+$/u, '');
+    const solde = (t: string): number => [...t].reduce((n, c) => n + (c === '(' ? 1 : c === ')' ? -1 : 0), 0);
+    while (corps.endsWith(')') && solde(corps) < 0) corps = corps.slice(0, -1).replace(/[.,;:…]+$/u, '');
+    if (trouve.index > debut) el.append(texte.slice(debut, trouve.index));
+    el.append(maths(corps));
+    debut = trouve.index + corps.length;
   }
   if (debut < texte.length) el.append(texte.slice(debut));
   return el;
@@ -100,18 +192,18 @@ export function panneauEquations(): PanneauEquations {
     unites,
     carte(1, '9c, 14b',
       h('p', { class: 'eq-ligne' }, formule('ds² = g_{μν} dx^{μ} dx^{ν}'), formule('g_{μν} = η_{μν} + f l_{μ} l_{ν}')),
-      h('p', { class: 'eq-ligne' }, formule('f = 2r³ / (r⁴ + a²z²) = '), vF.el, h('span', { class: 'eq-note', text: tr('tn_eq_plat') })),
-      h('div', { class: 'eq-defile' }, h('span', { class: 'eq-formule' }, formule('g_{μν} =')), table),
+      h('p', { class: 'eq-ligne' }, formule('f = \\frac{2r³}{r⁴ + a²z²} ='), vF.el, h('span', { class: 'eq-note', text: tr('tn_eq_plat') })),
+      h('div', { class: 'eq-defile' }, formule('g_{μν} ='), table),
       e1),
     carte(2, '11a',
-      h('p', { class: 'eq-ligne' }, formule('u^{μ} = dx^{μ}/dτ = ('), ...vU.flatMap((v, k) => (k < 3 ? [v.el, ' ; '] : [v.el])), ')'),
+      h('p', { class: 'eq-ligne' }, formule('u^{μ} = \\frac{dx^{μ}}{dτ} = ('), ...vU.flatMap((v, k) => (k < 3 ? [v.el, ' ; '] : [v.el])), formule(')')),
       h('p', { class: 'eq-ligne' }, formule('g_{μν} u^{μ} u^{ν} = '), vNorme.el, h('span', { class: 'eq-note', text: tr('tn_eq_toujours') })),
       e2),
     carte(3, '7a, 9a',
-      h('p', { class: 'eq-ligne' }, formule('d²x^{μ}/dτ² = − Γ^{μ}_{αβ} u^{α} u^{β} + a^{μ}')),
+      h('p', { class: 'eq-ligne' }, formule('\\frac{d²x^{μ}}{dτ²} = − Γ^{μ}_{αβ} u^{α} u^{β} + a^{μ}')),
       h('div', { class: 'eq-defile' }, h('table', { class: 'eq-matrice eq-geodesique' },
-        h('thead', {}, h('tr', {}, h('th', {}), h('th', { scope: 'col' }, tr('tn_eq_courbure') + ' ', formule('−Γuu', 'eq-texte')),
-          h('th', { scope: 'col' }, tr('tn_eq_moteurs') + ' ', formule('a', 'eq-texte')), h('th', { scope: 'col', text: tr('tn_eq_total') }))),
+        h('thead', {}, h('tr', {}, h('th', {}), h('th', { scope: 'col' }, tr('tn_eq_courbure') + ' ', maths('−Γuu')),
+          h('th', { scope: 'col' }, tr('tn_eq_moteurs') + ' ', maths('a')), h('th', { scope: 'col', text: tr('tn_eq_total') }))),
         h('tbody', {}, ...AXES.map((a, k) => h('tr', {}, h('th', { scope: 'row', text: 'μ = ' + a }), h('td', {}, vC[k]!.el), h('td', {}, vM[k]!.el), h('td', {}, vT[k]!.el)))))),
       e3),
     carte(4, '13b',
@@ -119,7 +211,7 @@ export function panneauEquations(): PanneauEquations {
       h('p', { class: 'eq-ligne' }, formule('L_{z} = x u_{y} − y u_{x} = '), vL.el),
       h('p', { class: 'eq-sens', text: tr('tn_eq_e4') })),
     carte(5, '9b, 10b, 12b',
-      h('p', { class: 'eq-ligne' }, formule('G_{μν} = (8πG/c⁴) T_{μν}'), formule(tr('tn_eq_vide'), 'eq-note')),
+      h('p', { class: 'eq-ligne' }, formule('G_{μν} = \\frac{8πG}{c⁴} T_{μν}'), formule(tr('tn_eq_vide'), 'eq-note')),
       h('p', { class: 'eq-ligne' }, formule('max |R_{μν}| = '), vRicci.el, h('span', { class: 'eq-note', text: tr('tn_eq_verifie') })),
       h('p', { class: 'eq-ligne' }, formule('K = R_{μανβ} R^{μανβ} = '), vK.el, schw),
       h('p', { class: 'eq-sens', text: tr('tn_eq_e5') })),

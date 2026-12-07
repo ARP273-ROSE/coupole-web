@@ -35,6 +35,12 @@ test('Autour d’un trou noir : image calculée, étapes, repli', async ({ page 
     await expect(cartes.nth(0).locator('.eq-matrice .eq-valeur').first()).toHaveText(/^−0[.,]93\d\d$/);
     await expect(cartes.nth(0).locator('.eq-cours')).toHaveText(/9c, 14b/);
     await page.locator('.tn-equations').screenshot({ path: `test-results/captures/trou-noir-equations-${info.project.name}.png` });
+    // formules composées en MathML : fractions empilées, indices et exposants superposés
+    expect(await page.locator('.eq-carte .eq-ligne math mfrac').count()).toBe(4);
+    await expect(cartes.nth(2).locator('.eq-ligne math msubsup')).toHaveCount(1);
+    await page.locator('.eq-plus').evaluateAll((d) => d.forEach((e) => ((e as HTMLDetailsElement).open = true)));
+    expect(await page.locator('.eq-plus math').count()).toBeGreaterThan(10);
+    await page.locator('.tn-equations').screenshot({ path: `test-results/captures/trou-noir-equations-plus-${info.project.name}.png` });
     await page.locator('.tn-equations > summary').click();
   } else if (info.project.name.startsWith('chromium')) {
     throw new Error('Chromium fournit WebGL 2 : l’image aurait dû être calculée');
