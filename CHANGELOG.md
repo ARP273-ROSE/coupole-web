@@ -27,6 +27,12 @@
 - Crédit : Gaia Collaboration 2016 (la mission) et Gaia Collaboration 2026, « Gaia Data Release 4: content and
   properties » ; phrase de l'ESA et du DPAC dans `NOTICE`.
 - Mêmes données que Coupole (bureau).
+- **Parallaxe de Proxima du Centaure** (animation « parallaxe ») : Gaia DR4 corrigée du biais publié, 768,0851 mas
+  (1,301939 pc), au lieu de Gaia DR3 (768,0665 mas) ; requête et calcul SageMath dans `outils/gaia_dr4/` de Coupole.
+  Les valeurs affichées (trois chiffres : 0,768″, 1,30 pc, 4,25 al) ne changent pas.
+- **Fiche « Parallaxe et distance »** : Gaia DR4 publiée le 2 décembre 2026 (66 mois, environ 2,8 milliards de
+  sources, données d'époque) au lieu de « annoncée » ; référence « Gaia Data Release 4. Content and Properties »
+  (Gaia Collaboration, Brown et al., arXiv:2612.06191, acceptée dans A&A).
 
 ## 0.13.0 — 2026-12-06 — Autour d’un trou noir : ça bouge
 
@@ -591,6 +597,12 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 - Credit: Gaia Collaboration 2016 (the mission) and Gaia Collaboration 2026, “Gaia Data Release 4: content and
   properties”; ESA/DPAC acknowledgement in `NOTICE`.
 - Same data as Coupole (desktop).
+- **Parallax of Proxima Centauri** (“parallax” animation): Gaia DR4 corrected for the published bias, 768.0851 mas
+  (1.301939 pc), instead of Gaia DR3 (768.0665 mas); query and SageMath computation in Coupole's `outils/gaia_dr4/`.
+  The displayed values (three digits: 0.768″, 1.30 pc, 4.25 ly) do not change.
+- **“Parallax and distance” sheet**: Gaia DR4 released on 2 December 2026 (66 months, about 2.8 billion sources, epoch
+  data) instead of “announced”; reference “Gaia Data Release 4. Content and Properties” (Gaia Collaboration, Brown et
+  al., arXiv:2612.06191, accepted in A&A).
 
 ## 0.13.0 — 2026-12-06 — Around a black hole: it moves
 

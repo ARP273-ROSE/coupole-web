@@ -944,6 +944,14 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
 - **Vérifié** : vitest 1 407 réussis, build OK ; e2e : fiches des animations à étoiles réelles, Orion en 3D.
 - Pas de version publiée.
 
+## 07/12/2026 (suite) — fiche « Parallaxe et distance » et Proxima en Gaia DR4 (non publié)
+- Jumeau de Coupole (section du même jour dans son PROGRESSION.md : requête, SageMath). Contenu réimporté
+  (`outils/importer_contenu.py`) : seuls `public/contenu/fiches/stellarprops2_parallax.json` et `public/contenu/sources.json`
+  changent (DR4 publiée le 2/12/2026 ; référence arXiv:2612.06191). `src/anim/animations/parallaxe.ts` : Proxima
+  768,0851 mas (Gaia DR4 corrigée du biais) au lieu de 768,0665 (DR3) ; bulle d'aide réexportée (`exporter_coupole.py`).
+  NOTICE : référence DR4 précisée.
+- Vérifié : vitest 1 407/1 407, build, Playwright `modules.spec.ts` (chromium-bureau, 6/6).
+
 ## 07/12/2026 — « Autour d'un trou noir » : les équations en direct
 
 - Panneau à ouvrir sous l'image : cinq cartes (métrique, quadrivitesse, géodésique, grandeurs conservées, courbure),

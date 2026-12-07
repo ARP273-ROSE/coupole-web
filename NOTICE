@@ -312,9 +312,9 @@ date) ; chaque valeur des fiches cite sa source / data prepared for this project
     https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national
     institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
     Gaia : Gaia Collaboration, Prusti et al. 2016, A&A 595, A1 (la mission). Gaia DR4 (depuis le 07/12/2026 :
-    distances, FLAME, correspondance DR3 → DR4) : Gaia Collaboration 2026, « Gaia Data Release 4: content and
-    properties » ; biais des parallaxes (colonne tentative_parallax_bias) : Lindegren et al. 2026. Gaia DR3
-    (comparaison, et étoiles sans solution DR4 retenue) : Gaia Collaboration, Vallenari et al. 2023, A&A 674, A1 ;
+    distances, FLAME, correspondance DR3 → DR4) : Gaia Collaboration, Brown et al. 2026, « Gaia Data Release 4.
+    Content and Properties », arXiv:2612.06191 (acceptée dans A&A) ; biais des parallaxes (colonne
+    tentative_parallax_bias) : Lindegren et al. 2026. Gaia DR3 (comparaison, et étoiles sans solution DR4 retenue) : Gaia Collaboration, Vallenari et al. 2023, A&A 674, A1 ;
     point zéro des parallaxes : Lindegren et al. 2021, A&A 649, A4 ; FLAME : Creevey et al. 2023, A&A 674, A26.
   - Hipparcos, nouvelle réduction : F. van Leeuwen 2007, A&A 474, 653 (VizieR I/311).
   - Squelettes 3D d'Orion A, d'Orion B et de λ Orionis : Zucker et al. 2021, ApJ 919, 35, Harvard Dataverse

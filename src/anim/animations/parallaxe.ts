@@ -10,8 +10,9 @@ import { type Peintre, Pt, Rect } from '../../noyau/peintre';
 import { fixe, proundn } from '../../noyau/py';
 import { Animation, type Saisie } from '../base';
 
-// Parallaxes de référence (mas) : Proxima du Centaure (Gaia DR3), Sirius et Véga (nouvelle réduction d'Hipparcos)
-const EXEMPLES: [string, number][] = [['proxima', 768.0665], ['sirius', 379.21], ['vega', 130.23]];
+// Parallaxes de référence (mas) : Proxima du Centaure (Gaia DR4, parallax − tentative_parallax_bias ; requête et calcul
+// SageMath dans outils/gaia_dr4 de Coupole), Sirius et Véga (nouvelle réduction d'Hipparcos)
+const EXEMPLES: [string, number][] = [['proxima', 768.0851], ['sirius', 379.21], ['vega', 130.23]];
 
 /** n chiffres significatifs (comme Math.toSigDigits de l'original), dans la langue courante. */
 export function chiffres(x: number, n = 3): string {
