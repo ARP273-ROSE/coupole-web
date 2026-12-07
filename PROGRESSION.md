@@ -943,3 +943,15 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   régénérées ; NOTICE et README (crédits Gaia DR4 et DR3).
 - **Vérifié** : vitest 1 407 réussis, build OK ; e2e : fiches des animations à étoiles réelles, Orion en 3D.
 - Pas de version publiée.
+
+## 07/12/2026 — « Autour d'un trou noir » : les équations en direct
+
+- Panneau à ouvrir sous l'image : cinq cartes (métrique, quadrivitesse, géodésique, grandeurs conservées, courbure),
+  valeurs qui suivent le film, « Aller plus loin » à deux niveaux, lien vers le chapitre 5 du manuel d'Ergosphère.
+  Code : `src/relativite/equations.ts`, `src/app/panneau_equations.ts` ; les films portent 25 valeurs par image
+  (les termes dérivés de la métrique viennent du cœur d'Ergosphère, `outils/exporter_ergosphere.py`).
+- Publié sur demande de l'utilisateur (commits 259f00b et 5228941).
+- Formules composées en MathML (fractions empilées, indices et exposants superposés, police STIX Two Math déjà
+  embarquée) : commit 40ddb14, **en local, pas encore publié**.
+- Non porté : le pilotage (sur le web le vaisseau vole seul) ; le chapitre du manuel reste un PDF en lien.
+- Pistes : Riemann composante par composante, Γ un par un, transport parallèle, diagramme de Kruskal.
