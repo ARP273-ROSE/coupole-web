@@ -2818,6 +2818,66 @@ math {
   font-size: 0.9rem;
 }
 
+/* Vol piloté : état du vol, manche à quatre boutons (à tenir enfoncés), réglages. */
+.tn-pilote {
+  margin-top: 0.8rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.tn-pilote[hidden] {
+  display: none;
+}
+.tn-pilote-etat {
+  margin: 0;
+  font-weight: 600;
+}
+.tn-pilote-mesures {
+  margin: 0.2rem 0 0.7rem;
+  font-size: 0.9rem;
+  color: var(--texte-2);
+  font-variant-numeric: tabular-nums;
+}
+.tn-pilote-commandes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.5rem;
+}
+.tn-manche {
+  display: grid;
+  grid-template: 'a vers b' 'gauche oppose droite' / 3.2rem 3.2rem 3.2rem;
+  gap: 0.3rem;
+}
+.tn-manche .bouton {
+  min-height: 3rem;
+  padding: 0;
+  justify-content: center;
+  font-size: 1.3rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.tn-manche-vers {
+  grid-area: vers;
+}
+.tn-manche-gauche {
+  grid-area: gauche;
+}
+.tn-manche-droite {
+  grid-area: droite;
+}
+.tn-manche-oppose {
+  grid-area: oppose;
+}
+.tn-pilote-reglages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 /* Panneau « Les équations, en direct » : cartes, formules à indices, valeurs vivantes alignées. */
 .tn-equations {
   margin-top: 1.2rem;

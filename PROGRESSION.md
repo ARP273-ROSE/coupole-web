@@ -963,3 +963,20 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   embarquée) : commit 40ddb14, **en local, pas encore publié**.
 - Non porté : le pilotage (sur le web le vaisseau vole seul) ; le chapitre du manuel reste un PDF en lien.
 - Pistes : Riemann composante par composante, Γ un par un, transport parallèle, diagramme de Kruskal.
+
+## 08/12/2026 — « Autour d'un trou noir » : prendre les commandes (en local, pas encore publié)
+
+- Bouton « Prendre les commandes » : le vaisseau est repris à l'image courante du film (position et vitesse), puis
+  avancé par le cœur d'Ergosphère compilé en WebAssembly (`public/trou-noir/vol.wasm`, 61 Ko, chargé au premier clic,
+  mis en cache hors ligne). Pilotage assisté : flèches du clavier ou manche à quatre boutons tenus enfoncés ; poussée
+  ÷10 / ×10, temps plus lent / plus rapide, Recommencer, retour à la visite. Le panneau des équations reçoit la
+  quadri-accélération des moteurs.
+- Code : `src/relativite/vol.ts` (chargement vérifié, réglages de départ), `src/app/page_trou_noir.ts` (poste de
+  pilotage), `outils/exporter_ergosphere.py` (copie le module et inscrit son empreinte et le commit d'origine dans
+  `src/relativite/genere/vol.ts`).
+- 🔴 Recompiler le module dans Ergosphère (`outils/construire_web.sh`) impose de relancer l'export ici : la page
+  refuse un module dont la taille ou l'empreinte SHA-256 ne sont pas celles inscrites.
+- Sécurité : empreinte vérifiée avant compilation, aucun import, liste d'exports fermée, numéro de disposition,
+  entrées bornées des deux côtés ; CSP `script-src 'self' 'wasm-unsafe-eval'` (vite.config.ts).
+- Essais : `tests/unit/vol_trou_noir.test.ts` (8), second essai de `tests/e2e/trou_noir.spec.ts`.
+- Non porté d'Ergosphère : pilotage libre (orientation à la main), schémas d'espace-temps, mode voyage, cours par phase.

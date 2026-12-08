@@ -75,3 +75,67 @@ test('Autour d’un trou noir : image calculée, étapes, repli', async ({ page 
   await expect(page.locator('.tn-compteur')).toHaveText(/9 (sur|of) 10/);
   expect(erreurs).toEqual([]);
 });
+
+test('Autour d’un trou noir : prendre les commandes (cœur d’Ergosphère en WebAssembly)', async ({ page }, info) => {
+  test.setTimeout(180_000);
+  const erreurs: string[] = [];
+  page.on('pageerror', (e) => erreurs.push(String(e)));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/Refused to apply a stylesheet/i.test(m.text())) erreurs.push(m.text());
+  });
+  await page.goto('./#/trou-noir');
+  const vue = page.locator('canvas.tn-vue[data-pret]');
+  await expect(vue.or(page.locator('.tn-sans-webgl'))).toBeVisible({ timeout: 90_000 });
+  const piloter = page.locator('.tn-piloter');
+  if (!(await vue.count())) {
+    await expect(piloter).toHaveCount(0);      // sans image, pas de pilotage
+    return;
+  }
+  const poste = page.locator('.tn-pilote');
+  await expect(poste).toBeHidden();
+  await piloter.click();
+  // le module est téléchargé, vérifié (empreinte) et compilé malgré la politique de sécurité stricte
+  await expect(poste).toBeVisible({ timeout: 30_000 });
+  await expect(piloter).toHaveText(/Reprendre la visite|Back to the tour/);
+  await expect(page.locator('.tn-compteur')).toBeHidden();
+  const etat = page.locator('.tn-pilote-etat');
+  const rayon = async (): Promise<number> => Number(/r = ([\d.,\s]+) GM/.exec((await page.locator('.tn-pilote-mesures').textContent()) ?? '')?.[1]?.replace(/\s/g, '').replace(',', '.'));
+  await expect(etat).toHaveText(/moteurs coupés|engines off/);
+  const r0 = await rayon();
+  expect(r0).toBeGreaterThan(29);
+  expect(r0).toBeLessThan(31);
+  await expect(page.locator('.tn-pilote-mesures')).toHaveText(/(1[\s ]?000|1,000) g/);
+  // les équations : moteurs coupés, la colonne des moteurs est nulle
+  await page.locator('.tn-equations > summary').click();
+  const moteurs = page.locator('.eq-moteur');
+  await expect(moteurs).toHaveCount(4);
+  await expect(moteurs.nth(1)).toHaveText(/^\+0[.,]0000$/);
+  // pousser vers l'astre : au clavier sur ordinateur, au bouton du manche tenu enfoncé ailleurs
+  const clavier = info.project.name.endsWith('bureau');
+  const bouton = page.locator('.tn-manche-vers');
+  if (clavier) await page.keyboard.down('ArrowUp');
+  else {
+    await bouton.scrollIntoViewIfNeeded();
+    await bouton.hover();
+    await page.mouse.down();
+  }
+  await expect(etat).toHaveText(/poussée vers l’astre|thrust towards the body/);
+  await expect.poll(async () => (await moteurs.allTextContents()).some((t) => !/^\+0[.,]0000$/.test(t)), { timeout: 15_000 }).toBe(true);
+  await expect.poll(rayon, { timeout: 60_000 }).toBeLessThan(r0 - 1);
+  await expect(etat).toHaveText(/Vous vous approchez|You are getting closer/);
+  await page.locator('.page-trou-noir').screenshot({ path: `test-results/captures/trou-noir-pilote-${info.project.name}.png` });
+  if (clavier) await page.keyboard.up('ArrowUp');
+  else await page.mouse.up();
+  await expect(etat).toHaveText(/moteurs coupés|engines off/);
+  // la norme de la quadrivitesse reste −1 sous la poussée
+  await expect(page.locator('.eq-carte').nth(1).locator('.eq-valeur').last()).toHaveText(/^−1[.,]0000$/);
+  // régler la poussée, recommencer, puis rendre la main à la visite
+  await page.getByRole('button', { name: /^(Poussée × 10|Thrust × 10)$/ }).click();
+  await expect(page.locator('.tn-pilote-mesures')).toHaveText(/(10[\s ]?000|10,000) g/);
+  await page.getByRole('button', { name: /^(Recommencer|Restart)$/ }).click();
+  await expect.poll(rayon).toBeGreaterThan(29);
+  await piloter.click();
+  await expect(poste).toBeHidden();
+  await expect(page.locator('.tn-compteur')).toBeVisible();
+  expect(erreurs).toEqual([]);
+});

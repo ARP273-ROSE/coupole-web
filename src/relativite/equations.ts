@@ -44,8 +44,12 @@ export function champs(x: number, y: number, z: number, a: number): { r: number;
   return { r, f: (2 * r2 * r) / (r2 * r2 + a * a * z * z), l: [1, (r * x + a * y) / (r2 + a * a), (r * y - a * x) / (r2 + a * a), z / r] };
 }
 
-/** Les grandeurs affichées, à partir d'une image du film (voir cameraFilm) et de sa scène. */
-export function grandeurs(scene: Scene, image: readonly number[]): Grandeurs {
+/**
+ * Les grandeurs affichées, à partir d'une image du film (voir cameraFilm) et de sa scène.  `moteurs` : en vol piloté,
+ * la quadri-accélération a^μ fournie par les moteurs (sinon elle se déduit de la scène : nulle en chute libre,
+ * opposée au terme de courbure pour un observateur immobile).
+ */
+export function grandeurs(scene: Scene, image: readonly number[], moteurs?: readonly number[]): Grandeurs {
   const [x, y, z] = [image[0]!, image[1]!, image[2]!];
   const { r, f, l } = champs(x, y, z, scene.rotation);
   const g: number[] = [];
@@ -60,7 +64,7 @@ export function grandeurs(scene: Scene, image: readonly number[]): Grandeurs {
     r, f, g, u, uBas,
     norme: u.reduce((s, v, k) => s + v * uBas[k]!, 0),
     courbure,
-    moteurs: courbure.map((v) => (scene.moteurs ? -v : 0)),
+    moteurs: moteurs ? moteurs.slice(0, 4) : courbure.map((v) => (scene.moteurs ? -v : 0)),
     energie: -uBas[0]!,
     momentZ: x * uBas[2]! - y * uBas[1]!,
     kretschmann: image[23]!,

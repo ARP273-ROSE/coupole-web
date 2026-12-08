@@ -9,11 +9,13 @@ Usage : python3 outils/exporter_ergosphere.py CHEMIN_DU_DEPOT_ERGOSPHERE
   src/relativite/genere/nuanceur.ts       le nuanceur, transposé de la syntaxe de Godot vers GLSL ES 3.00 (WebGL 2)
   src/donnees/genere/trou_noir.json       table des corps noirs et scènes (repère du vaisseau, disque d'accrétion)
   public/trou-noir/films.bin              mouvement du vaisseau, scène par scène : 19 valeurs par image clé (float32)
+  public/trou-noir/vol.wasm               vol piloté : cœur d'Ergosphère en WebAssembly (empreinte dans src/relativite/genere/vol.ts)
   public/trou-noir/etoiles.bin            étoiles du Bright Star Catalogue (x, y, z, flux, température ; float32)
 
 Seules les bibliothèques standard sont nécessaires."""
 from __future__ import annotations
 
+import hashlib
 import array
 import json
 import re
@@ -82,7 +84,22 @@ def principal() -> None:
         json.dumps(scenes, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     (ICI / 'public/trou-noir').mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ergo / 'jeu/ciel/etoiles.bin', ICI / 'public/trou-noir/etoiles.bin')
+    # vol piloté : le cœur d'Ergosphère compilé en WebAssembly (outils/construire_web.sh dans Ergosphère) ;
+    # la page ne l'exécute que si son empreinte est celle inscrite ici
+    module = (ergo / 'target/wasm32-unknown-unknown/release/ergosphere_web.wasm').read_bytes()
+    source = subprocess.run(['git', '-c', 'safe.directory=*', '-C', str(ergo), 'rev-parse', '--short', 'HEAD'],
+                            capture_output=True, text=True, check=True, timeout=30).stdout.strip()
+    assert re.fullmatch(r'[0-9a-f]{7,40}', source), source
+    assert module[:4] == b'\0asm' and len(module) < 400_000, 'module WebAssembly inattendu'
+    (ICI / 'public/trou-noir/vol.wasm').write_bytes(module)
+    (ICI / 'src/relativite/genere/vol.ts').write_text(
+        '// Fichier généré par outils/exporter_ergosphere.py : ne pas modifier à la main.\n'
+        '// Empreinte et taille du module de vol (public/trou-noir/vol.wasm, cœur d’Ergosphère, licence MIT).\n'
+        f'// Compilé depuis Ergosphère, commit {source} (outils/construire_web.sh).\n'
+        f"export const VOL_SHA256 = '{hashlib.sha256(module).hexdigest()}';\n"
+        f'export const VOL_OCTETS = {len(module)};\n', encoding='utf-8')
     print('nuanceur :', len(glsl), 'caractères ; scènes :', len(scenes['scenes']))
+    print('module de vol :', len(module), 'octets')
 
 
 if __name__ == '__main__':

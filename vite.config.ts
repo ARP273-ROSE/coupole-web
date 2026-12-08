@@ -56,7 +56,9 @@ function serviceWorker(): Plugin {
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self'",
+  // 'wasm-unsafe-eval' : compiler le module de vol de la page « Autour d'un trou noir » (même origine, empreinte
+  // SHA-256 vérifiée avant compilation, aucun import) ; n'autorise ni eval ni aucun script en ligne
+  "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self'",
   "img-src 'self' data: blob: https://tile.openstreetmap.org",
   "font-src 'self'",

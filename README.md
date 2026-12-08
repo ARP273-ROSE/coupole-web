@@ -79,7 +79,9 @@ température, sources).
   d’accueil » ; Mac : « Fichier → Ajouter au Dock » ; Firefox Android : menu ⋮), jamais si elle est déjà installée,
   « Plus tard » pendant 30 jours ou « Ne plus proposer » ; mise à jour proposée quand une nouvelle version est publiée.
 - **Sûr et discret** : site entièrement statique, aucune requête vers un autre site, aucun traceur, aucun cookie ;
-  politique de sécurité du contenu stricte (aucun script ni style en ligne), empreintes d’intégrité.
+  politique de sécurité du contenu stricte (aucun script ni style en ligne), empreintes d’intégrité. Le seul code
+  compilé (le module de vol de la page « Autour d’un trou noir ») n’est exécuté que si son empreinte est la bonne,
+  et n’a accès à rien de la page.
 
 ## Fidélité à l’application de bureau
 
@@ -184,7 +186,9 @@ keyboard: type, magnitudes, distance with its uncertainty, temperature, sources)
   Firefox Android: ⋮ menu), never when already installed, “Later” for 30 days or “Don’t ask again”; update offered when
   a new version is published.
 - **Safe and private**: fully static site, no request to any other site, no tracker, no cookie; strict content
-  security policy (no inline script or style), subresource integrity.
+  security policy (no inline script or style), subresource integrity. The only compiled code (the flight
+  module of the “Around a black hole” page) runs only if its digest is the expected one, and has access to
+  nothing on the page.
 
 ## Faithful to the desktop application
 

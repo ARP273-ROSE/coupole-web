@@ -150,8 +150,8 @@ function carte(n: number, seances: string, ...contenu: (Node | string)[]): HTMLE
 
 export interface PanneauEquations {
   el: HTMLElement;
-  /** met à jour les valeurs pour l'image du film en cours */
-  maj(scene: Scene, image: readonly number[]): void;
+  /** met à jour les valeurs pour l'image en cours ; `moteurs` : quadri-accélération des moteurs en vol piloté */
+  maj(scene: Scene, image: readonly number[], moteurs?: readonly number[]): void;
   /** dernières grandeurs affichées (essais) */
   courant(): Grandeurs | null;
 }
@@ -227,8 +227,8 @@ export function panneauEquations(): PanneauEquations {
   return {
     el,
     courant: () => dernier,
-    maj(scene, image) {
-      const q = grandeurs(scene, image);
+    maj(scene, image, moteurs) {
+      const q = grandeurs(scene, image, moteurs);
       dernier = q;
       if (scene !== scenePrec) {
         scenePrec = scene;
@@ -237,8 +237,9 @@ export function panneauEquations(): PanneauEquations {
           longueur: km >= 1e5 ? tr('tn_eq_mkm', { v: (km / 1e6).toFixed(2).replace('.', langue() === 'fr' ? ',' : '.') }) : tr('tn_eq_km', { v: km.toFixed(1).replace('.', langue() === 'fr' ? ',' : '.') }),
           temps: scene.temps_s >= 1 ? tr('tn_eq_s', { v: scene.temps_s.toFixed(1).replace('.', langue() === 'fr' ? ',' : '.') }) : tr('tn_eq_ms', { v: (scene.temps_s * 1000).toFixed(3).replace('.', langue() === 'fr' ? ',' : '.') }),
         });
-        e3.textContent = tr(scene.moteurs ? 'tn_eq_e3_pousse' : 'tn_eq_e3_libre');
       }
+      const pousse = q.moteurs.some((v) => v !== 0);
+      ecrire(e3, tr(moteurs ? (pousse ? 'tn_eq_e3_pilote' : 'tn_eq_e3_libre') : scene.moteurs ? 'tn_eq_e3_pousse' : 'tn_eq_e3_libre'));
       vF.ecrire(q.f, false);
       for (let i = 0; i < 16; i++) {
         const plat = i === 0 ? -1 : i % 5 === 0 ? 1 : 0;

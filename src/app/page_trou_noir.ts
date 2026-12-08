@@ -1,11 +1,13 @@
 /**
- * Page « Autour d'un trou noir » (#/trou-noir) : visite guidée en neuf étapes, image calculée par WebGL 2.
+ * Page « Autour d'un trou noir » (#/trou-noir) : visite guidée en dix étapes, image calculée par WebGL 2 ; à tout
+ * moment on peut prendre les commandes du vaisseau (src/relativite/vol.ts : le cœur d'Ergosphère en WebAssembly).
  * Le nuanceur, les scènes et les étoiles viennent d'Ergosphère (outils/exporter_ergosphere.py) ; la logique est dans
  * src/relativite/visite.ts.  Propre à Coupole Web : l'appli de bureau n'a pas d'équivalent.
  */
-import { tr } from '../i18n/i18n';
+import { langue, tr } from '../i18n/i18n';
 import { NUANCEUR } from '../relativite/genere/nuanceur';
 import * as V from '../relativite/visite';
+import * as P from '../relativite/vol';
 import { h, icone } from './dom';
 import type { Page } from './page_apropos';
 import { panneauEquations } from './panneau_equations';
@@ -141,14 +143,29 @@ export function pageTrouNoir(): Page {
   const bPrec = h('button', { type: 'button', class: 'bouton' }, tr('tn_precedent'));
   const bPause = h('button', { type: 'button', class: 'bouton' }, tr('tn_pause'));
   const bSuiv = h('button', { type: 'button', class: 'bouton principal' }, tr('tn_suivant'));
+  const bPiloter = h('button', { type: 'button', class: 'bouton tn-piloter' }, tr('tn_piloter'));
+  // Manche : quatre boutons à tenir enfoncés (souris, doigt ou clavier), équivalents des flèches du clavier.
+  const boutonManche = (touche: string, signe: string, cle: string): HTMLButtonElement =>
+    h('button', { type: 'button', class: 'bouton tn-manche-' + cle, 'data-touche': touche, 'aria-label': tr('tn_pilote_' + cle), title: tr('tn_pilote_' + cle) }, signe);
+  const manche = h('div', { class: 'tn-manche', role: 'group', 'aria-label': tr('tn_pilote_manche') },
+    boutonManche('ArrowUp', '↑', 'vers'), boutonManche('ArrowLeft', '←', 'gauche'), boutonManche('ArrowRight', '→', 'droite'), boutonManche('ArrowDown', '↓', 'oppose'));
+  const bPousseeMoins = h('button', { type: 'button', class: 'bouton' }, tr('tn_pilote_poussee_moins'));
+  const bPousseePlus = h('button', { type: 'button', class: 'bouton' }, tr('tn_pilote_poussee_plus'));
+  const bTempsMoins = h('button', { type: 'button', class: 'bouton' }, tr('tn_pilote_temps_moins'));
+  const bTempsPlus = h('button', { type: 'button', class: 'bouton' }, tr('tn_pilote_temps_plus'));
+  const bRecommencer = h('button', { type: 'button', class: 'bouton' }, tr('tn_pilote_recommencer'));
+  const etatPilote = h('p', { class: 'tn-pilote-etat' });
+  const mesuresPilote = h('p', { class: 'tn-pilote-mesures' });
+  const poste = h('div', { class: 'tn-pilote', hidden: true }, etatPilote, mesuresPilote,
+    h('div', { class: 'tn-pilote-commandes' }, manche, h('div', { class: 'tn-pilote-reglages' }, bPousseeMoins, bPousseePlus, bTempsMoins, bTempsPlus, bRecommencer)));
   const equations = panneauEquations();
   const tiroir = h('details', { class: 'tn-equations' }, h('summary', { text: tr('tn_eq_ouvrir') }), h('p', { class: 'eq-intro', text: tr('tn_eq_intro') }), equations.el);
   const etat = h('p', { class: 'chargement', role: 'status', text: tr('web_chargement') });
   const el = h('div', { class: 'page page-trou-noir' },
     h('nav', { class: 'fil', 'aria-label': tr('web_retour') }, h('a', { href: '#/' }, icone('retour'), tr('web_nav_modules'))),
     h('h1', { text: tr('tn_titre') }), h('p', { class: 'chapo', text: tr('tn_intro') }),
-    etat, canevas, h('p', { class: 'tn-source', text: tr('tn_geste') }), legende,
-    h('div', { class: 'tn-commandes' }, bPrec, bPause, bSuiv, compteur),
+    etat, canevas, poste, h('p', { class: 'tn-source', text: tr('tn_geste') }), legende,
+    h('div', { class: 'tn-commandes' }, bPrec, bPause, bSuiv, bPiloter, compteur),
     tiroir,
     h('p', { class: 'tn-source', text: tr('tn_source') }));
 
@@ -168,9 +185,23 @@ export function pageTrouNoir(): Page {
   let duree = 1 / IMAGES_PAR_S_VISEES;
   let compte = 0;
   let majEquations = 0;              // instant (ms) de la dernière mise à jour des valeurs du panneau
+  // Vol piloté : le module n'est téléchargé qu'à la première prise des commandes.
+  let vol: P.Vol | null = null;
+  let pilote = false;
+  let depart: { scene: V.Scene; image: number[] } | null = null;      // là où l'on a pris les commandes (Recommencer)
+  let pousseeG = 1;                  // poussée réglée, en g
+  let rythmeBase = 1;                // temps de bord par seconde réelle (GM/c³ par s), hors ralenti près de l'horizon
+  let rythmeDepart = 1;
+  let sortVol: P.Sort = P.EN_VOL;
+  let majPilote = 0;
+  const touches = new Set<string>();
 
   const afficher = (): void => {
-    const texte = tr(V.ETAPES[etape]!.cle);
+    const texte = pilote ? tr(sortVol === 1 ? 'tn_pilote_fin_surface' : sortVol === 2 ? 'tn_pilote_fin_singularite' : 'tn_pilote_aide') : tr(V.ETAPES[etape]!.cle);
+    poste.hidden = !pilote;
+    bPrec.hidden = bSuiv.hidden = compteur.hidden = pilote;
+    bPiloter.textContent = tr(pilote ? 'tn_visiter' : 'tn_piloter');
+    bPiloter.classList.toggle('principal', pilote);
     legende.textContent = texte;
     canevas.setAttribute('aria-label', tr('tn_image', { texte }));
     compteur.textContent = tr('tn_etape', { i: etape + 1, total: V.ETAPES.length });
@@ -179,6 +210,7 @@ export function pageTrouNoir(): Page {
     bPause.textContent = tr(pause ? 'tn_reprendre' : 'tn_pause');
   };
   const aller = (n: number): void => {
+    quitterPilote();
     const cible = Math.min(Math.max(n, 0), V.ETAPES.length - 1);
     if (V.ETAPES[cible]!.scene !== V.ETAPES[etape]!.scene) {
       temps = 0;
@@ -189,6 +221,125 @@ export function pageTrouNoir(): Page {
     reste = V.ETAPES[etape]!.duree;
     afficher();
   };
+  const nombre = (v: number, decimales: number): string =>
+    v.toLocaleString(langue(), { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+  /** Une durée en secondes, dans l'unité qui se lit le mieux. */
+  const dureeLisible = (s: number): string =>
+    s < 1e-3 ? nombre(s * 1e6, 0) + ' µs' : s < 1 ? nombre(s * 1e3, 1) + ' ms' : s < 120 ? nombre(s, 1) + ' s'
+      : s < 7200 ? nombre(s / 60, 1) + ' min' : s < 172800 ? nombre(s / 3600, 1) + ' h' : tr('tn_pilote_jours', { v: nombre(s / 86400, 1) });
+  const afficherPilote = (): void => {
+    if (!vol || !depart) return;
+    const e = vol.etat();
+    const m = { versAstre: +touches.has('ArrowUp') - +touches.has('ArrowDown'), cote: +touches.has('ArrowRight') - +touches.has('ArrowLeft') };
+    const t = P.tendance(e.vitesseRadiale);
+    const moteur = sortVol !== P.EN_VOL || pause || (m.versAstre === 0 && m.cote === 0) ? 'coupe' : m.versAstre > 0 ? 'vers' : m.versAstre < 0 ? 'oppose' : 'cote';
+    const sousHorizon = depart.scene.surface === 0 && e.r < e.horizon;
+    etatPilote.textContent = tr('tn_pilote_' + (t < 0 ? 'approche' : t > 0 ? 'eloigne' : 'stable')) + ' · ' + tr('tn_pilote_moteur_' + moteur)
+      + (sousHorizon ? ' · ' + tr('tn_pilote_sous_horizon') : '');
+    const km = (e.r * depart.scene.longueur_m) / 1000;
+    mesuresPilote.textContent = tr('tn_pilote_mesures', {
+      r: nombre(e.r, 2),
+      distance: km >= 1e5 ? tr('tn_eq_mkm', { v: nombre(km / 1e6, 2) }) : tr('tn_eq_km', { v: nombre(km, 1) }),
+      g: pousseeG >= 1e5 ? pousseeG.toExponential(0).replace('e+', '·10^') : nombre(pousseeG, pousseeG < 1 ? 2 : 0),
+      duree: dureeLisible(e.tau * depart.scene.temps_s),
+    });
+  };
+  const lancerVol = (): boolean => {
+    if (!vol || !depart || !vol.demarrer(depart.scene, depart.image)) return false;
+    const e = vol.etat();
+    pousseeG = P.pousseeDeDepart(e.surPlace, depart.scene);
+    rythmeBase = rythmeDepart = P.rythmeDeDepart(e.r);
+    sortVol = P.EN_VOL;
+    touches.clear();
+    return true;
+  };
+  const quitterPilote = (): void => {
+    if (!pilote) return;
+    pilote = false;
+    touches.clear();
+    vol?.arreter();
+  };
+  const indisponible = (erreur: unknown): void => {
+    console.error(erreur);
+    quitterPilote();
+    bPiloter.disabled = true;
+    bPiloter.textContent = tr('tn_pilote_indisponible');
+  };
+  bPiloter.addEventListener('click', () => {
+    if (pilote) {
+      quitterPilote();
+      afficher();
+      return;
+    }
+    if (!rendu || !donnees) return;
+    bPiloter.disabled = true;
+    void (async () => {
+      try {
+        vol ??= await P.chargerVol();
+        if (detruit || !donnees) return;
+        depart = filmCourant(donnees);
+        if (!lancerVol()) throw new Error('départ refusé');
+        pilote = true;
+        pause = false;
+        lacet = 0;
+        tangage = 0;
+        bPiloter.disabled = false;
+        afficher();
+        afficherPilote();
+      } catch (erreur) {
+        indisponible(erreur);
+      }
+    })();
+  });
+  bRecommencer.addEventListener('click', () => {
+    if (pilote && lancerVol()) {
+      afficher();
+      afficherPilote();
+    }
+  });
+  const regler = (bouton: HTMLButtonElement, action: () => void): void =>
+    bouton.addEventListener('click', () => {
+      action();
+      afficherPilote();
+    });
+  regler(bPousseeMoins, () => (pousseeG = Math.max(pousseeG / 10, 0.01)));
+  regler(bPousseePlus, () => (pousseeG = Math.min(pousseeG * 10, 1e14)));
+  regler(bTempsMoins, () => (rythmeBase = Math.max(rythmeBase / Math.sqrt(10), rythmeDepart / 1000)));
+  regler(bTempsPlus, () => (rythmeBase = Math.min(rythmeBase * Math.sqrt(10), rythmeDepart * 1000)));
+  // Flèches du clavier (page entière, seulement en pilotage) et boutons du manche tenus enfoncés.
+  const FLECHES = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+  const surTouche = (ev: KeyboardEvent): void => {
+    if (!pilote || !FLECHES.has(ev.key) || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    const cible = ev.target as Element | null;
+    if (cible?.closest('input, textarea, select, [contenteditable]')) return;
+    ev.preventDefault();      // les flèches pilotent : elles ne font pas défiler la page
+    if (ev.type === 'keydown') touches.add(ev.key);
+    else touches.delete(ev.key);
+  };
+  const lacherTout = (): void => touches.clear();
+  document.addEventListener('keydown', surTouche);
+  document.addEventListener('keyup', surTouche);
+  window.addEventListener('blur', lacherTout);
+  for (const b of manche.querySelectorAll('button')) {
+    const touche = b.dataset.touche!;
+    b.addEventListener('pointerdown', (ev) => {
+      try {
+        b.setPointerCapture(ev.pointerId);      // le relâchement compte même hors du bouton
+      } catch {
+        // pointeur déjà relâché : le bouton se relâchera à l'événement suivant
+      }
+      touches.add(touche);
+    });
+    for (const fin of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(fin, () => touches.delete(touche));
+    b.addEventListener('contextmenu', (ev) => ev.preventDefault());      // appui long au doigt
+    b.addEventListener('keydown', (ev) => {
+      if (ev.key === ' ' || ev.key === 'Enter') touches.add(touche);
+    });
+    b.addEventListener('keyup', (ev) => {
+      if (ev.key === ' ' || ev.key === 'Enter') touches.delete(touche);
+    });
+    b.addEventListener('blur', () => touches.delete(touche));
+  }
   bPrec.addEventListener('click', () => aller(etape - 1));
   bSuiv.addEventListener('click', () => aller(etape + 1));
   bPause.addEventListener('click', () => {
@@ -225,6 +376,16 @@ export function pageTrouNoir(): Page {
     tangage = 0;
   });
 
+  /** La scène de l'étape en cours et l'image du film à l'instant présent. */
+  const filmCourant = (d: V.Donnees): { scene: V.Scene; image: number[] } => {
+    const e = V.ETAPES[etape]!;
+    const scene = d.scenes[e.scene]!;
+    const film = V.DUREE_FILM_S[e.scene]!;
+    // un film qui boucle tourne sans fin ; la chute s'arrête un instant sur sa dernière image, puis reprend
+    const p = scene.boucle ? temps / film : Math.min((temps % (film + V.ARRET_FIN_S)) / film, 1);
+    return { scene, image: V.cameraFilm(scene, p) };
+  };
+
   const boucle = (t: number): void => {
     if (detruit) return;
     image = requestAnimationFrame(boucle);
@@ -232,7 +393,7 @@ export function pageTrouNoir(): Page {
     const brut = dernier ? (t - dernier) / 1000 : 0;
     const dt = Math.min(brut, 0.1);
     dernier = t;
-    if (!pause) {
+    if (!pause && !pilote) {
       temps += dt;
       reste -= dt;
       if (reste <= 0) aller(etape + 1);
@@ -253,17 +414,37 @@ export function pageTrouNoir(): Page {
       canevas.width = l;
       canevas.height = hh;
     }
-    const e = V.ETAPES[etape]!;
-    const scene = donnees.scenes[e.scene]!;
-    const film = V.DUREE_FILM_S[e.scene]!;
-    // un film qui boucle tourne sans fin ; la chute s'arrête un instant sur sa dernière image, puis reprend
-    const p = scene.boucle ? temps / film : Math.min((temps % (film + V.ARRET_FIN_S)) / film, 1);
-    const cam = V.cameraFilm(scene, p);
-    rendu.dessiner(V.regarder(cam, lacet, tangage), scene, V.reglages(donnees, e), l, hh);
-    // les valeurs des équations suivent le film, quatre fois par seconde (lisible, et sans peser sur l'image)
+    let scene: V.Scene;
+    let cam: number[];
+    let moteurs: number[] | undefined;
+    if (pilote && vol && depart) {
+      // Vol piloté : le cœur d'Ergosphère avance le vaisseau du temps de bord écoulé, sous la poussée demandée.
+      scene = depart.scene;
+      try {
+        if (!pause && sortVol === P.EN_VOL) {
+          const m = { versAstre: +touches.has('ArrowUp') - +touches.has('ArrowDown'), cote: +touches.has('ArrowRight') - +touches.has('ArrowLeft') };
+          sortVol = vol.avancer(dt * P.rythme(rythmeBase, vol.rayon(), scene), (pousseeG * P.G0) / scene.acceleration_ms2, m);
+          if (sortVol !== P.EN_VOL) afficher();
+        }
+        // les invariants de courbure ne sont calculés qu'à l'instant où le panneau des équations les lit
+        const lire = tiroir.open && t - majEquations > 250;
+        cam = vol.image(lire);
+        if (lire) moteurs = vol.moteurs();
+      } catch (erreur) {
+        indisponible(erreur);
+        afficher();
+        return;
+      }
+      if (t - majPilote > 250) {
+        majPilote = t;
+        afficherPilote();
+      }
+    } else ({ scene, image: cam } = filmCourant(donnees));
+    rendu.dessiner(V.regarder(cam, lacet, tangage), scene, V.reglages(donnees, V.ETAPES[etape]!), l, hh);
+    // les valeurs des équations suivent le mouvement, quatre fois par seconde (lisible, et sans peser sur l'image)
     if (tiroir.open && t - majEquations > 250) {
       majEquations = t;
-      equations.maj(scene, cam);
+      equations.maj(scene, cam, moteurs);
     }
   };
 
@@ -290,6 +471,7 @@ export function pageTrouNoir(): Page {
       etat.textContent = tr('tn_sans_webgl');
       canevas.remove();
       bPause.remove();
+      bPiloter.remove();
       tiroir.remove();           // sans image, pas de film qui avance : les valeurs resteraient vides
     }
   })();
@@ -300,6 +482,10 @@ export function pageTrouNoir(): Page {
     detruire() {
       detruit = true;
       cancelAnimationFrame(image);
+      document.removeEventListener('keydown', surTouche);
+      document.removeEventListener('keyup', surTouche);
+      window.removeEventListener('blur', lacherTout);
+      vol?.arreter();
       rendu?.liberer();
     },
   };

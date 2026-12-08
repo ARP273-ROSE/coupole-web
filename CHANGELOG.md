@@ -4,6 +4,15 @@
 
 ## Non publié
 
+- **Autour d'un trou noir : prenez les commandes.** À toute étape de la visite, le bouton « Prendre les commandes »
+  vous rend le vaisseau là où il se trouve : les flèches du clavier, ou quatre boutons à tenir enfoncés sur
+  téléphone, poussent vers l'astre, à l'opposé ou de côté ; sans poussée le vaisseau est en chute libre. Poussée et
+  rythme du temps réglables, « Recommencer », retour à la visite. Le panneau des équations suit : la colonne des
+  moteurs réagit à chaque poussée. Le mouvement est calculé par le cœur d'Ergosphère lui-même, compilé en
+  WebAssembly (61 Ko, chargé à la première prise des commandes, disponible hors ligne).
+  Sécurité : le module n'est exécuté que si son empreinte SHA-256 est celle inscrite à la construction, il n'importe
+  rien de la page et n'échange avec elle que des nombres bornés ; la politique de sécurité du contenu gagne
+  `'wasm-unsafe-eval'` (compilation WebAssembly seulement : toujours ni `eval`, ni script en ligne).
 - **Autour d'un trou noir : les équations, en direct.** Sous l'image, un panneau à ouvrir montre cinq cartes
   (métrique g_μν, quadrivitesse, équation géodésique, grandeurs conservées, courbure et équation d'Einstein) : la
   formule, ses valeurs à l'endroit où se trouve le vaisseau, ce qu'elle signifie, deux niveaux pour aller plus loin
@@ -575,6 +584,14 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## Unreleased
 
+- **Around a black hole: take the controls.** At any step of the tour, the “Take the controls” button hands you
+  the ship where it is: the keyboard arrows, or four hold-down buttons on a phone, thrust towards the body, away
+  from it or sideways; without thrust the ship is in free fall. Adjustable thrust and time rate, “Restart”, back to
+  the tour. The equations panel follows: the engines column responds to every thrust. The motion is computed by the
+  Ergosphère core itself, compiled to WebAssembly (61 kB, loaded when the controls are first taken, available
+  offline). Security: the module only runs if its SHA-256 digest is the one recorded at build time, it imports
+  nothing from the page and only exchanges bounded numbers with it; the content security policy gains
+  `'wasm-unsafe-eval'` (WebAssembly compilation only: still no `eval`, no inline script).
 - **Around a black hole: the equations, live.** Below the picture, a panel to open shows five cards (metric g_μν,
   four-velocity, geodesic equation, conserved quantities, curvature and Einstein's equation): the formula, its
   values where the ship is, what it means, two levels to go further and the general relativity course session
