@@ -125,6 +125,13 @@ export class VueEnsembleSoleil extends Animation {
     this.lat = this.curseur('latitude', -90.0, 90.0, 41.0, { dec: 1, unite: '°', cle_texte: 'anim_c_latitude' });
     this.heure = this.curseur('heure', 0.0, 24.0, 12.0, { dec: 2, unite: 'h', cle_texte: 'anim_c_heure' });
     this.etapes = [1, 2, 3, 4].map((i) => this.coche(`etape${i}`, false));
+    for (const c of this.etapes.slice(2)) c.toggled.connect(() => this.reglagesUtiles());
+    this.reglagesUtiles();
+  }
+
+  /** L'heure ne déplace que le Soleil des étapes 3 et 4 : masquée tant qu'aucune n'est cochée. */
+  private reglagesUtiles(): void {
+    this.heure.setVisible(this.etapes[2]!.isChecked() || this.etapes[3]!.isChecked());
   }
 
   override avancer(dt: number): void {
@@ -166,5 +173,7 @@ export class VueEnsembleSoleil extends Animation {
       pe.etiquette(c1([0, 0, 1.3]), tr('anim_radecdemo_l_pnc'), 'equateur');
       pe.etiquette(c1([0, 0, -1.3]), tr('anim_radecdemo_l_psc'), 'equateur');
     }
+    // sphère vide au départ : dire quoi faire
+    if (!e.some((x) => x)) dessin.indice(p, rect.cx, rect.y + 22, rect.w, tr('anim_sunmotionsoverview_indice'));
   }
 }

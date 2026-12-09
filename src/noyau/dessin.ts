@@ -271,6 +271,20 @@ export function formule(p: Peintre, x: number, y: number, s: string, cle: Couleu
 }
 
 /** Étiquette d'un objet en (x, y) : à côté de lui (en haut à droite si la place est libre), jamais par-dessus une autre. */
+/**
+ * Indication (« placez H > 0… ») centrée en (x, y) : coupée en deux lignes au premier « ; » si elle dépasse `largeur` ;
+ * la seconde ligne sous la première (au-dessus si `vers_haut`).
+ */
+export function indice(p: Peintre, x: number, y: number, largeur: number, s: string, cle: CouleurOuCle = 'doux', vers_haut = false): void {
+  s = typo(s);
+  let lignes = [s];
+  const i = s.indexOf(';');
+  if (p.fontMetrics().horizontalAdvance(s) + 10 > largeur && i > 0) lignes = [s.slice(0, i + 1).trim(), s.slice(i + 1).trim()];
+  const pas = p.fontMetrics().height() + 3;
+  if (vers_haut) y -= pas * (lignes.length - 1);
+  lignes.forEach((t, k) => texte(p, x, y + k * pas, t, cle, { fond: true }));
+}
+
 export function etiquette(p: Peintre, x: number, y: number, s: string, cle: CouleurOuCle = 'texte', ecart = 8, alpha: number | null = null): void {
   s = typo(s);
   const fm = p.fontMetrics();
