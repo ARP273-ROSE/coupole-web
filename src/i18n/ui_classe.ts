@@ -228,4 +228,8 @@ export const UI_CLASSE: Record<string, [string, string]> = {
   web_efface: ['Effacé.', 'Erased.'],
   web_annuler: ['Annuler', 'Cancel'],
   web_defaire: ['Annuler', 'Undo'],
+  web_rl_mnt_aide: ['Calcule l’horizon du lieu depuis les tuiles de terrain publiques d’AWS (Terrain Tiles, pixel ≈ 100 m) : quelques secondes, puis gardé sur cet appareil (hors ligne ensuite). Repli : MNT Copernicus 90 m d’Open-Meteo, environ 2 min.', 'Computes the horizon of the place from the public AWS Terrain Tiles (pixel ≈ 100 m): a few seconds, then kept on this device (offline afterwards). Fallback: Copernicus 90 m DEM from Open-Meteo, about 2 min.'],
+  web_rl_en_cours: ['Profil du relief : tuile {k} sur {n}…', 'Terrain profile: tile {k} of {n}…'],
+  web_rl_bascule: ['Tuiles de terrain indisponibles : repli sur Open-Meteo (environ 2 min)…', 'Terrain tiles unavailable: falling back to Open-Meteo (about 2 min)…'],
+  web_rl_obtenu_tuiles: ['Relief : tuiles de terrain AWS (Terrarium, pixel ≈ 100 m), {quand} ; le plus haut : {h}° à l’azimut {az}°.', 'Terrain: AWS Terrain Tiles (Terrarium, pixel ≈ 100 m), {quand}; highest: {h}° at azimuth {az}°.'],
 };

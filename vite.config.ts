@@ -62,8 +62,9 @@ const CSP = [
   "style-src 'self'",
   "img-src 'self' data: blob: https://tile.openstreetmap.org",
   "font-src 'self'",
-  // CelesTrak seulement : TLE de l'ISS du calculateur de TD (source libre, sans compte, CORS ouvert)
-  "connect-src 'self' https://celestrak.org https://live.ariss.org https://nominatim.openstreetmap.org https://api.open-meteo.com https://ensemble-api.open-meteo.com https://archive-api.open-meteo.com",
+  // CelesTrak, ARISS : TLE de l'ISS ; Nominatim, Open-Meteo : lieux, météo, altitudes ; elevation-tiles-prod (AWS Open Data,
+  // « Terrain Tiles ») : relief du planificateur de nuit des météores, en quelques secondes
+  "connect-src 'self' https://celestrak.org https://live.ariss.org https://nominatim.openstreetmap.org https://api.open-meteo.com https://ensemble-api.open-meteo.com https://archive-api.open-meteo.com https://elevation-tiles-prod.s3.amazonaws.com",
   "manifest-src 'self'",
   "worker-src 'self'",
   "media-src 'none'",

@@ -30,6 +30,8 @@ export interface Horizon {
   d_sommet: number[] | null;
   z0: number | null;
   obtenu: string;
+  /** source des altitudes (web) : tuiles de terrain AWS (« tuiles ») ou API Open-Meteo ; absent = Open-Meteo */
+  fournisseur?: 'tuiles' | 'open-meteo';
 }
 
 export class ReliefIndisponible extends Error {
@@ -204,13 +206,131 @@ export async function telecharger(lat: number, lon: number, lire: Lire = lireRes
   return depuisMnt(valeurs[0]!, valeurs.slice(1), new Date().toISOString().slice(0, 16) + 'Z');
 }
 
-/** [profil, lu dans le cache ?] : le cache d'abord, sinon le réseau, gardé ensuite. */
+// ------------------------------------------------------------------ tuiles de terrain (web : quelques secondes)
+/*
+ * Le service d'altitude d'Open-Meteo n'accepte que quelques centaines de points par minute : les 1 513 points du profil
+ * y prennent 2 min ou plus.  Le web lit d'abord les « Terrain Tiles » publiques d'AWS (Open Data, format Terrarium :
+ * altitude = R·256 + V + B/256 − 32 768 m), niveau 10 (pixel ≈ 150 m · cos φ, environ 106 m à 46° N), interpolées
+ * bilinéairement aux mêmes 1 513 points ; le calcul de l'horizon (depuisAltitudes) est inchangé.  Comparé au MNT d'Open-Meteo
+ * sur un lieu de vallée alpine : écart moyen 0,7° sur l'horizon, jusqu'à 4-5° quand le relief le plus haut est le point à
+ * 200 m (pente toute proche, sous la résolution des deux MNT).  Repli : Open-Meteo, comme Coupole bureau.
+ */
+export const URL_TUILE = 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
+export const ZOOM_TUILES = 10;
+export const TAILLE_TUILE = 256;
+
+/** Pixel monde (x, y) en coordonnées Web Mercator au niveau z (centre du pixel 0 à 0,5). */
+export function pixelMonde(lat: number, lon: number, z = ZOOM_TUILES): [number, number] {
+  const n = 2 ** z * TAILLE_TUILE;
+  const s = Math.sin(lat * RAD);
+  return [((lon + 180) / 360) * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n];
+}
+export const altitudeTerrarium = (r: number, g: number, b: number): number => r * 256 + g + b / 256 - 32768;
+
+/** Tuiles nécessaires (x, y) pour les points donnés, interpolation bilinéaire comprise. */
+export function tuilesNecessaires(pts: [number, number][], z = ZOOM_TUILES): [number, number][] {
+  const vu = new Set<string>();
+  const out: [number, number][] = [];
+  const n = 2 ** z;
+  for (const [la, lo] of pts) {
+    const [X, Y] = pixelMonde(la, lo, z);
+    const x0 = Math.floor(X - 0.5);
+    const y0 = Math.floor(Y - 0.5);
+    for (const [px, py] of [[x0, y0], [x0 + 1, y0], [x0, y0 + 1], [x0 + 1, y0 + 1]] as const) {
+      const tx = ((Math.floor(px / TAILLE_TUILE) % n) + n) % n;
+      const ty = Math.min(n - 1, Math.max(0, Math.floor(py / TAILLE_TUILE)));
+      const k = `${tx}/${ty}`;
+      if (!vu.has(k)) {
+        vu.add(k);
+        out.push([tx, ty]);
+      }
+    }
+  }
+  return out;
+}
+
+/** Altitudes interpolées aux points, depuis des tuiles décodées (RGBA 256 × 256, clé « x/y »). */
+export function altitudesTuiles(pts: [number, number][], tuiles: Map<string, Uint8ClampedArray>, z = ZOOM_TUILES): number[] {
+  const n = 2 ** z;
+  const px = (x: number, y: number): number => {
+    const tx = ((Math.floor(x / TAILLE_TUILE) % n) + n) % n;
+    const ty = Math.min(n - 1, Math.max(0, Math.floor(y / TAILLE_TUILE)));
+    const d = tuiles.get(`${tx}/${ty}`);
+    if (!d) throw new ReliefIndisponible('rl_err_incomplet');
+    const i = 4 * ((((y % TAILLE_TUILE) + TAILLE_TUILE) % TAILLE_TUILE) * TAILLE_TUILE + (((x % TAILLE_TUILE) + TAILLE_TUILE) % TAILLE_TUILE));
+    return altitudeTerrarium(d[i]!, d[i + 1]!, d[i + 2]!);
+  };
+  return pts.map(([la, lo]) => {
+    const [X, Y] = pixelMonde(la, lo, z);
+    const x = X - 0.5;
+    const y = Y - 0.5;
+    const x0 = Math.floor(x);
+    const y0 = Math.floor(y);
+    const fx = x - x0;
+    const fy = y - y0;
+    return px(x0, y0) * (1 - fx) * (1 - fy) + px(x0 + 1, y0) * fx * (1 - fy) + px(x0, y0 + 1) * (1 - fx) * fy + px(x0 + 1, y0 + 1) * fx * fy;
+  });
+}
+
+export type LireTuile = (url: string) => Promise<Uint8ClampedArray>;
+const lireTuileReseau: LireTuile = async (url) => {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  // pas de conversion de couleur ni d'alpha prémultiplié : les octets RVB SONT l'altitude
+  const bmp = await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(bmp.width, bmp.height) : Object.assign(document.createElement('canvas'), { width: bmp.width, height: bmp.height });
+  const ctx = (c as HTMLCanvasElement).getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D;
+  ctx.drawImage(bmp, 0, 0);
+  bmp.close();
+  return ctx.getImageData(0, 0, TAILLE_TUILE, TAILLE_TUILE).data;
+};
+
+/** Profil depuis les tuiles de terrain (4 téléchargements à la fois) ; ReliefIndisponible en cas d'échec. */
+export async function telechargerTuiles(lat: number, lon: number, lire: LireTuile = lireTuileReseau,
+  progression?: (k: number, n: number) => void, signal?: { annule: boolean }): Promise<Horizon> {
+  const pts: [number, number][] = [[lat, lon], ...points(lat, lon).map((p) => [p[2], p[3]] as [number, number])];
+  const T = tuilesNecessaires(pts);
+  const tuiles = new Map<string, Uint8ClampedArray>();
+  let fait = 0;
+  let k = 0;
+  const ouvrier = async (): Promise<void> => {
+    while (k < T.length) {
+      if (signal?.annule) throw new ReliefIndisponible('rl_err_annule');
+      const [x, y] = T[k++]!;
+      let d: Uint8ClampedArray;
+      try {
+        d = await lire(URL_TUILE.replace('{z}', String(ZOOM_TUILES)).replace('{x}', String(x)).replace('{y}', String(y)));
+      } catch (e) {
+        throw new ReliefIndisponible('rl_err_reseau', { detail: String(e).slice(0, 120) });
+      }
+      if (d.length !== 4 * TAILLE_TUILE * TAILLE_TUILE) throw new ReliefIndisponible('rl_err_incomplet');
+      tuiles.set(`${x}/${y}`, d);
+      progression?.(++fait, T.length);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(4, T.length) }, ouvrier));
+  if (signal?.annule) throw new ReliefIndisponible('rl_err_annule');
+  const z = altitudesTuiles(pts, tuiles);
+  if (z.some((x) => !Number.isFinite(x))) throw new ReliefIndisponible('rl_err_incomplet');
+  return { ...depuisMnt(z[0]!, z.slice(1), new Date().toISOString().slice(0, 16) + 'Z'), fournisseur: 'tuiles' };
+}
+
+/** [profil, lu dans le cache ?] : le cache d'abord, sinon les tuiles de terrain (secondes), sinon Open-Meteo (minutes). */
 export async function obtenir(lat: number, lon: number, progression?: (k: number, n: number) => void,
-  signal?: { annule: boolean }, lire?: Lire, attendre?: Attendre): Promise<[Horizon, boolean]> {
-  const c = lire ? null : lireCache(lat, lon);
+  signal?: { annule: boolean }, lire?: Lire, attendre?: Attendre, lireTuile?: LireTuile,
+  bascule?: () => void): Promise<[Horizon, boolean]> {
+  const c = lire || lireTuile ? null : lireCache(lat, lon);
   if (c) return [c, true];
   if (!lire && typeof navigator !== 'undefined' && navigator.onLine === false) throw new ReliefIndisponible('rl_err_hors_ligne');
-  const H = await telecharger(lat, lon, lire, attendre, progression, signal);
-  if (!lire) garder(lat, lon, H);
+  let H: Horizon;
+  try {
+    if (lire && !lireTuile) throw new Error('tuiles non demandées');
+    H = await telechargerTuiles(lat, lon, lireTuile, progression, signal);
+  } catch (e) {
+    if (e instanceof ReliefIndisponible && e.cle === 'rl_err_annule') throw e;
+    bascule?.();
+    H = { ...(await telecharger(lat, lon, lire, attendre, progression, signal)), fournisseur: 'open-meteo' };
+  }
+  if (!lire && !lireTuile) garder(lat, lon, H);
   return [H, false];
 }

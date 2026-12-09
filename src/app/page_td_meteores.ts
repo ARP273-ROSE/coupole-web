@@ -157,6 +157,16 @@ export function pageMeteores(): Page {
     const i = h('input', { type: 'text', id: 'mt-' + cle, autocomplete: 'off', spellcheck: 'false', placeholder: indice ? tr(indice) : '', title: tr(aide), ...attrs });
     i.value = (memoriser ? memo[cle] : undefined) ?? attrs.value ?? '';
     if (memoriser) i.addEventListener('change', () => garder(cle, i.value));
+    if (attrs.type === 'date') {
+      // un clic n'importe où dans le champ ouvre le calendrier (pas seulement la petite icône)
+      i.addEventListener('click', () => {
+        try {
+          (i as HTMLInputElement & { showPicker?: () => void }).showPicker?.();
+        } catch {
+          /* navigateur sans showPicker, ou appel refusé : la saisie au clavier reste possible */
+        }
+      });
+    }
     champs[cle] = i;
     return h('label', { class: 'td-champ', for: 'mt-' + cle }, h('span', { text: libelle }), i);
   };
@@ -184,7 +194,7 @@ export function pageMeteores(): Page {
   // relief
   const caseRelief = h('input', { type: 'checkbox', id: 'mt-relief', title: tr('rl_case_aide') });
   caseRelief.checked = memo.relief === '1';
-  const bRelief = h('button', { type: 'button', class: 'bouton', text: tr('rl_mnt'), title: tr('rl_mnt_aide') });
+  const bRelief = h('button', { type: 'button', class: 'bouton', text: tr('rl_mnt'), title: tr('web_rl_mnt_aide') });
   const lRelief = h('p', { class: 'td-etat', role: 'status', 'aria-live': 'polite' });
   let hMnt: RL.Horizon | null = null;
   let reliefCharge: { annule: boolean } | null = null;
@@ -241,7 +251,7 @@ export function pageMeteores(): Page {
       }
     } else if (hMnt) {
       const [hm, az] = RL.maximum(hMnt);
-      txt = tr('rl_obtenu', { quand: tr(duCache ? 'rl_du_cache' : 'rl_telecharge', { date: dateCourte(hMnt.obtenu) }), h: nombre(hm, 0), az: nombre(az, 0) });
+      txt = tr(hMnt.fournisseur === 'tuiles' ? 'web_rl_obtenu_tuiles' : 'rl_obtenu', { quand: tr(duCache ? 'rl_du_cache' : 'rl_telecharge', { date: dateCourte(hMnt.obtenu) }), h: nombre(hm, 0), az: nombre(az, 0) });
     } else if (caseRelief.checked) txt = tr('rl_absent');
     lRelief.textContent = txt;
   }
@@ -267,7 +277,7 @@ export function pageMeteores(): Page {
     }
     return [hMnt, hMnt === null];
   }
-  /** Profil du terrain : asynchrone (16 requêtes espacées, ~2 min), jamais bloquant ; gardé ensuite dans le navigateur. */
+  /** Profil du terrain : asynchrone (tuiles de terrain en quelques secondes, repli Open-Meteo ~2 min), jamais bloquant ; gardé ensuite. */
   async function telechargerRelief(): Promise<void> {
     let s: Site;
     try {
@@ -282,13 +292,16 @@ export function pageMeteores(): Page {
     }
     const signal = { annule: false };
     reliefCharge = signal;
-    const n = RL.urls(s.lat, s.lon).length;
+    let cle = 'web_rl_en_cours';
     bRelief.textContent = tr('web_annuler');
-    lRelief.textContent = tr('rl_en_cours', { k: 1, n });
+    lRelief.textContent = tr(cle, { k: 0, n: '…' });
     try {
       const [H, duCache] = await RL.obtenir(s.lat, s.lon, (k, nn) => {
-        if (!signal.annule) lRelief.textContent = tr('rl_en_cours', { k: Math.min(k + 1, nn), n: nn });
-      }, signal);
+        if (!signal.annule) lRelief.textContent = tr(cle, { k: Math.min(cle === 'rl_en_cours' ? k + 1 : k, nn), n: nn });
+      }, signal, undefined, undefined, undefined, () => {
+        cle = 'rl_en_cours';
+        if (!signal.annule) lRelief.textContent = tr('web_rl_bascule');
+      });
       const ici = site(false);
       if (!ici || RL.cleLieu(ici.lat, ici.lon) !== RL.cleLieu(s.lat, s.lon)) reliefDuLieu();
       else {
@@ -381,7 +394,7 @@ export function pageMeteores(): Page {
   let reliefAbsent = false;
   let autres: string[] | null = null;
   const panNuit = h('div', {},
-    h('div', { class: 'td-sigmas' }, champ('nuit', tr('mt_nuit_date'), 'mt_nuit_date_aide', 'mt_nuit_indice', { value: aujourdhui() }, false),
+    h('div', { class: 'td-sigmas' }, champ('nuit', tr('mt_nuit_date'), 'mt_nuit_date_aide', 'mt_nuit_indice', { type: 'date', value: aujourdhui() }, false),
       h('label', { class: 'td-champ', for: 'mt-pluie' }, h('span', { text: tr('mt_nuit_pluie') }), choixPluie),
       nombreChamp('zhr', tr('mt_zhr_force'), 'mt_zhr_force_aide', 0, 0, 10000, 1, false)),
     h('div', { class: 'td-boutons' }, bNuit, h('label', { class: 'pl-case', for: 'mt-meteo' }, caseMeteo, h('span', { text: tr('wx_nuit') })), bHCsv, bHPage),
@@ -550,8 +563,8 @@ export function pageMeteores(): Page {
   let camp: M.LigneCampagne[] = [];
   let campSite: Site | null = null;
   const panCamp = h('div', {},
-    h('div', { class: 'td-sigmas' }, champ('du', tr('mt_du'), 'mt_du_aide', 'mt_nuit_indice', {}, false),
-      champ('au', tr('mt_au'), 'mt_au_aide', 'mt_nuit_indice', {}, false),
+    h('div', { class: 'td-sigmas' }, champ('du', tr('mt_du'), 'mt_du_aide', 'mt_nuit_indice', { type: 'date' }, false),
+      champ('au', tr('mt_au'), 'mt_au_aide', 'mt_nuit_indice', { type: 'date' }, false),
       nombreChamp('min', `${tr('mt_min')} (${tr('mt_unite_met')})`, 'mt_min_aide', 20, 1, 1000, 1)),
     h('div', { class: 'td-boutons' }, bCamp, bIcs, bCsv), h('div', { class: 'pl-defile' }, tCamp));
 
