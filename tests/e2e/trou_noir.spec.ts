@@ -5,6 +5,13 @@
  */
 import { expect, test } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  // pas de bannière d'installation : elle peut recouvrir le panneau des équations (elle a ses propres essais)
+  await page.addInitScript(() => {
+    localStorage.setItem('coupole-web:installation', JSON.stringify({ visites: 0, utilise: 0, plusTard: 0, jamais: true }));
+  });
+});
+
 test('Autour d’un trou noir : image calculée, étapes, repli', async ({ page }, info) => {
   test.setTimeout(180_000);      // rendu logiciel des machines d'intégration : chaque image coûte cher
   const erreurs: string[] = [];
