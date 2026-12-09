@@ -2,7 +2,7 @@
 
 *Français, puis [English](#english).*
 
-## Non publié
+## 0.14.0 — 2026-12-09 — Dix animations des cours d’optique et d’instruments (126 animations), Gaia DR4
 
 - **Télescopes X : l'incidence rasante** (Télescopes) et **Simulation numérique : pas de temps et stabilité**
   (Renaissance), 126 animations, jumelles des nouvelles animations `xraymirrors` et `numericalsim` de Coupole (mêmes
@@ -649,7 +649,7 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## English
 
-## Unreleased
+## 0.14.0 — 2026-12-09 — Ten animations from the optics and instruments lectures (126 animations), Gaia DR4
 
 - **X-ray Telescopes: Grazing Incidence** (Telescopes) and **Numerical Simulation: Time Step and Stability**
   (Renaissance), 126 animations, twins of Coupole's new `xraymirrors` and `numericalsim` animations (same values;
