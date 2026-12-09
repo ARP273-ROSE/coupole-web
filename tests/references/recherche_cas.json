@@ -1886,8 +1886,8 @@
   ]
  },
  "reel": {
-  "documents": 847,
-  "vocabulaire": 5913,
+  "documents": 848,
+  "vocabulaire": 5928,
   "requetes": [
    [
     "seasons",
@@ -3682,11 +3682,13 @@
      },
      {
       "g": "animation",
-      "id": "siderealTimeAndHourAngleDemo",
+      "id": "seeing",
       "n": 1,
       "score": 7,
       "mots": [
-       "lien"
+       "bien",
+       "when",
+       "widens"
       ]
      }
     ]
@@ -6227,6 +6229,167 @@
       "score": 10,
       "mots": [
        "mirror"
+      ]
+     }
+    ]
+   ],
+   [
+    "seeing",
+    [
+     {
+      "g": "animation",
+      "id": "seeing",
+      "n": 1,
+      "score": 38,
+      "mots": [
+       "seeing"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_resolution",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "seeing"
+      ]
+     }
+    ]
+   ],
+   [
+    "turbulence",
+    [
+     {
+      "g": "fiche",
+      "id": "telescopes_resolution",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "turbulence"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "resolution",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "turbulence"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "seeing",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "turbulence"
+      ]
+     }
+    ]
+   ],
+   [
+    "tavelures",
+    [
+     {
+      "g": "animation",
+      "id": "seeing",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "tavelures"
+      ]
+     }
+    ]
+   ],
+   [
+    "speckles",
+    [
+     {
+      "g": "question",
+      "id": "ca_intro_specialunits",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "special"
+      ]
+     },
+     {
+      "g": "module",
+      "id": "light",
+      "n": 1,
+      "score": 17,
+      "mots": [
+       "spectres"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "emspectrum",
+      "n": 1,
+      "score": 17,
+      "mots": [
+       "spectre",
+       "spectres"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "spectrum010",
+      "n": 1,
+      "score": 17,
+      "mots": [
+       "spectres"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_paramrelationships",
+      "n": 1,
+      "score": 17,
+      "mots": [
+       "spectre"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_spectrumanalogies",
+      "n": 1,
+      "score": 17,
+      "mots": [
+       "spectres"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_sunsolarenergy_spectra",
+      "n": 1,
+      "score": 17,
+      "mots": [
+       "spectres"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "electromagneticspectrum",
+      "n": 1,
+      "score": 17,
+      "mots": [
+       "spectre"
+      ]
+     }
+    ]
+   ],
+   [
+    "kolmogorov",
+    [
+     {
+      "g": "animation",
+      "id": "seeing",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "kolmogorov"
       ]
      }
     ]

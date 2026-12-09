@@ -988,3 +988,14 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   `tests/unit/jwst.test.ts` (7 tests, dont la mesure : tache ± 32 λ/D ≈ 6 ms, pupille ≈ 6,5 ms sous Node).
 - « Ce qu'il faut voir » FR/EN, comptes 117, fiches réimportées, NOTICE, CHANGELOG, README.
 - **Reste** : foyers et trains de miroirs, seeing contre diffraction.
+
+## 09/12/2026 — « Seeing contre diffraction » (`seeing`, 118 animations, non publié)
+- Jumelle de l'animation de Coupole : `src/calc/turbulence.ts` (écran de Kolmogorov par FFT 512² + 5 × 8
+  sous-harmoniques, mêmes tirages Park-Miller que Coupole, Γ de Lanczos, J₀), `src/anim/animations/seeing.ts`
+  (exporte `Toile`/`toile_rgb` de `jwst.ts`) ; textes exportés de Coupole, `animations.json` régénérées pour `seeing`,
+  `outils/references_seeing.py` → `tests/references/seeing_reference.json` + `seeing_sage.json`,
+  `tests/unit/seeing.test.ts` (8 tests ; mesure sous Node : écran réduit ≈ 60 ms une fois par graine, pose courte
+  8,2 m ≈ 20 ms, 1 m ≈ 10 ms).
+- « Ce qu'il faut voir » FR/EN, comptes 118, fiche `telescopes_resolution` réimportée, NOTICE, CHANGELOG, README.
+- Vérifié : vitest 1 446/1 446, tsc, `npm run build`.
+- **Reste** : foyers et trains de miroirs (P16).

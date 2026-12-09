@@ -4,6 +4,16 @@
 
 ## Non publié
 
+- **Seeing contre diffraction** (Télescopes, 118 animations), jumelle de la nouvelle animation `seeing` de Coupole
+  (mêmes valeurs au caractère près ; cours « Ondes et instruments », transparents II.43-II.49). Un écran de phase de
+  Kolmogorov (FFT de 512 × 512 écrite ici et 5 × 8 sous-harmoniques, méthode de McGlamery 1976 et Lane et al. 1992)
+  passe devant le télescope, poussé par le vent : pose courte (tache d'Airy qui danse si D < r₀, tavelures si
+  D > r₀), pose longue qui les accumule, profils simulé et théorique et tache d'Airy ; λ/D contre λ/r₀, seeing
+  0,98 λ/r₀, Strehl instantané, nombre de tavelures, temps de cohérence.
+- Tests : `tests/unit/seeing.test.ts` (références du bureau `seeing_reference.json`, produites par
+  `outils/references_seeing.py`, et SageMath `seeing_sage.json` : constante du spectre, fonction de structure de
+  l'écran contre 6,88 (r/r₀)^(5/3), 0,976 λ/r₀, limite d'Airy ; mesure de durée).
+
 - **Les miroirs du JWST** (Télescopes, 117 animations), jumelle de la nouvelle animation `jwstmirrors` de Coupole
   (mêmes valeurs au caractère près ; cours « Ondes et instruments », transparents III.9-III.10). Trajet de la lumière
   à l'échelle (primaire segmenté → secondaire → tertiaire → miroir de pointage fin → instruments, prescription de
@@ -594,6 +604,13 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 ## English
 
 ## Unreleased
+
+- **Seeing versus Diffraction** (Telescopes, 118 animations), twin of Coupole's new `seeing` animation (same values
+  to the character; “Waves and instruments” course, slides II.43-II.49). A Kolmogorov phase screen (512 × 512 FFT
+  written here and 5 × 8 subharmonics, the method of McGlamery 1976 and Lane et al. 1992) is blown across the
+  telescope: short exposure (an Airy spot that dances when D < r₀, speckles when D > r₀), a long exposure that adds
+  them up, simulated and theoretical profiles and the Airy spot; λ/D versus λ/r₀, seeing 0.98 λ/r₀, instantaneous
+  Strehl ratio, number of speckles, coherence time.
 
 - **JWST's Mirrors** (Telescopes, 117 animations), twin of Coupole's new `jwstmirrors` animation (same values to the
   character; “Waves and instruments” course, slides III.9-III.10). To-scale light path (segmented primary →

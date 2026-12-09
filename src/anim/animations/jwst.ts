@@ -43,9 +43,9 @@ export function couleur_pupille(t: number, ddm: number): [number, number, number
   return out;
 }
 
-type Toile = HTMLCanvasElement | OffscreenCanvas;
+export type Toile = HTMLCanvasElement | OffscreenCanvas;
 /** Image n × n (ligne 0 = en bas) à partir d'une fonction couleur ; null hors navigateur (tests). */
-function toile_rgb(n: number, couleur: (k: number) => [number, number, number]): Toile | null {
+export function toile_rgb(n: number, couleur: (k: number) => [number, number, number]): Toile | null {
   if (typeof document === 'undefined' && typeof OffscreenCanvas === 'undefined') return null;
   let c: Toile;
   if (typeof OffscreenCanvas !== 'undefined') c = new OffscreenCanvas(n, n);

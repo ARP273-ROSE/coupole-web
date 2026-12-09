@@ -414,3 +414,17 @@ animation. Valeurs publiées (vérifiées par SageMath : outils/verif_anim/jwst_
   - NASA, « Webb's Diffraction Spikes » ; J. Rigby et al., PASP 135, 048001 (2023), arXiv:2207.05632 ;
   - pupille de Hubble : Tiny Tim (J. E. Krist, R. N. Hook et F. Stoehr, Proc. SPIE 8127, 81270J, 2011).
 Non publié, déduit / not published, deduced: largeur des bras (0,125 m, des 0,9 m² cachés) ; numérotation des segments.
+
+Seeing contre diffraction / Seeing versus Diffraction (src/calc/turbulence.ts, src/anim/animations/seeing.ts)
+----------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres / twin of Coupole's own animation. Méthodes et
+valeurs publiées (vérifiées par SageMath : outils/verif_anim/seeing_verif.sage de Coupole) / published methods:
+  - D. L. Fried, JOSA 56, 1372 (1966) : r₀, D(r) = 6,88 (r/r₀)^(5/3), FTM de pose longue ;
+  - R. J. Noll, JOSA 66, 207 (1976) : spectre de la phase 0,023 r₀^(−5/3) f^(−11/3) ;
+  - F. Roddier, Progress in Optics 19, 281 (1981) : r₀ ∝ λ^(6/5), seeing ≈ 0,98 λ/r₀, τ₀ = 0,314 r₀/v ;
+  - écran par FFT : B. L. McGlamery, Proc. SPIE 74, 225 (1976) ; sous-harmoniques : R. G. Lane, A. Glindemann et
+    J. C. Dainty, Waves in Random Media 2, 209 (1992) ; E. M. Johansson et D. T. Gavel, Proc. SPIE 2200, 372 (1994) ;
+    J. D. Schmidt, « Numerical Simulation of Optical Wave Propagation », SPIE Press (2010) ;
+  - tavelures ≈ (D/r₀)² : A. Labeyrie, A&A 6, 85 (1970) ; J₀ : Numerical Recipes ; Γ : approximation de Lanczos.
+Choix du modèle, non mesurés / modelling choices: une couche figée (Taylor), vent de 10 m·s⁻¹ par défaut, échelle
+externe infinie ; r₀ = 12 cm à 500 nm par défaut (valeur du cours « Ondes et instruments »).

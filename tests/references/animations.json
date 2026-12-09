@@ -40013,6 +40013,678 @@ false
 },
 "lecture_au_depart": true
 },
+"seeing": {
+"animee": true,
+"changements": [
+[
+"d",
+0.29
+],
+[
+"r0",
+22.5
+],
+[
+"lambda",
+1.09
+],
+[
+"vent",
+8.3
+],
+[
+"etirer",
+true
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"r₀ at this wavelength",
+"12.0 cm at 0.50 µm"
+],
+[
+"Regime",
+"D/r₀ = 8.33 > 1: turbulence; speckles"
+],
+[
+"Diffraction λ/D",
+"103 mas (Rayleigh 1.22 λ/D: 126 mas)"
+],
+[
+"Turbulence λ/r₀",
+"0.86″ (seeing 0.98 λ/r₀: 0.84″)"
+],
+[
+"Width of the long exposure (theory)",
+"0.86″"
+],
+[
+"Width of the long exposure (simulated)",
+"0.60″, a single short exposure"
+],
+[
+"Instantaneous Strehl ratio",
+"0.113"
+],
+[
+"Number of speckles ≈ (D/r₀)²",
+"69"
+],
+[
+"Coherence time τ₀ = 0.314 r₀/v",
+"3.8 ms"
+],
+[
+"Simulated time",
+"0.0 ms"
+],
+[
+"Sampling",
+"3.00 cm per cell, 36 cells across the pupil"
+]
+]
+],
+[
+"pas",
+[
+[
+"r₀ at this wavelength",
+"12.0 cm at 0.50 µm"
+],
+[
+"Regime",
+"D/r₀ = 8.33 > 1: turbulence; speckles"
+],
+[
+"Diffraction λ/D",
+"103 mas (Rayleigh 1.22 λ/D: 126 mas)"
+],
+[
+"Turbulence λ/r₀",
+"0.86″ (seeing 0.98 λ/r₀: 0.84″)"
+],
+[
+"Width of the long exposure (theory)",
+"0.86″"
+],
+[
+"Width of the long exposure (simulated)",
+"0.52″, 5 short exposures"
+],
+[
+"Instantaneous Strehl ratio",
+"0.071"
+],
+[
+"Number of speckles ≈ (D/r₀)²",
+"69"
+],
+[
+"Coherence time τ₀ = 0.314 r₀/v",
+"3.8 ms"
+],
+[
+"Simulated time",
+"29.6 ms"
+],
+[
+"Sampling",
+"3.00 cm per cell, 36 cells across the pupil"
+]
+]
+],
+[
+"reglages",
+[
+[
+"r₀ at this wavelength",
+"57.3 cm at 1.09 µm"
+],
+[
+"Regime",
+"D/r₀ = 0.51 < 1: diffraction; the image dances"
+],
+[
+"Diffraction λ/D",
+"0.78″ (Rayleigh 1.22 λ/D: 0.95″)"
+],
+[
+"Turbulence λ/r₀",
+"0.39″ (seeing 0.98 λ/r₀: 0.38″)"
+],
+[
+"Width of the long exposure (theory)",
+"0.89″"
+],
+[
+"Width of the long exposure (simulated)",
+"0.80″, a single short exposure"
+],
+[
+"Instantaneous Strehl ratio",
+"0.968"
+],
+[
+"Number of speckles ≈ (D/r₀)²",
+"a single spot"
+],
+[
+"Coherence time τ₀ = 0.314 r₀/v",
+"21.7 ms"
+],
+[
+"Simulated time",
+"29.6 ms"
+],
+[
+"Sampling",
+"0.91 cm per cell, 34 cells across the pupil"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"r₀ at this wavelength",
+"57.3 cm at 1.09 µm"
+],
+[
+"Regime",
+"D/r₀ = 0.51 < 1: diffraction; the image dances"
+],
+[
+"Diffraction λ/D",
+"0.78″ (Rayleigh 1.22 λ/D: 0.95″)"
+],
+[
+"Turbulence λ/r₀",
+"0.39″ (seeing 0.98 λ/r₀: 0.38″)"
+],
+[
+"Width of the long exposure (theory)",
+"0.89″"
+],
+[
+"Width of the long exposure (simulated)",
+"0.81″, 5 short exposures"
+],
+[
+"Instantaneous Strehl ratio",
+"0.966"
+],
+[
+"Number of speckles ≈ (D/r₀)²",
+"a single spot"
+],
+[
+"Coherence time τ₀ = 0.314 r₀/v",
+"21.7 ms"
+],
+[
+"Simulated time",
+"59.2 ms"
+],
+[
+"Sampling",
+"0.91 cm per cell, 34 cells across the pupil"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"r₀ at this wavelength",
+"12.0 cm at 0.50 µm"
+],
+[
+"Regime",
+"D/r₀ = 8.33 > 1: turbulence; speckles"
+],
+[
+"Diffraction λ/D",
+"103 mas (Rayleigh 1.22 λ/D: 126 mas)"
+],
+[
+"Turbulence λ/r₀",
+"0.86″ (seeing 0.98 λ/r₀: 0.84″)"
+],
+[
+"Width of the long exposure (theory)",
+"0.86″"
+],
+[
+"Width of the long exposure (simulated)",
+"0.60″, a single short exposure"
+],
+[
+"Instantaneous Strehl ratio",
+"0.113"
+],
+[
+"Number of speckles ≈ (D/r₀)²",
+"69"
+],
+[
+"Coherence time τ₀ = 0.314 r₀/v",
+"3.8 ms"
+],
+[
+"Simulated time",
+"0.0 ms"
+],
+[
+"Sampling",
+"3.00 cm per cell, 36 cells across the pupil"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Animation speed, from 0.1 to 10 times the normal speed (logarithmic scale).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Speed",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "From 5 cm (a small refractor) to 8.2 m (a VLT telescope). Below r₀, turbulence only moves the Airy spot around; above it, it breaks the spot into speckles.",
+"cle": "d",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Telescope diameter D",
+"log": true,
+"maxi": 8.2,
+"mini": 0.05,
+"type": "curseur",
+"unite": "m",
+"valeur": 1.0
+},
+{
+"aide": "Size of the turbulence “cells”, given at 500 nm: 12 cm by default, the value used in the course (mean seeing of 0.85″ at Paranal); 5 cm, a poor night in the lowlands; 20 to 30 cm, an excellent site. At another wavelength, r₀ grows as λ to the power 6/5.",
+"cle": "r0",
+"dec": 1,
+"defaut": 12.0,
+"libelle": "Fried parameter r₀ (at 500 nm)",
+"log": true,
+"maxi": 40.0,
+"mini": 3.0,
+"type": "curseur",
+"unite": "cm",
+"valeur": 12.0
+},
+{
+"aide": "From 0.4 µm (blue) to 2.2 µm (K band). Diffraction λ/D grows as λ, the seeing λ/r₀ decreases slowly (as λ to the power −1/5): the infrared is closer to the diffraction limit.",
+"cle": "lambda",
+"dec": 2,
+"defaut": 0.5,
+"libelle": "Wavelength λ",
+"log": true,
+"maxi": 2.2,
+"mini": 0.4,
+"type": "curseur",
+"unite": "µm",
+"valeur": 0.5
+},
+{
+"aide": "Speed at which the turbulence screen moves across the telescope (a single frozen layer: Taylor’s hypothesis; 10 m·s⁻¹ is an order of magnitude, not a measurement). Time runs 50 times slower than in reality: 1 s of animation = 20 ms.",
+"cle": "vent",
+"dec": 1,
+"defaut": 10.0,
+"libelle": "Wind v",
+"log": false,
+"maxi": 30.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "m·s⁻¹",
+"valeur": 10.0
+},
+{
+"aide": "Shows three decades of intensity (otherwise: square root of the intensity); each image is scaled to its own maximum.",
+"cle": "etirer",
+"defaut": false,
+"libelle": "Logarithmic scale",
+"type": "coche"
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"r₀ à cette longueur d’onde",
+"12,0 cm à 0,50 µm"
+],
+[
+"Régime",
+"D/r₀ = 8,33 > 1 : turbulence ; tavelures"
+],
+[
+"Diffraction λ/D",
+"103 mas (Rayleigh 1,22 λ/D : 126 mas)"
+],
+[
+"Turbulence λ/r₀",
+"0,86″ (seeing 0,98 λ/r₀ : 0,84″)"
+],
+[
+"Largeur de la pose longue (théorie)",
+"0,86″"
+],
+[
+"Largeur de la pose longue (simulée)",
+"0,60″, une seule pose courte"
+],
+[
+"Rapport de Strehl instantané",
+"0,113"
+],
+[
+"Nombre de tavelures ≈ (D/r₀)²",
+"69"
+],
+[
+"Temps de cohérence τ₀ = 0,314 r₀/v",
+"3,8 ms"
+],
+[
+"Temps simulé",
+"0,0 ms"
+],
+[
+"Échantillonnage",
+"3,00 cm par case, 36 cases sur la pupille"
+]
+]
+],
+[
+"pas",
+[
+[
+"r₀ à cette longueur d’onde",
+"12,0 cm à 0,50 µm"
+],
+[
+"Régime",
+"D/r₀ = 8,33 > 1 : turbulence ; tavelures"
+],
+[
+"Diffraction λ/D",
+"103 mas (Rayleigh 1,22 λ/D : 126 mas)"
+],
+[
+"Turbulence λ/r₀",
+"0,86″ (seeing 0,98 λ/r₀ : 0,84″)"
+],
+[
+"Largeur de la pose longue (théorie)",
+"0,86″"
+],
+[
+"Largeur de la pose longue (simulée)",
+"0,52″, 5 poses courtes"
+],
+[
+"Rapport de Strehl instantané",
+"0,071"
+],
+[
+"Nombre de tavelures ≈ (D/r₀)²",
+"69"
+],
+[
+"Temps de cohérence τ₀ = 0,314 r₀/v",
+"3,8 ms"
+],
+[
+"Temps simulé",
+"29,6 ms"
+],
+[
+"Échantillonnage",
+"3,00 cm par case, 36 cases sur la pupille"
+]
+]
+],
+[
+"reglages",
+[
+[
+"r₀ à cette longueur d’onde",
+"57,3 cm à 1,09 µm"
+],
+[
+"Régime",
+"D/r₀ = 0,51 < 1 : diffraction ; l’image danse"
+],
+[
+"Diffraction λ/D",
+"0,78″ (Rayleigh 1,22 λ/D : 0,95″)"
+],
+[
+"Turbulence λ/r₀",
+"0,39″ (seeing 0,98 λ/r₀ : 0,38″)"
+],
+[
+"Largeur de la pose longue (théorie)",
+"0,89″"
+],
+[
+"Largeur de la pose longue (simulée)",
+"0,80″, une seule pose courte"
+],
+[
+"Rapport de Strehl instantané",
+"0,968"
+],
+[
+"Nombre de tavelures ≈ (D/r₀)²",
+"une seule tache"
+],
+[
+"Temps de cohérence τ₀ = 0,314 r₀/v",
+"21,7 ms"
+],
+[
+"Temps simulé",
+"29,6 ms"
+],
+[
+"Échantillonnage",
+"0,91 cm par case, 34 cases sur la pupille"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"r₀ à cette longueur d’onde",
+"57,3 cm à 1,09 µm"
+],
+[
+"Régime",
+"D/r₀ = 0,51 < 1 : diffraction ; l’image danse"
+],
+[
+"Diffraction λ/D",
+"0,78″ (Rayleigh 1,22 λ/D : 0,95″)"
+],
+[
+"Turbulence λ/r₀",
+"0,39″ (seeing 0,98 λ/r₀ : 0,38″)"
+],
+[
+"Largeur de la pose longue (théorie)",
+"0,89″"
+],
+[
+"Largeur de la pose longue (simulée)",
+"0,81″, 5 poses courtes"
+],
+[
+"Rapport de Strehl instantané",
+"0,966"
+],
+[
+"Nombre de tavelures ≈ (D/r₀)²",
+"une seule tache"
+],
+[
+"Temps de cohérence τ₀ = 0,314 r₀/v",
+"21,7 ms"
+],
+[
+"Temps simulé",
+"59,2 ms"
+],
+[
+"Échantillonnage",
+"0,91 cm par case, 34 cases sur la pupille"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"r₀ à cette longueur d’onde",
+"12,0 cm à 0,50 µm"
+],
+[
+"Régime",
+"D/r₀ = 8,33 > 1 : turbulence ; tavelures"
+],
+[
+"Diffraction λ/D",
+"103 mas (Rayleigh 1,22 λ/D : 126 mas)"
+],
+[
+"Turbulence λ/r₀",
+"0,86″ (seeing 0,98 λ/r₀ : 0,84″)"
+],
+[
+"Largeur de la pose longue (théorie)",
+"0,86″"
+],
+[
+"Largeur de la pose longue (simulée)",
+"0,60″, une seule pose courte"
+],
+[
+"Rapport de Strehl instantané",
+"0,113"
+],
+[
+"Nombre de tavelures ≈ (D/r₀)²",
+"69"
+],
+[
+"Temps de cohérence τ₀ = 0,314 r₀/v",
+"3,8 ms"
+],
+[
+"Temps simulé",
+"0,0 ms"
+],
+[
+"Échantillonnage",
+"3,00 cm par case, 36 cases sur la pupille"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Vitesse de l’animation, de 0,1 à 10 fois la vitesse normale (échelle logarithmique).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Vitesse",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "De 5 cm (une petite lunette) à 8,2 m (un télescope du VLT). Au-dessous de r₀, la turbulence ne fait que déplacer la tache d’Airy ; au-dessus, elle la brise en tavelures.",
+"cle": "d",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Diamètre du télescope D",
+"log": true,
+"maxi": 8.2,
+"mini": 0.05,
+"type": "curseur",
+"unite": "m",
+"valeur": 1.0
+},
+{
+"aide": "Taille des « cellules » de turbulence, donnée à 500 nm : 12 cm par défaut, la valeur du cours (seeing moyen de 0,85″ à Paranal) ; 5 cm, une mauvaise nuit de plaine ; 20 à 30 cm, un excellent site. À une autre longueur d’onde, r₀ croît comme λ à la puissance 6/5.",
+"cle": "r0",
+"dec": 1,
+"defaut": 12.0,
+"libelle": "Paramètre de Fried r₀ (à 500 nm)",
+"log": true,
+"maxi": 40.0,
+"mini": 3.0,
+"type": "curseur",
+"unite": "cm",
+"valeur": 12.0
+},
+{
+"aide": "De 0,4 µm (bleu) à 2,2 µm (bande K). La diffraction λ/D grandit comme λ, le seeing λ/r₀ décroît lentement (comme λ à la puissance −1/5) : l’infrarouge est plus près de la limite de diffraction.",
+"cle": "lambda",
+"dec": 2,
+"defaut": 0.5,
+"libelle": "Longueur d’onde λ",
+"log": true,
+"maxi": 2.2,
+"mini": 0.4,
+"type": "curseur",
+"unite": "µm",
+"valeur": 0.5
+},
+{
+"aide": "Vitesse à laquelle l’écran de turbulence passe devant le télescope (une seule couche, figée : hypothèse de Taylor ; 10 m·s⁻¹ est un ordre de grandeur, pas une mesure). Le temps défile 50 fois moins vite qu’en vrai : 1 s d’animation = 20 ms.",
+"cle": "vent",
+"dec": 1,
+"defaut": 10.0,
+"libelle": "Vent v",
+"log": false,
+"maxi": 30.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "m·s⁻¹",
+"valeur": 10.0
+},
+{
+"aide": "Montre trois décades d’intensité (sinon : racine carrée de l’intensité) ; chaque image est rapportée à son propre maximum.",
+"cle": "etirer",
+"defaut": false,
+"libelle": "Échelle logarithmique",
+"type": "coche"
+}
+]
+},
+"lecture_au_depart": true
+},
 "shadowsim": {
 "animee": false,
 "changements": [
