@@ -86,11 +86,15 @@ resonances_verif.sage, roche_verif.sage) / own code, drawings and texts; formula
   - diagramme a–e : éléments des petits corps de la base SBDB du JPL (novembre 2026, arrondis) ; groupes de
     géocroiseurs du CNEOS ; critère de Tisserand ;
   - cratère d'impact : G. S. Collins, H. J. Melosh et R. A. Marcus, « Earth Impact Effects Program », Meteoritics &
-    Planetary Science 40, 817 (2005) ;
+    Planetary Science 40, 817 (2005) ; 1 Mt pris à 4,18 × 10¹⁵ J (définition : 4,184 × 10¹⁵ J) ; diamètres réels
+    des exemples : Earth Impact Database (PASSC, université du Nouveau-Brunswick), Barringer 1,18 km et Chicxulub
+    150 km ; A. R. Hildebrand et al., Geology 19, 867 (1991) : Chicxulub 180 km ; seuil de 200 m sous lequel
+    l'atmosphère compte : ordre de grandeur retenu par le modèle, non sourcé ;
   - libration : inclinaison de l'équateur lunaire 6,68° ; formations de la nomenclature planétaire de l'UAI ;
   - précession : UAI 2006 (N. Capitaine et al., A&A 412, 567, 2003) ; Yale Bright Star Catalogue (CDS V/50) ;
   - résonances : problème restreint circulaire (C. D. Murray et S. F. Dermott, Solar System Dynamics, 1999) ;
-  - limite de Roche : É. Roche (1849) ; densités des fiches planétaires de la NASA.
+  - limite de Roche : É. Roche (1849) ; 2,455 des ellipsoïdes de Roche (S. Chandrasekhar, « Ellipsoidal Figures of
+    Equilibrium », 1969, chap. 8, recalculé sous SageMath) ; densités des fiches planétaires de la NASA.
   - précession séculaire d'une orbite (src/calc/seculaire.ts ; seculaire_verif.sage) : théorie de Laplace-Lagrange
     (C. D. Murray et S. F. Dermott, Solar System Dynamics, 1999, chap. 7) ; planètes géantes : éléments moyens J2000
     (E. M. Standish, JPL), masses UAI 2009 ; géocroiseurs : base SBDB du JPL (époque 2026, arrondis) ;
@@ -475,10 +479,12 @@ publiées (vérifiées par SageMath : outils/verif_anim/foyers_verif.sage de Cou
   - Merkle, Delabre et Enard, « Design of telescope optics », VLT Report 58, ESO (1989) : prescription de M1 et M2,
     distances, M3, conversion au Cassegrain, rendements des revêtements (§ 13) ;
   - ESO, « Requirements for VLT UT Instruments », VLT-SPE-ESO-10000-2723 (2005) : focales, f/D, échelles, champs,
-    obstruction, réflectivité ;
+    obstruction, réflectivité ; tableau 3 (p. 10) : surface image du Nasmyth de 2 089,6 mm de rayon ; § 3.3.6
+    (p. 16) : correction de la rotation de champ à 0,1″ près au bord du champ en une heure ;
   - Avila, Delabre, Enard et Merkle, VLT Report 61, ESO (1990) : train coudé M4–M8, F/49,9, 399 m ;
   - Avila et Wirenstrand, VLT Report 63, ESO (1991) : formules de rotation de champ ;
-  - Boccas et al., Gemini Newsletter 29 (2004) : réflectivités à 10 µm ;
+  - Boccas et al., Gemini Newsletter 29 (2004) : réflectivités à 10 µm ; p. 12 : argent protégé neuf 90 à 93 % à
+    470 nm (argent nu 97,8 %) ;
   - D. J. Schroeder, « Astronomical Optics », 2ᵉ éd. (2000) : coniques du Cassegrain et du Ritchey-Chrétien, coma ;
   - ω de la Terre : IERS Conventions (2010).
 Déduit / deduced: réflectivité visible de l'argent protégé 0,939 = √(0,75/0,85) ; 0,90 « aluminium neuf » est une

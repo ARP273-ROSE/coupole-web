@@ -17,6 +17,19 @@ export const EXEMPLES: readonly [string, number, number, number, string, string]
   ['meteor_crater', 50.0, 12.0, 45.0, 'fer', 'sedimentaire'],
   ['chicxulub', 10000.0, 20.0, 45.0, 'rocheux', 'sedimentaire'],
 ];
+/** Diamètre mesuré (m) auquel comparer le modèle quand l'exemple est réglé tel quel : Earth Impact Database (PASSC,
+ * université du Nouveau-Brunswick), fiches Barringer (1,18 km) et Chicxulub (150 km ; 180 km pour Hildebrand et al.
+ * 1991, Geology 19, 867). */
+export const DIAMETRES_REELS: Readonly<Record<string, number>> = { meteor_crater: 1180.0, chicxulub: 150000.0 };
+
+/** Clé de l'exemple dont les réglages sont exactement ceux-ci, s'il a un cratère réel à comparer. */
+export function exemple_reel(L: number, v_kms: number, theta: number, impacteur: string, cible: string): string | null {
+  for (const [cle, L0, v0, th0, imp, cib] of EXEMPLES) {
+    if (cle in DIAMETRES_REELS && Math.abs(L - L0) < 1e-9 && Math.abs(v_kms - v0) < 1e-9 && Math.abs(theta - th0) < 1e-9
+      && impacteur === imp && cible === cib) return cle;
+  }
+  return null;
+}
 
 export interface Cratere {
   transitoire: number;

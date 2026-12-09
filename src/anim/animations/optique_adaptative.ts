@@ -17,6 +17,11 @@ import { couleur_phase, eclat, sec_texte } from './seeing';
 export const LAMS: number[] = Array.from({ length: 81 }, (_, k) => 0.5 + 0.025 * k);
 const Z_HAUT = 100_000.0;
 
+/** Strehl exp(−σ²) écrit, signalé comme approximation au-delà de σ² = 1 rad² (domaine de Maréchal étendu). */
+export function marechal(strehl: number, variance: number): string {
+  return variance > 1.0 ? tr('anim_adaptiveoptics_hors_marechal', { e: nombre(strehl, 3) }) : nombre(strehl, 3);
+}
+
 export function grille(rect: Rect): Rect[] {
   const w = rect.w,
     h = rect.h;
@@ -155,8 +160,8 @@ export class OptiqueAdaptative extends Animation {
     else guide = tr('anim_adaptiveoptics_guide_naturelle', { t: nombre(s.theta_sec, 1) });
     const bilan =
       mo.aniso === null
-        ? tr('anim_adaptiveoptics_bilan_laser', { f: nombre(mo.fitting, 3), r: nombre(mo.temporel, 3), s: nombre(mo.total, 3), e: nombre(mo.strehl, 3) })
-        : tr('anim_adaptiveoptics_bilan', { f: nombre(mo.fitting, 3), r: nombre(mo.temporel, 3), a: nombre(mo.aniso, 3), s: nombre(mo.total, 3), e: nombre(mo.strehl, 3) });
+        ? tr('anim_adaptiveoptics_bilan_laser', { f: nombre(mo.fitting, 3), r: nombre(mo.temporel, 3), s: nombre(mo.total, 3), e: marechal(mo.strehl, mo.total) })
+        : tr('anim_adaptiveoptics_bilan', { f: nombre(mo.fitting, 3), r: nombre(mo.temporel, 3), a: nombre(mo.aniso, 3), s: nombre(mo.total, 3), e: marechal(mo.strehl, mo.total) });
     let m0 = 0,
       m1 = 0;
     for (const v of I0) if (v > m0) m0 = v;
@@ -169,7 +174,7 @@ export class OptiqueAdaptative extends Animation {
       [tr('anim_adaptiveoptics_v_theta0'), tr('anim_adaptiveoptics_theta0_t', { t: nombre(mo.theta0_sec, 1), h: nombre(s.h / 1000.0, 1), p: nombre(100.0 * s.recouvrement(), 0) })],
       [tr('anim_adaptiveoptics_v_bilan'), bilan],
       [tr('anim_adaptiveoptics_v_residu'), tr('anim_adaptiveoptics_residu_t', { n: nombre(nm, 0), v: nombre(v1, 3), w: nombre(v0, 1) })],
-      [tr('anim_adaptiveoptics_v_strehl'), tr('anim_adaptiveoptics_strehl_t', { a: nombre(m0, 3), b: nombre(m1, 3), m: nombre(Math.exp(-v1), 3), c: sec_texte(s.decalage_sec(I1)) })],
+      [tr('anim_adaptiveoptics_v_strehl'), tr('anim_adaptiveoptics_strehl_t', { a: nombre(m0, 3), b: nombre(m1, 3), m: marechal(Math.exp(-v1), v1), c: sec_texte(s.decalage_sec(I1)) })],
       [tr('anim_adaptiveoptics_v_hypotheses'), tr('anim_adaptiveoptics_hypotheses_t')],
       [tr('anim_adaptiveoptics_v_echantillon'), tr('anim_adaptiveoptics_echantillon_t', { dx: nombre(100.0 * s.dx, 2), m: s.m, t: nombre(1000.0 * t, 1) })],
     ];

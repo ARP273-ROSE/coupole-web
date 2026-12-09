@@ -106,7 +106,7 @@ export class Seculaire extends Animation {
       : tr('anim_secularprecession_jamais');
     return [
       [tr('anim_secularprecession_v_date'), tr('anim_secularprecession_an', { an: an(pround(sc.AN_DEPART + this.t)) })],
-      [tr('anim_secularprecession_v_vitesse'), tr('anim_secularprecession_sec_an', { x: nombre(A * sc.SEC_PAR_RAD, 2) })],
+      [tr('anim_secularprecession_v_vitesse'), tr('anim_secularprecession_sec_an' + (e > sc.E_LAPLACE_LAGRANGE ? '_forte_e' : ''), { x: nombre(A * sc.SEC_PAR_RAD, 2) })],
       [tr('anim_secularprecession_v_tour'), tr('anim_secularprecession_ans', { n: nombre((2.0 * Math.PI) / A, 0) })],
       [tr('anim_secularprecession_v_tour_w'), tr('anim_secularprecession_ans', { n: nombre(Math.PI / A, 0) })],
       [tr('anim_secularprecession_v_angles'), tr('anim_secularprecession_deux', { a: angle(w, 1), b: angle(o, 1) })],

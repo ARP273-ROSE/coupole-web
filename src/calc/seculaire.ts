@@ -10,6 +10,8 @@ export const DEUX_PI = 2.0 * Math.PI;
 export const SEC_PAR_RAD = (180.0 / Math.PI) * 3600.0;
 export const N_LAPLACE = 256;
 export const AN_DEPART = 2026.0;
+/** Au-delà, la vitesse A est dite « ordre de grandeur » (seuil choisi, non publié). */
+export const E_LAPLACE_LAGRANGE = 0.3;
 
 /** Planètes géantes : [clé, a (ua), M☉/m]. */
 export const GEANTES: readonly [string, number, number][] = [

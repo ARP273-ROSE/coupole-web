@@ -35,7 +35,7 @@ export class Mutuels extends Animation {
     this.passif = this.choix('passif', opts, 'io');
     this.genre = this.choix('genre', [['anim_mutualevents_g_occultation', 'occultation'], ['anim_mutualevents_g_eclipse', 'eclipse']], 'occultation');
     this.B = this.curseur('B', 0.0, 1.5, 0.1, { dec: 3, unite: '°' });
-    this.phase = this.curseur('phase', 0.0, 11.0, 8.0, { dec: 1, unite: '°' });
+    this.phase = this.curseur('phase', 0.0, 12.0, 8.0, { dec: 1, unite: '°' });
     this.fx = this.curseur('fx', -0.95, 0.95, 0.5, { dec: 2 });
     this.t = 0.0;
     this.cache_ = null;

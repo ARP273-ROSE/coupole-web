@@ -888,7 +888,7 @@ true
 ],
 [
 "Model budget (rad² at λ)",
-"fitting 1.561 + delay 0.069 = 1.630; Strehl exp(−σ²) = 0.196 (cone and tip-tilt: simulated only)"
+"fitting 1.561 + delay 0.069 = 1.630; Strehl exp(−σ²) = 0.196 (approximation: σ² > 1 rad², outside Maréchal’s range) (cone and tip-tilt: simulated only)"
 ],
 [
 "Simulated residual",
@@ -896,7 +896,7 @@ true
 ],
 [
 "Simulated Strehl (peak)",
-"0.020 without AO → 0.141 with AO (Maréchal on the residual: 0.000); peak 145 mas from the centre"
+"0.020 without AO → 0.141 with AO (Maréchal on the residual: 0.000 (approximation: σ² > 1 rad², outside Maréchal’s range)); peak 145 mas from the centre"
 ],
 [
 "Simulation assumptions",
@@ -933,7 +933,7 @@ true
 ],
 [
 "Model budget (rad² at λ)",
-"fitting 1.561 + delay 0.069 = 1.630; Strehl exp(−σ²) = 0.196 (cone and tip-tilt: simulated only)"
+"fitting 1.561 + delay 0.069 = 1.630; Strehl exp(−σ²) = 0.196 (approximation: σ² > 1 rad², outside Maréchal’s range) (cone and tip-tilt: simulated only)"
 ],
 [
 "Simulated residual",
@@ -941,7 +941,7 @@ true
 ],
 [
 "Simulated Strehl (peak)",
-"0.026 without AO → 0.133 with AO (Maréchal on the residual: 0.000); peak 144 mas from the centre"
+"0.026 without AO → 0.133 with AO (Maréchal on the residual: 0.000 (approximation: σ² > 1 rad², outside Maréchal’s range)); peak 144 mas from the centre"
 ],
 [
 "Simulation assumptions",
@@ -1266,7 +1266,7 @@ true
 ],
 [
 "Bilan du modèle (rad² à λ)",
-"fitting 1,561 + retard 0,069 = 1,630 ; Strehl exp(−σ²) = 0,196 (cône et tip-tilt : simulés seulement)"
+"fitting 1,561 + retard 0,069 = 1,630 ; Strehl exp(−σ²) = 0,196 (approximation : σ² > 1 rad², hors du domaine de Maréchal) (cône et tip-tilt : simulés seulement)"
 ],
 [
 "Résidu simulé",
@@ -1274,7 +1274,7 @@ true
 ],
 [
 "Strehl simulé (pic)",
-"0,020 sans OA → 0,141 avec OA (Maréchal sur le résidu : 0,000) ; pic à 145 mas du centre"
+"0,020 sans OA → 0,141 avec OA (Maréchal sur le résidu : 0,000 (approximation : σ² > 1 rad², hors du domaine de Maréchal)) ; pic à 145 mas du centre"
 ],
 [
 "Hypothèses de la simulation",
@@ -1311,7 +1311,7 @@ true
 ],
 [
 "Bilan du modèle (rad² à λ)",
-"fitting 1,561 + retard 0,069 = 1,630 ; Strehl exp(−σ²) = 0,196 (cône et tip-tilt : simulés seulement)"
+"fitting 1,561 + retard 0,069 = 1,630 ; Strehl exp(−σ²) = 0,196 (approximation : σ² > 1 rad², hors du domaine de Maréchal) (cône et tip-tilt : simulés seulement)"
 ],
 [
 "Résidu simulé",
@@ -1319,7 +1319,7 @@ true
 ],
 [
 "Strehl simulé (pic)",
-"0,026 sans OA → 0,133 avec OA (Maréchal sur le résidu : 0,000) ; pic à 144 mas du centre"
+"0,026 sans OA → 0,133 avec OA (Maréchal sur le résidu : 0,000 (approximation : σ² > 1 rad², hors du domaine de Maréchal)) ; pic à 144 mas du centre"
 ],
 [
 "Hypothèses de la simulation",
@@ -18452,7 +18452,7 @@ true
 ],
 [
 "Published comparison",
-"35 → 250 Hz, peak strain 1.0 × 10⁻²¹; “about 8 cycles over 0.2 s from 35 to 150 Hz” (computed: 8.5 cycles in 0.16 s)"
+"35 → 250 Hz, peak strain 1.0 × 10⁻²¹; “about 8 cycles over 0.2 s from 35 to 150 Hz” (computed: 8.5 cycles in 0.16 s, formula extended beyond the last stable orbit, 62.3 Hz)"
 ],
 [
 "Chirp laws (quadrupole order)",
@@ -18501,7 +18501,7 @@ true
 ],
 [
 "Published comparison",
-"35 → 250 Hz, peak strain 1.0 × 10⁻²¹; “about 8 cycles over 0.2 s from 35 to 150 Hz” (computed: 8.5 cycles in 0.16 s)"
+"35 → 250 Hz, peak strain 1.0 × 10⁻²¹; “about 8 cycles over 0.2 s from 35 to 150 Hz” (computed: 8.5 cycles in 0.16 s, formula extended beyond the last stable orbit, 62.3 Hz)"
 ],
 [
 "Chirp laws (quadrupole order)",
@@ -18648,7 +18648,7 @@ true
 ],
 [
 "Published comparison",
-"35 → 250 Hz, peak strain 1.0 × 10⁻²¹; “about 8 cycles over 0.2 s from 35 to 150 Hz” (computed: 8.5 cycles in 0.16 s)"
+"35 → 250 Hz, peak strain 1.0 × 10⁻²¹; “about 8 cycles over 0.2 s from 35 to 150 Hz” (computed: 8.5 cycles in 0.16 s, formula extended beyond the last stable orbit, 62.3 Hz)"
 ],
 [
 "Chirp laws (quadrupole order)",
@@ -18788,7 +18788,7 @@ true
 ],
 [
 "Comparaison publiée",
-"35 → 250 Hz, déformation maximale 1,0 × 10⁻²¹ ; « environ 8 cycles en 0,2 s de 35 à 150 Hz » (calcul : 8,5 cycles en 0,16 s)"
+"35 → 250 Hz, déformation maximale 1,0 × 10⁻²¹ ; « environ 8 cycles en 0,2 s de 35 à 150 Hz » (calcul : 8,5 cycles en 0,16 s, formule prolongée au-delà de la dernière orbite stable, 62,3 Hz)"
 ],
 [
 "Lois du chirp (ordre quadrupolaire)",
@@ -18837,7 +18837,7 @@ true
 ],
 [
 "Comparaison publiée",
-"35 → 250 Hz, déformation maximale 1,0 × 10⁻²¹ ; « environ 8 cycles en 0,2 s de 35 à 150 Hz » (calcul : 8,5 cycles en 0,16 s)"
+"35 → 250 Hz, déformation maximale 1,0 × 10⁻²¹ ; « environ 8 cycles en 0,2 s de 35 à 150 Hz » (calcul : 8,5 cycles en 0,16 s, formule prolongée au-delà de la dernière orbite stable, 62,3 Hz)"
 ],
 [
 "Lois du chirp (ordre quadrupolaire)",
@@ -18984,7 +18984,7 @@ true
 ],
 [
 "Comparaison publiée",
-"35 → 250 Hz, déformation maximale 1,0 × 10⁻²¹ ; « environ 8 cycles en 0,2 s de 35 à 150 Hz » (calcul : 8,5 cycles en 0,16 s)"
+"35 → 250 Hz, déformation maximale 1,0 × 10⁻²¹ ; « environ 8 cycles en 0,2 s de 35 à 150 Hz » (calcul : 8,5 cycles en 0,16 s, formule prolongée au-delà de la dernière orbite stable, 62,3 Hz)"
 ],
 [
 "Lois du chirp (ordre quadrupolaire)",
@@ -21606,7 +21606,7 @@ false
 ],
 [
 "Energy ½ m v²",
-"1.06 × 10²¹ J = 2.54 × 10⁵ Mt of TNT"
+"1.06 × 10²¹ J = 2.54 × 10⁵ Mt of TNT (1 Mt taken as 4.18 × 10¹⁵ J; definition: 4.184 × 10¹⁵ J)"
 ],
 [
 "Transient cavity (diameter × depth)",
@@ -21643,7 +21643,7 @@ false
 ],
 [
 "Energy ½ m v²",
-"1.06 × 10²¹ J = 2.54 × 10⁵ Mt of TNT"
+"1.06 × 10²¹ J = 2.54 × 10⁵ Mt of TNT (1 Mt taken as 4.18 × 10¹⁵ J; definition: 4.184 × 10¹⁵ J)"
 ],
 [
 "Transient cavity (diameter × depth)",
@@ -21680,7 +21680,7 @@ false
 ],
 [
 "Energy ½ m v²",
-"9.20 × 10²² J = 2.20 × 10⁷ Mt of TNT"
+"9.20 × 10²² J = 2.20 × 10⁷ Mt of TNT (1 Mt taken as 4.18 × 10¹⁵ J; definition: 4.184 × 10¹⁵ J)"
 ],
 [
 "Transient cavity (diameter × depth)",
@@ -21717,7 +21717,7 @@ false
 ],
 [
 "Energy ½ m v²",
-"9.20 × 10²² J = 2.20 × 10⁷ Mt of TNT"
+"9.20 × 10²² J = 2.20 × 10⁷ Mt of TNT (1 Mt taken as 4.18 × 10¹⁵ J; definition: 4.184 × 10¹⁵ J)"
 ],
 [
 "Transient cavity (diameter × depth)",
@@ -21754,7 +21754,7 @@ false
 ],
 [
 "Energy ½ m v²",
-"1.06 × 10²¹ J = 2.54 × 10⁵ Mt of TNT"
+"1.06 × 10²¹ J = 2.54 × 10⁵ Mt of TNT (1 Mt taken as 4.18 × 10¹⁵ J; definition: 4.184 × 10¹⁵ J)"
 ],
 [
 "Transient cavity (diameter × depth)",
@@ -21913,7 +21913,7 @@ false
 ],
 [
 "Énergie ½ m v²",
-"1,06 × 10²¹ J = 2,54 × 10⁵ Mt de TNT"
+"1,06 × 10²¹ J = 2,54 × 10⁵ Mt de TNT (1 Mt pris à 4,18 × 10¹⁵ J ; définition : 4,184 × 10¹⁵ J)"
 ],
 [
 "Cavité transitoire (diamètre × profondeur)",
@@ -21950,7 +21950,7 @@ false
 ],
 [
 "Énergie ½ m v²",
-"1,06 × 10²¹ J = 2,54 × 10⁵ Mt de TNT"
+"1,06 × 10²¹ J = 2,54 × 10⁵ Mt de TNT (1 Mt pris à 4,18 × 10¹⁵ J ; définition : 4,184 × 10¹⁵ J)"
 ],
 [
 "Cavité transitoire (diamètre × profondeur)",
@@ -21987,7 +21987,7 @@ false
 ],
 [
 "Énergie ½ m v²",
-"9,20 × 10²² J = 2,20 × 10⁷ Mt de TNT"
+"9,20 × 10²² J = 2,20 × 10⁷ Mt de TNT (1 Mt pris à 4,18 × 10¹⁵ J ; définition : 4,184 × 10¹⁵ J)"
 ],
 [
 "Cavité transitoire (diamètre × profondeur)",
@@ -22024,7 +22024,7 @@ false
 ],
 [
 "Énergie ½ m v²",
-"9,20 × 10²² J = 2,20 × 10⁷ Mt de TNT"
+"9,20 × 10²² J = 2,20 × 10⁷ Mt de TNT (1 Mt pris à 4,18 × 10¹⁵ J ; définition : 4,184 × 10¹⁵ J)"
 ],
 [
 "Cavité transitoire (diamètre × profondeur)",
@@ -22061,7 +22061,7 @@ false
 ],
 [
 "Énergie ½ m v²",
-"1,06 × 10²¹ J = 2,54 × 10⁵ Mt de TNT"
+"1,06 × 10²¹ J = 2,54 × 10⁵ Mt de TNT (1 Mt pris à 4,18 × 10¹⁵ J ; définition : 4,184 × 10¹⁵ J)"
 ],
 [
 "Cavité transitoire (diamètre × profondeur)",
@@ -23145,7 +23145,7 @@ false
 ],
 [
 "Collecting area (model)",
-"25.66 m², 17 segments (published: 25.4 m²)"
+"25.66 m², 17 perfect hexagonal segments (published: 25.4 m²; the real segments, with trimmed corners, have about 3 % less area)"
 ],
 [
 "Diameter of the disc of equal area",
@@ -23404,7 +23404,7 @@ false
 "valeur": 0.0
 },
 {
-"aide": "Width not published: 12.5 cm is deduced from the 0.9 m² hidden by the struts (26.3 m² polished, 25.4 m² useful). Order of magnitude only.",
+"aide": "Width not published (no source found): 12.5 cm is the model’s estimate, deduced from the 0.9 m² hidden by the struts (26.3 m² polished, 25.4 m² useful). Order of magnitude only.",
 "cle": "largeur",
 "dec": 3,
 "defaut": 0.125,
@@ -23473,7 +23473,7 @@ false
 ],
 [
 "Surface collectrice (modèle)",
-"25,66 m², 17 segments (publiée : 25,4 m²)"
+"25,66 m², 17 segments hexagonaux parfaits (publiée : 25,4 m² ; les vrais segments, aux coins abattus, ont environ 3 % de surface en moins)"
 ],
 [
 "Diamètre du disque de même surface",
@@ -23732,7 +23732,7 @@ false
 "valeur": 0.0
 },
 {
-"aide": "Largeur non publiée : 12,5 cm est déduit des 0,9 m² que les bras cachent (26,3 m² polis, 25,4 m² utiles). Ordre de grandeur seulement.",
+"aide": "Largeur non publiée (aucune source trouvée) : 12,5 cm est une estimation du modèle, déduite des 0,9 m² que les bras cachent (26,3 m² polis, 25,4 m² utiles). Ordre de grandeur seulement.",
 "cle": "largeur",
 "dec": 3,
 "defaut": 0.125,
@@ -33960,7 +33960,7 @@ true
 ],
 [
 "phase",
-10.1
+11.0
 ],
 [
 "fx",
@@ -34247,13 +34247,13 @@ true
 "valeur": 0.1
 },
 {
-"aide": "Sun-Jupiter-Earth angle (11° at most): for an eclipse, the Earth sees the shadow from the side, the two satellites apart.",
+"aide": "Sun-Jupiter-Earth angle (12° at most: 11.8° with Jupiter at perihelion and the Earth at aphelion): for an eclipse, the Earth sees the shadow from the side, the two satellites apart.",
 "cle": "phase",
 "dec": 1,
 "defaut": 8.0,
 "libelle": "Phase angle φ",
 "log": false,
-"maxi": 11.0,
+"maxi": 12.0,
 "mini": 0.0,
 "type": "curseur",
 "unite": "°",
@@ -34554,13 +34554,13 @@ true
 "valeur": 0.1
 },
 {
-"aide": "Angle Soleil-Jupiter-Terre (11° au plus) : pour une éclipse, la Terre voit l’ombre de côté, les deux satellites séparés.",
+"aide": "Angle Soleil-Jupiter-Terre (12° au plus : 11,8° quand Jupiter est au périhélie et la Terre à l’aphélie) : pour une éclipse, la Terre voit l’ombre de côté, les deux satellites séparés.",
 "cle": "phase",
 "dec": 1,
 "defaut": 8.0,
 "libelle": "Angle de phase φ",
 "log": false,
-"maxi": 11.0,
+"maxi": 12.0,
 "mini": 0.0,
 "type": "curseur",
 "unite": "°",
@@ -38073,7 +38073,7 @@ true
 "type": "coche"
 },
 {
-"aide": "Uncertainty of each measured distance, along the line of sight (Alnilam, Mintaka, Meissa and Hatysa, placed at the distance of their group, have none: their own measurement is in the values).",
+"aide": "Uncertainty of each measured distance, along the line of sight (Alnilam, Mintaka, Meissa and Hatysa, placed at the distance of their group, have none: their own measurement is in the values). Alnitak: 387 ± 54 pc, photometric distance from Hummel et al. 2013 (A&A 554, A52, § 3), Hipparcos not allowing for its close companion.",
 "cle": "barres",
 "defaut": true,
 "libelle": "Error bars",
@@ -38333,7 +38333,7 @@ true
 "type": "coche"
 },
 {
-"aide": "Incertitude de chaque distance mesurée, le long de la ligne de visée (Alnilam, Mintaka, Meissa et Hatysa, placées à la distance de leur groupe, n’en ont pas : leur mesure propre est dans les valeurs).",
+"aide": "Incertitude de chaque distance mesurée, le long de la ligne de visée (Alnilam, Mintaka, Meissa et Hatysa, placées à la distance de leur groupe, n’en ont pas : leur mesure propre est dans les valeurs). Alnitak : 387 ± 54 pc, distance photométrique de Hummel et al. 2013 (A&A 554, A52, § 3), Hipparcos ne tenant pas compte de son compagnon proche.",
 "cle": "barres",
 "defaut": true,
 "libelle": "Barres d’erreur",
@@ -41662,7 +41662,7 @@ false
 "unresolved"
 ],
 [
-"Diameter at which the Airy spot equals the seeing",
+"Diameter at which the Airy radius 1.22 λ/D equals the seeing (full width at half maximum)",
 "14.4 cm"
 ]
 ]
@@ -41891,7 +41891,7 @@ false
 "confondues"
 ],
 [
-"Diamètre où la tache d’Airy égale le seeing",
+"Diamètre où le rayon d’Airy 1,22 λ/D égale le seeing (largeur à mi-hauteur)",
 "14,4 cm"
 ]
 ]
@@ -43045,7 +43045,7 @@ false
 "creation",
 [
 [
-"Roche limit, fluid satellite 2.44 R ∛(ρₚ/ρₛ)",
+"Roche limit, fluid satellite 2.44 R ∛(ρₚ/ρₛ) (rounded; 2.455 according to Chandrasekhar)",
 "2.21 R (133 429 km)"
 ],
 [
@@ -43074,7 +43074,7 @@ false
 "pas",
 [
 [
-"Roche limit, fluid satellite 2.44 R ∛(ρₚ/ρₛ)",
+"Roche limit, fluid satellite 2.44 R ∛(ρₚ/ρₛ) (rounded; 2.455 according to Chandrasekhar)",
 "2.21 R (133 429 km)"
 ],
 [
@@ -43103,7 +43103,7 @@ false
 "reglages",
 [
 [
-"Roche limit, fluid satellite 2.44 R ∛(ρₚ/ρₛ)",
+"Roche limit, fluid satellite 2.44 R ∛(ρₚ/ρₛ) (rounded; 2.455 according to Chandrasekhar)",
 "2.87 R (204 916 km)"
 ],
 [
@@ -43132,7 +43132,7 @@ false
 "reglages_pas",
 [
 [
-"Roche limit, fluid satellite 2.44 R ∛(ρₚ/ρₛ)",
+"Roche limit, fluid satellite 2.44 R ∛(ρₚ/ρₛ) (rounded; 2.455 according to Chandrasekhar)",
 "2.87 R (204 916 km)"
 ],
 [
@@ -43161,7 +43161,7 @@ false
 "reinitialiser",
 [
 [
-"Roche limit, fluid satellite 2.44 R ∛(ρₚ/ρₛ)",
+"Roche limit, fluid satellite 2.44 R ∛(ρₚ/ρₛ) (rounded; 2.455 according to Chandrasekhar)",
 "2.21 R (133 413 km)"
 ],
 [
@@ -43252,7 +43252,7 @@ false
 "valeur": 3.08
 },
 {
-"aide": "Fluid (the tide elongates it: limit 2.44 R ∛(ρₚ/ρₛ)) or rigid, without cohesion (sphere in synchronous rotation: 1.44 R ∛(ρₚ/ρₛ)).",
+"aide": "Fluid (the tide elongates it: limit 2.44 R ∛(ρₚ/ρₛ), the rounded classical value; Roche ellipsoids give 2.455, 0.6 % further out: Chandrasekhar, “Ellipsoidal Figures of Equilibrium”, 1969, chap. 8, recomputed) or rigid, without cohesion (sphere in synchronous rotation: 1.44 R ∛(ρₚ/ρₛ)).",
 "cle": "modele",
 "defaut": "fluide",
 "options": [
@@ -43282,7 +43282,7 @@ false
 "creation",
 [
 [
-"Limite de Roche, satellite fluide 2,44 R ∛(ρₚ/ρₛ)",
+"Limite de Roche, satellite fluide 2,44 R ∛(ρₚ/ρₛ) (arrondi ; 2,455 selon Chandrasekhar)",
 "2,21 R (133 429 km)"
 ],
 [
@@ -43311,7 +43311,7 @@ false
 "pas",
 [
 [
-"Limite de Roche, satellite fluide 2,44 R ∛(ρₚ/ρₛ)",
+"Limite de Roche, satellite fluide 2,44 R ∛(ρₚ/ρₛ) (arrondi ; 2,455 selon Chandrasekhar)",
 "2,21 R (133 429 km)"
 ],
 [
@@ -43340,7 +43340,7 @@ false
 "reglages",
 [
 [
-"Limite de Roche, satellite fluide 2,44 R ∛(ρₚ/ρₛ)",
+"Limite de Roche, satellite fluide 2,44 R ∛(ρₚ/ρₛ) (arrondi ; 2,455 selon Chandrasekhar)",
 "2,87 R (204 916 km)"
 ],
 [
@@ -43369,7 +43369,7 @@ false
 "reglages_pas",
 [
 [
-"Limite de Roche, satellite fluide 2,44 R ∛(ρₚ/ρₛ)",
+"Limite de Roche, satellite fluide 2,44 R ∛(ρₚ/ρₛ) (arrondi ; 2,455 selon Chandrasekhar)",
 "2,87 R (204 916 km)"
 ],
 [
@@ -43398,7 +43398,7 @@ false
 "reinitialiser",
 [
 [
-"Limite de Roche, satellite fluide 2,44 R ∛(ρₚ/ρₛ)",
+"Limite de Roche, satellite fluide 2,44 R ∛(ρₚ/ρₛ) (arrondi ; 2,455 selon Chandrasekhar)",
 "2,21 R (133 413 km)"
 ],
 [
@@ -43489,7 +43489,7 @@ false
 "valeur": 3.08
 },
 {
-"aide": "Fluide (il s’allonge sous la marée : limite 2,44 R ∛(ρₚ/ρₛ)) ou rigide, sans cohésion (sphère en rotation synchrone : 1,44 R ∛(ρₚ/ρₛ)).",
+"aide": "Fluide (il s’allonge sous la marée : limite 2,44 R ∛(ρₚ/ρₛ), valeur classique arrondie ; les ellipsoïdes de Roche donnent 2,455, 0,6 % plus loin : Chandrasekhar, « Ellipsoidal Figures of Equilibrium », 1969, chap. 8, recalculé) ou rigide, sans cohésion (sphère en rotation synchrone : 1,44 R ∛(ρₚ/ρₛ)).",
 "cle": "modele",
 "defaut": "fluide",
 "options": [
@@ -44166,7 +44166,7 @@ false
 ],
 [
 "Precession A = (n/4) Σ (m/M☉) α² b(α)",
-"14.34″ per year"
+"14.34″ per year (order of magnitude at high eccentricities)"
 ],
 [
 "Turn of ϖ (and of Ω, backwards) 2π/A",
@@ -44203,7 +44203,7 @@ false
 ],
 [
 "Precession A = (n/4) Σ (m/M☉) α² b(α)",
-"14.34″ per year"
+"14.34″ per year (order of magnitude at high eccentricities)"
 ],
 [
 "Turn of ϖ (and of Ω, backwards) 2π/A",
@@ -44314,7 +44314,7 @@ false
 ],
 [
 "Precession A = (n/4) Σ (m/M☉) α² b(α)",
-"14.34″ per year"
+"14.34″ per year (order of magnitude at high eccentricities)"
 ],
 [
 "Turn of ϖ (and of Ω, backwards) 2π/A",
@@ -44399,7 +44399,7 @@ false
 "valeur": 1.47
 },
 {
-"aide": "Constant in this model; the orbit can cross the Earth’s if its perihelion q = a(1 − e) is below 1 au and its aphelion Q = a(1 + e) above.",
+"aide": "Constant in this model; the orbit can cross the Earth’s if its perihelion q = a(1 − e) is below 1 au and its aphelion Q = a(1 + e) above. Laplace-Lagrange theory assumes small e and i: beyond e = 0.3 (threshold chosen here), the precession rate is only an order of magnitude.",
 "cle": "e",
 "dec": 3,
 "defaut": 0.56,
@@ -44463,7 +44463,7 @@ false
 ],
 [
 "Précession A = (n/4) Σ (m/M☉) α² b(α)",
-"14,34″ par an"
+"14,34″ par an (ordre de grandeur aux fortes excentricités)"
 ],
 [
 "Tour de ϖ (et de Ω, à l’envers) 2π/A",
@@ -44500,7 +44500,7 @@ false
 ],
 [
 "Précession A = (n/4) Σ (m/M☉) α² b(α)",
-"14,34″ par an"
+"14,34″ par an (ordre de grandeur aux fortes excentricités)"
 ],
 [
 "Tour de ϖ (et de Ω, à l’envers) 2π/A",
@@ -44611,7 +44611,7 @@ false
 ],
 [
 "Précession A = (n/4) Σ (m/M☉) α² b(α)",
-"14,34″ par an"
+"14,34″ par an (ordre de grandeur aux fortes excentricités)"
 ],
 [
 "Tour de ϖ (et de Ω, à l’envers) 2π/A",
@@ -44696,7 +44696,7 @@ false
 "valeur": 1.47
 },
 {
-"aide": "Constante dans ce modèle ; l’orbite coupe celle de la Terre si son périhélie q = a(1 − e) est sous 1 ua et son aphélie Q = a(1 + e) au-dessus.",
+"aide": "Constante dans ce modèle ; l’orbite coupe celle de la Terre si son périhélie q = a(1 − e) est sous 1 ua et son aphélie Q = a(1 + e) au-dessus. La théorie de Laplace-Lagrange suppose e et i petits : au-delà de e = 0,3 (seuil choisi ici), la vitesse de précession n’est qu’un ordre de grandeur.",
 "cle": "e",
 "dec": 3,
 "defaut": 0.56,
@@ -54525,7 +54525,7 @@ false
 "valeur": 1.0
 },
 {
-"aide": "Exposure centred on the chosen hour angle (coloured band on the graphs): field rotation during that time, and the arc described by a star at the edge of the field if nothing compensates it. ESO requires the VLT derotator to keep the error at the edge of the field below 0.1″ in one hour.",
+"aide": "Exposure centred on the chosen hour angle (coloured band on the graphs): field rotation during that time, and the arc described by a star at the edge of the field if nothing compensates it. At the VLT, the field rotation correction keeps the error of a star at the edge of the field below 0.1″ in a one-hour exposure (ESO, VLT-SPE-ESO-10000-2723, § 3.3.6, p. 16).",
 "cle": "pose",
 "dec": 0,
 "defaut": 60.0,
@@ -54837,7 +54837,7 @@ false
 "valeur": 1.0
 },
 {
-"aide": "Pose centrée sur l’angle horaire choisi (bande colorée des graphiques) : rotation du champ pendant ce temps, et arc décrit par une étoile au bord du champ si rien ne la compense. L’ESO demande au dérotateur du VLT moins de 0,1″ d’erreur au bord du champ en une heure.",
+"aide": "Pose centrée sur l’angle horaire choisi (bande colorée des graphiques) : rotation du champ pendant ce temps, et arc décrit par une étoile au bord du champ si rien ne la compense. Au VLT, la correction de la rotation garde l’erreur d’une étoile au bord du champ sous 0,1″ en une heure de pose (ESO, VLT-SPE-ESO-10000-2723, § 3.3.6, p. 16).",
 "cle": "pose",
 "dec": 0,
 "defaut": 60.0,
@@ -57730,7 +57730,7 @@ false
 [
 [
 "Photon",
-"E = 1.00 keV, λ = hc/E = 1.240 nm (comparable to the distance between atoms, 0.1 to 0.3 nm)"
+"E = 1.00 keV, λ = hc/E = 1.240 nm (comparable to the distance between atoms, 0.1 to 0.3 nm, between 4 and 12 keV; longer at lower energy)"
 ],
 [
 "Index n = 1 − δ − iβ",
@@ -57792,7 +57792,7 @@ false
 [
 [
 "Photon",
-"E = 1.00 keV, λ = hc/E = 1.240 nm (comparable to the distance between atoms, 0.1 to 0.3 nm)"
+"E = 1.00 keV, λ = hc/E = 1.240 nm (comparable to the distance between atoms, 0.1 to 0.3 nm, between 4 and 12 keV; longer at lower energy)"
 ],
 [
 "Index n = 1 − δ − iβ",
@@ -57955,7 +57955,7 @@ false
 [
 [
 "Photon",
-"E = 1,00 keV, λ = hc/E = 1,240 nm (de l’ordre de la distance entre atomes, 0,1 à 0,3 nm)"
+"E = 1,00 keV, λ = hc/E = 1,240 nm (comparable à la distance entre atomes, 0,1 à 0,3 nm, entre 4 et 12 keV ; plus grande à plus basse énergie)"
 ],
 [
 "Indice n = 1 − δ − iβ",
@@ -58017,7 +58017,7 @@ false
 [
 [
 "Photon",
-"E = 1,00 keV, λ = hc/E = 1,240 nm (de l’ordre de la distance entre atomes, 0,1 à 0,3 nm)"
+"E = 1,00 keV, λ = hc/E = 1,240 nm (comparable à la distance entre atomes, 0,1 à 0,3 nm, entre 4 et 12 keV ; plus grande à plus basse énergie)"
 ],
 [
 "Indice n = 1 − δ − iβ",
