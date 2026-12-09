@@ -17267,6 +17267,704 @@ true
 },
 "lecture_au_depart": false
 },
+"gwchirp": {
+"animee": true,
+"changements": [
+[
+"systeme",
+"libre"
+],
+[
+"m1",
+8.3
+],
+[
+"m2",
+3.5
+],
+[
+"distance",
+1023.0
+],
+[
+"f0",
+23.7
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"System",
+"GW150914: black holes of 35.8 and 29.1 M☉ at 410 Mpc (LIGO, PRL 116, 061102 and 241102)"
+],
+[
+"Chirp mass ℳ, with ℳ⁵ = (m₁ m₂)³/(m₁ + m₂)",
+"30.40 M☉ seen by the detector, 28.00 M☉ at the source (z = 0.090): published"
+],
+[
+"Now",
+"0.216 s before the last stable orbit; f = 30.0 Hz; ḟ = 44.7 Hz·s⁻¹"
+],
+[
+"Amplitude h, with h³ = 64 (Gℳ/c²)⁵ (π f/c)²/D³",
+"8.29 × 10⁻²² seen face-on (the 4 km arms then differ by 3.3 × 10⁻¹⁸ m)"
+],
+[
+"Separation of the two bodies",
+"1 018 km, i.e. 4.9 Schwarzschild radii of the total mass"
+],
+[
+"Cycles left",
+"8.5 out of 8.5 since f₀"
+],
+[
+"End of the model: last stable orbit",
+"f = 62.3 Hz, separation 625 km"
+],
+[
+"In the LIGO and Virgo band (30 Hz – 2 kHz)",
+"0.216 s, 8.5 cycles before the last stable orbit"
+],
+[
+"Published comparison",
+"35 → 250 Hz, peak strain 1.0 × 10⁻²¹; “about 8 cycles over 0.2 s from 35 to 150 Hz” (computed: 8.5 cycles in 0.16 s)"
+],
+[
+"Chirp laws (quadrupole order)",
+"f⁸ τ³ and h⁴ τ stay constant, τ being the time left (course)"
+],
+[
+"Assumptions",
+"circular orbit, lowest order (no spins, no post-Newtonian terms), stop at the last stable orbit of the total mass: the merger itself is not computed; GW170817: equal masses in the drawing"
+]
+]
+],
+[
+"pas",
+[
+[
+"System",
+"GW150914: black holes of 35.8 and 29.1 M☉ at 410 Mpc (LIGO, PRL 116, 061102 and 241102)"
+],
+[
+"Chirp mass ℳ, with ℳ⁵ = (m₁ m₂)³/(m₁ + m₂)",
+"30.40 M☉ seen by the detector, 28.00 M☉ at the source (z = 0.090): published"
+],
+[
+"Now",
+"0.176 s before the last stable orbit; f = 32.0 Hz; ḟ = 56.7 Hz·s⁻¹"
+],
+[
+"Amplitude h, with h³ = 64 (Gℳ/c²)⁵ (π f/c)²/D³",
+"8.65 × 10⁻²² seen face-on (the 4 km arms then differ by 3.5 × 10⁻¹⁸ m)"
+],
+[
+"Separation of the two bodies",
+"975 km, i.e. 4.7 Schwarzschild radii of the total mass"
+],
+[
+"Cycles left",
+"7.3 out of 8.5 since f₀"
+],
+[
+"End of the model: last stable orbit",
+"f = 62.3 Hz, separation 625 km"
+],
+[
+"In the LIGO and Virgo band (30 Hz – 2 kHz)",
+"0.216 s, 8.5 cycles before the last stable orbit"
+],
+[
+"Published comparison",
+"35 → 250 Hz, peak strain 1.0 × 10⁻²¹; “about 8 cycles over 0.2 s from 35 to 150 Hz” (computed: 8.5 cycles in 0.16 s)"
+],
+[
+"Chirp laws (quadrupole order)",
+"f⁸ τ³ and h⁴ τ stay constant, τ being the time left (course)"
+],
+[
+"Assumptions",
+"circular orbit, lowest order (no spins, no post-Newtonian terms), stop at the last stable orbit of the total mass: the merger itself is not computed; GW170817: equal masses in the drawing"
+]
+]
+],
+[
+"reglages",
+[
+[
+"System",
+"chosen masses and distance, nearby source (z = 0)"
+],
+[
+"Chirp mass ℳ, with ℳ⁵ = (m₁ m₂)³/(m₁ + m₂)",
+"4.608 M☉ (m₁ = 8.3 M☉, m₂ = 3.5 M☉)"
+],
+[
+"Now",
+"8.91 s before the last stable orbit; f = 25.6 Hz; ḟ = 1.08 Hz·s⁻¹"
+],
+[
+"Amplitude h, with h³ = 64 (Gℳ/c²)⁵ (π f/c)²/D³",
+"1.29 × 10⁻²³ seen face-on (the 4 km arms then differ by 5.1 × 10⁻²⁰ m)"
+],
+[
+"Separation of the two bodies",
+"623 km, i.e. 17.9 Schwarzschild radii of the total mass"
+],
+[
+"Cycles left",
+"361 out of 411 since f₀"
+],
+[
+"End of the model: last stable orbit",
+"f = 373 Hz, separation 105 km"
+],
+[
+"In the LIGO and Virgo band (30 Hz – 2 kHz)",
+"5.83 s, 276 cycles before the last stable orbit"
+],
+[
+"Published comparison",
+"choose GW150914 or GW170817"
+],
+[
+"Chirp laws (quadrupole order)",
+"f⁸ τ³ and h⁴ τ stay constant, τ being the time left (course)"
+],
+[
+"Assumptions",
+"circular orbit, lowest order (no spins, no post-Newtonian terms), stop at the last stable orbit of the total mass: the merger itself is not computed; GW170817: equal masses in the drawing"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"System",
+"chosen masses and distance, nearby source (z = 0)"
+],
+[
+"Chirp mass ℳ, with ℳ⁵ = (m₁ m₂)³/(m₁ + m₂)",
+"4.608 M☉ (m₁ = 8.3 M☉, m₂ = 3.5 M☉)"
+],
+[
+"Now",
+"6.89 s before the last stable orbit; f = 28.2 Hz; ḟ = 1.53 Hz·s⁻¹"
+],
+[
+"Amplitude h, with h³ = 64 (Gℳ/c²)⁵ (π f/c)²/D³",
+"1.37 × 10⁻²³ seen face-on (the 4 km arms then differ by 5.5 × 10⁻²⁰ m)"
+],
+[
+"Separation of the two bodies",
+"585 km, i.e. 16.8 Schwarzschild radii of the total mass"
+],
+[
+"Cycles left",
+"307 out of 411 since f₀"
+],
+[
+"End of the model: last stable orbit",
+"f = 373 Hz, separation 105 km"
+],
+[
+"In the LIGO and Virgo band (30 Hz – 2 kHz)",
+"5.83 s, 276 cycles before the last stable orbit"
+],
+[
+"Published comparison",
+"choose GW150914 or GW170817"
+],
+[
+"Chirp laws (quadrupole order)",
+"f⁸ τ³ and h⁴ τ stay constant, τ being the time left (course)"
+],
+[
+"Assumptions",
+"circular orbit, lowest order (no spins, no post-Newtonian terms), stop at the last stable orbit of the total mass: the merger itself is not computed; GW170817: equal masses in the drawing"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"System",
+"GW150914: black holes of 35.8 and 29.1 M☉ at 410 Mpc (LIGO, PRL 116, 061102 and 241102)"
+],
+[
+"Chirp mass ℳ, with ℳ⁵ = (m₁ m₂)³/(m₁ + m₂)",
+"30.40 M☉ seen by the detector, 28.00 M☉ at the source (z = 0.090): published"
+],
+[
+"Now",
+"0.216 s before the last stable orbit; f = 30.0 Hz; ḟ = 44.7 Hz·s⁻¹"
+],
+[
+"Amplitude h, with h³ = 64 (Gℳ/c²)⁵ (π f/c)²/D³",
+"8.29 × 10⁻²² seen face-on (the 4 km arms then differ by 3.3 × 10⁻¹⁸ m)"
+],
+[
+"Separation of the two bodies",
+"1 018 km, i.e. 4.9 Schwarzschild radii of the total mass"
+],
+[
+"Cycles left",
+"8.5 out of 8.5 since f₀"
+],
+[
+"End of the model: last stable orbit",
+"f = 62.3 Hz, separation 625 km"
+],
+[
+"In the LIGO and Virgo band (30 Hz – 2 kHz)",
+"0.216 s, 8.5 cycles before the last stable orbit"
+],
+[
+"Published comparison",
+"35 → 250 Hz, peak strain 1.0 × 10⁻²¹; “about 8 cycles over 0.2 s from 35 to 150 Hz” (computed: 8.5 cycles in 0.16 s)"
+],
+[
+"Chirp laws (quadrupole order)",
+"f⁸ τ³ and h⁴ τ stay constant, τ being the time left (course)"
+],
+[
+"Assumptions",
+"circular orbit, lowest order (no spins, no post-Newtonian terms), stop at the last stable orbit of the total mass: the merger itself is not computed; GW170817: equal masses in the drawing"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Animation speed, from 0.1 to 10 times the normal speed (logarithmic scale).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Speed",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "GW150914: two black holes, the first gravitational wave detected (14 September 2015). GW170817: two neutron stars (17 August 2017). Free: adjustable masses and distance.",
+"cle": "systeme",
+"defaut": "gw150914",
+"options": [
+[
+"GW150914 (black holes)",
+"gw150914"
+],
+[
+"GW170817 (neutron stars)",
+"gw170817"
+],
+[
+"free",
+"libre"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Mass of the first body, in solar masses (free system).",
+"cle": "m1",
+"dec": 1,
+"defaut": 36.0,
+"libelle": "Mass m₁",
+"log": true,
+"maxi": 100.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "M☉",
+"valeur": 36.0
+},
+{
+"aide": "Mass of the second body, in solar masses (free system).",
+"cle": "m2",
+"dec": 1,
+"defaut": 29.0,
+"libelle": "Mass m₂",
+"log": true,
+"maxi": 100.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "M☉",
+"valeur": 29.0
+},
+{
+"aide": "Distance of the source, in megaparsecs (free system): the amplitude is inversely proportional to it.",
+"cle": "distance",
+"dec": 0,
+"defaut": 410.0,
+"libelle": "Distance",
+"log": true,
+"maxi": 3000.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "Mpc",
+"valeur": 410.0
+},
+{
+"aide": "Wave frequency at the start of the animation. The wave has twice the orbital frequency.",
+"cle": "f0",
+"dec": 1,
+"defaut": 30.0,
+"libelle": "Starting frequency f₀",
+"log": true,
+"maxi": 100.0,
+"mini": 10.0,
+"type": "curseur",
+"unite": "Hz",
+"valeur": 30.0
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"Système",
+"GW150914 : trous noirs de 35,8 et 29,1 M☉ à 410 Mpc (LIGO, PRL 116, 061102 et 241102)"
+],
+[
+"Masse de chirp ℳ, avec ℳ⁵ = (m₁ m₂)³/(m₁ + m₂)",
+"30,40 M☉ vue par le détecteur, 28,00 M☉ à la source (z = 0,090) : publiées"
+],
+[
+"Maintenant",
+"0,216 s avant la dernière orbite stable ; f = 30,0 Hz ; ḟ = 44,7 Hz·s⁻¹"
+],
+[
+"Amplitude h, avec h³ = 64 (Gℳ/c²)⁵ (π f/c)²/D³",
+"8,29 × 10⁻²² vue de face (les bras de 4 km diffèrent alors de 3,3 × 10⁻¹⁸ m)"
+],
+[
+"Séparation des deux corps",
+"1 018 km, soit 4,9 rayons de Schwarzschild de la masse totale"
+],
+[
+"Cycles restants",
+"8,5 sur 8,5 depuis f₀"
+],
+[
+"Fin du modèle : dernière orbite stable",
+"f = 62,3 Hz, séparation 625 km"
+],
+[
+"Dans la bande de LIGO et Virgo (30 Hz – 2 kHz)",
+"0,216 s, 8,5 cycles avant la dernière orbite stable"
+],
+[
+"Comparaison publiée",
+"35 → 250 Hz, déformation maximale 1,0 × 10⁻²¹ ; « environ 8 cycles en 0,2 s de 35 à 150 Hz » (calcul : 8,5 cycles en 0,16 s)"
+],
+[
+"Lois du chirp (ordre quadrupolaire)",
+"f⁸ τ³ et h⁴ τ restent constants, τ étant le temps restant (cours)"
+],
+[
+"Hypothèses",
+"orbite circulaire, ordre le plus bas (ni spins ni termes post-newtoniens), arrêt à la dernière orbite stable de la masse totale : la fusion elle-même n’est pas calculée ; GW170817 : masses égales sur le dessin"
+]
+]
+],
+[
+"pas",
+[
+[
+"Système",
+"GW150914 : trous noirs de 35,8 et 29,1 M☉ à 410 Mpc (LIGO, PRL 116, 061102 et 241102)"
+],
+[
+"Masse de chirp ℳ, avec ℳ⁵ = (m₁ m₂)³/(m₁ + m₂)",
+"30,40 M☉ vue par le détecteur, 28,00 M☉ à la source (z = 0,090) : publiées"
+],
+[
+"Maintenant",
+"0,176 s avant la dernière orbite stable ; f = 32,0 Hz ; ḟ = 56,7 Hz·s⁻¹"
+],
+[
+"Amplitude h, avec h³ = 64 (Gℳ/c²)⁵ (π f/c)²/D³",
+"8,65 × 10⁻²² vue de face (les bras de 4 km diffèrent alors de 3,5 × 10⁻¹⁸ m)"
+],
+[
+"Séparation des deux corps",
+"975 km, soit 4,7 rayons de Schwarzschild de la masse totale"
+],
+[
+"Cycles restants",
+"7,3 sur 8,5 depuis f₀"
+],
+[
+"Fin du modèle : dernière orbite stable",
+"f = 62,3 Hz, séparation 625 km"
+],
+[
+"Dans la bande de LIGO et Virgo (30 Hz – 2 kHz)",
+"0,216 s, 8,5 cycles avant la dernière orbite stable"
+],
+[
+"Comparaison publiée",
+"35 → 250 Hz, déformation maximale 1,0 × 10⁻²¹ ; « environ 8 cycles en 0,2 s de 35 à 150 Hz » (calcul : 8,5 cycles en 0,16 s)"
+],
+[
+"Lois du chirp (ordre quadrupolaire)",
+"f⁸ τ³ et h⁴ τ restent constants, τ étant le temps restant (cours)"
+],
+[
+"Hypothèses",
+"orbite circulaire, ordre le plus bas (ni spins ni termes post-newtoniens), arrêt à la dernière orbite stable de la masse totale : la fusion elle-même n’est pas calculée ; GW170817 : masses égales sur le dessin"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Système",
+"masses et distance choisies, source proche (z = 0)"
+],
+[
+"Masse de chirp ℳ, avec ℳ⁵ = (m₁ m₂)³/(m₁ + m₂)",
+"4,608 M☉ (m₁ = 8,3 M☉, m₂ = 3,5 M☉)"
+],
+[
+"Maintenant",
+"8,91 s avant la dernière orbite stable ; f = 25,6 Hz ; ḟ = 1,08 Hz·s⁻¹"
+],
+[
+"Amplitude h, avec h³ = 64 (Gℳ/c²)⁵ (π f/c)²/D³",
+"1,29 × 10⁻²³ vue de face (les bras de 4 km diffèrent alors de 5,1 × 10⁻²⁰ m)"
+],
+[
+"Séparation des deux corps",
+"623 km, soit 17,9 rayons de Schwarzschild de la masse totale"
+],
+[
+"Cycles restants",
+"361 sur 411 depuis f₀"
+],
+[
+"Fin du modèle : dernière orbite stable",
+"f = 373 Hz, séparation 105 km"
+],
+[
+"Dans la bande de LIGO et Virgo (30 Hz – 2 kHz)",
+"5,83 s, 276 cycles avant la dernière orbite stable"
+],
+[
+"Comparaison publiée",
+"choisissez GW150914 ou GW170817"
+],
+[
+"Lois du chirp (ordre quadrupolaire)",
+"f⁸ τ³ et h⁴ τ restent constants, τ étant le temps restant (cours)"
+],
+[
+"Hypothèses",
+"orbite circulaire, ordre le plus bas (ni spins ni termes post-newtoniens), arrêt à la dernière orbite stable de la masse totale : la fusion elle-même n’est pas calculée ; GW170817 : masses égales sur le dessin"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"Système",
+"masses et distance choisies, source proche (z = 0)"
+],
+[
+"Masse de chirp ℳ, avec ℳ⁵ = (m₁ m₂)³/(m₁ + m₂)",
+"4,608 M☉ (m₁ = 8,3 M☉, m₂ = 3,5 M☉)"
+],
+[
+"Maintenant",
+"6,89 s avant la dernière orbite stable ; f = 28,2 Hz ; ḟ = 1,53 Hz·s⁻¹"
+],
+[
+"Amplitude h, avec h³ = 64 (Gℳ/c²)⁵ (π f/c)²/D³",
+"1,37 × 10⁻²³ vue de face (les bras de 4 km diffèrent alors de 5,5 × 10⁻²⁰ m)"
+],
+[
+"Séparation des deux corps",
+"585 km, soit 16,8 rayons de Schwarzschild de la masse totale"
+],
+[
+"Cycles restants",
+"307 sur 411 depuis f₀"
+],
+[
+"Fin du modèle : dernière orbite stable",
+"f = 373 Hz, séparation 105 km"
+],
+[
+"Dans la bande de LIGO et Virgo (30 Hz – 2 kHz)",
+"5,83 s, 276 cycles avant la dernière orbite stable"
+],
+[
+"Comparaison publiée",
+"choisissez GW150914 ou GW170817"
+],
+[
+"Lois du chirp (ordre quadrupolaire)",
+"f⁸ τ³ et h⁴ τ restent constants, τ étant le temps restant (cours)"
+],
+[
+"Hypothèses",
+"orbite circulaire, ordre le plus bas (ni spins ni termes post-newtoniens), arrêt à la dernière orbite stable de la masse totale : la fusion elle-même n’est pas calculée ; GW170817 : masses égales sur le dessin"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Système",
+"GW150914 : trous noirs de 35,8 et 29,1 M☉ à 410 Mpc (LIGO, PRL 116, 061102 et 241102)"
+],
+[
+"Masse de chirp ℳ, avec ℳ⁵ = (m₁ m₂)³/(m₁ + m₂)",
+"30,40 M☉ vue par le détecteur, 28,00 M☉ à la source (z = 0,090) : publiées"
+],
+[
+"Maintenant",
+"0,216 s avant la dernière orbite stable ; f = 30,0 Hz ; ḟ = 44,7 Hz·s⁻¹"
+],
+[
+"Amplitude h, avec h³ = 64 (Gℳ/c²)⁵ (π f/c)²/D³",
+"8,29 × 10⁻²² vue de face (les bras de 4 km diffèrent alors de 3,3 × 10⁻¹⁸ m)"
+],
+[
+"Séparation des deux corps",
+"1 018 km, soit 4,9 rayons de Schwarzschild de la masse totale"
+],
+[
+"Cycles restants",
+"8,5 sur 8,5 depuis f₀"
+],
+[
+"Fin du modèle : dernière orbite stable",
+"f = 62,3 Hz, séparation 625 km"
+],
+[
+"Dans la bande de LIGO et Virgo (30 Hz – 2 kHz)",
+"0,216 s, 8,5 cycles avant la dernière orbite stable"
+],
+[
+"Comparaison publiée",
+"35 → 250 Hz, déformation maximale 1,0 × 10⁻²¹ ; « environ 8 cycles en 0,2 s de 35 à 150 Hz » (calcul : 8,5 cycles en 0,16 s)"
+],
+[
+"Lois du chirp (ordre quadrupolaire)",
+"f⁸ τ³ et h⁴ τ restent constants, τ étant le temps restant (cours)"
+],
+[
+"Hypothèses",
+"orbite circulaire, ordre le plus bas (ni spins ni termes post-newtoniens), arrêt à la dernière orbite stable de la masse totale : la fusion elle-même n’est pas calculée ; GW170817 : masses égales sur le dessin"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Vitesse de l’animation, de 0,1 à 10 fois la vitesse normale (échelle logarithmique).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Vitesse",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "GW150914 : deux trous noirs, première onde gravitationnelle détectée (14 septembre 2015). GW170817 : deux étoiles à neutrons (17 août 2017). Libre : masses et distance réglables.",
+"cle": "systeme",
+"defaut": "gw150914",
+"options": [
+[
+"GW150914 (trous noirs)",
+"gw150914"
+],
+[
+"GW170817 (étoiles à neutrons)",
+"gw170817"
+],
+[
+"libre",
+"libre"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Masse du premier corps, en masses solaires (système libre).",
+"cle": "m1",
+"dec": 1,
+"defaut": 36.0,
+"libelle": "Masse m₁",
+"log": true,
+"maxi": 100.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "M☉",
+"valeur": 36.0
+},
+{
+"aide": "Masse du second corps, en masses solaires (système libre).",
+"cle": "m2",
+"dec": 1,
+"defaut": 29.0,
+"libelle": "Masse m₂",
+"log": true,
+"maxi": 100.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "M☉",
+"valeur": 29.0
+},
+{
+"aide": "Distance de la source, en mégaparsecs (système libre) : l’amplitude lui est inversement proportionnelle.",
+"cle": "distance",
+"dec": 0,
+"defaut": 410.0,
+"libelle": "Distance",
+"log": true,
+"maxi": 3000.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "Mpc",
+"valeur": 410.0
+},
+{
+"aide": "Fréquence de l’onde au début de l’animation. L’onde a deux fois la fréquence de l’orbite.",
+"cle": "f0",
+"dec": 1,
+"defaut": 30.0,
+"libelle": "Fréquence de départ f₀",
+"log": true,
+"maxi": 100.0,
+"mini": 10.0,
+"type": "curseur",
+"unite": "Hz",
+"valeur": 30.0
+}
+]
+},
+"lecture_au_depart": true
+},
 "hammerthrower": {
 "animee": true,
 "changements": [
@@ -29960,6 +30658,864 @@ false
 "defaut": true,
 "libelle": "Étoiles",
 "type": "coche"
+}
+]
+},
+"lecture_au_depart": true
+},
+"microlensing": {
+"animee": true,
+"changements": [
+[
+"evenement",
+"ogle390"
+],
+[
+"u0",
+0.642
+],
+[
+"te",
+195.05
+],
+[
+"masse",
+0.06
+],
+[
+"dl",
+3.3
+],
+[
+"ds",
+6.11
+],
+[
+"rho",
+0.0109
+],
+[
+"planete",
+false
+],
+[
+"logq",
+-3.43
+],
+[
+"s",
+1.189
+],
+[
+"alpha",
+278.7
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"Event",
+"chosen values: a 0.3 M☉ lens at 4 kpc, a bulge source at 8 kpc"
+],
+[
+"Einstein radius θE = √(4GM/c² · (Dₛ − Dₗ)/(Dₗ Dₛ))",
+"0.553 mas, i.e. 2.21 au at the distance of the lens"
+],
+[
+"Relative motion μ = θE/tE",
+"10.1 mas per year"
+],
+[
+"Closest approach: A(u₀) = (u₀² + 2)/(u₀ √(u₀² + 4))",
+"6.72 for u₀ = 0.150 (course: 6.7, 3.4, 1.9 for 0.15, 0.3, 0.6)"
+],
+[
+"Now",
+"t − t₀ = −50.00 d; u = 2.504; A = 1.031"
+],
+[
+"Images",
+"θ₊ = 2.855 θE and θ₋ = −0.350 θE, brightness 1.02 and 0.02; 1.771 mas apart: not resolved by telescopes"
+],
+[
+"Planet",
+"none (tick “Planet”)"
+],
+[
+"Planet’s peak",
+"—"
+],
+[
+"Source size",
+"ρ = 0.0100 θE, i.e. 5.53 µas; taken into account near caustics"
+],
+[
+"And Roman?",
+"its bulge survey should find about 1,400 planets by microlensing (Penny et al. 2019)"
+],
+[
+"Assumptions",
+"uniform source (no limb darkening), straight-line motion, no parallax and no planet motion; OGLE: axis direction chosen so that the peak falls after the maximum, as observed"
+]
+]
+],
+[
+"pas",
+[
+[
+"Event",
+"chosen values: a 0.3 M☉ lens at 4 kpc, a bulge source at 8 kpc"
+],
+[
+"Einstein radius θE = √(4GM/c² · (Dₛ − Dₗ)/(Dₗ Dₛ))",
+"0.553 mas, i.e. 2.21 au at the distance of the lens"
+],
+[
+"Relative motion μ = θE/tE",
+"10.1 mas per year"
+],
+[
+"Closest approach: A(u₀) = (u₀² + 2)/(u₀ √(u₀² + 4))",
+"6.72 for u₀ = 0.150 (course: 6.7, 3.4, 1.9 for 0.15, 0.3, 0.6)"
+],
+[
+"Now",
+"t − t₀ = −37.67 d; u = 1.889; A = 1.071"
+],
+[
+"Images",
+"θ₊ = 2.320 θE and θ₋ = −0.431 θE, brightness 1.04 and 0.04; 1.520 mas apart: not resolved by telescopes"
+],
+[
+"Planet",
+"none (tick “Planet”)"
+],
+[
+"Planet’s peak",
+"—"
+],
+[
+"Source size",
+"ρ = 0.0100 θE, i.e. 5.53 µas; taken into account near caustics"
+],
+[
+"And Roman?",
+"its bulge survey should find about 1,400 planets by microlensing (Penny et al. 2019)"
+],
+[
+"Assumptions",
+"uniform source (no limb darkening), straight-line motion, no parallax and no planet motion; OGLE: axis direction chosen so that the peak falls after the maximum, as observed"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Event",
+"OGLE-2005-BLG-390: a 0.22 M☉ M dwarf at 6.6 kpc, a giant source at 8.5 kpc, a 5.5 M⊕ planet (Beaulieu et al. 2006)"
+],
+[
+"Einstein radius θE = √(4GM/c² · (Dₛ − Dₗ)/(Dₗ Dₛ))",
+"0.261 mas, i.e. 0.86 au at the distance of the lens"
+],
+[
+"Relative motion μ = θE/tE",
+"0.5 mas per year"
+],
+[
+"Closest approach: A(u₀) = (u₀² + 2)/(u₀ √(u₀² + 4))",
+"1.79 for u₀ = 0.642 (published: A max = 3.0)"
+],
+[
+"Now",
+"t − t₀ = −367.34 d; u = 1.990; A = 1.062"
+],
+[
+"Images",
+"θ₊ = 2.405 θE and θ₋ = −0.416 θE, brightness 1.03 and 0.03; 0.736 mas apart: not resolved by telescopes"
+],
+[
+"Planet",
+"none (tick “Planet”)"
+],
+[
+"Planet’s peak",
+"—"
+],
+[
+"Source size",
+"ρ = 0.0109 θE, i.e. 2.84 µas; taken into account near caustics"
+],
+[
+"And Roman?",
+"its bulge survey should find about 1,400 planets by microlensing (Penny et al. 2019)"
+],
+[
+"Assumptions",
+"uniform source (no limb darkening), straight-line motion, no parallax and no planet motion; OGLE: axis direction chosen so that the peak falls after the maximum, as observed"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"Event",
+"OGLE-2005-BLG-390: a 0.22 M☉ M dwarf at 6.6 kpc, a giant source at 8.5 kpc, a 5.5 M⊕ planet (Beaulieu et al. 2006)"
+],
+[
+"Einstein radius θE = √(4GM/c² · (Dₛ − Dₗ)/(Dₗ Dₛ))",
+"0.261 mas, i.e. 0.86 au at the distance of the lens"
+],
+[
+"Relative motion μ = θE/tE",
+"0.5 mas per year"
+],
+[
+"Closest approach: A(u₀) = (u₀² + 2)/(u₀ √(u₀² + 4))",
+"1.79 for u₀ = 0.642 (published: A max = 3.0)"
+],
+[
+"Now",
+"t − t₀ = −247.06 d; u = 1.420; A = 1.153"
+],
+[
+"Images",
+"θ₊ = 1.936 θE and θ₋ = −0.516 θE, brightness 1.08 and 0.08; 0.640 mas apart: not resolved by telescopes"
+],
+[
+"Planet",
+"none (tick “Planet”)"
+],
+[
+"Planet’s peak",
+"—"
+],
+[
+"Source size",
+"ρ = 0.0109 θE, i.e. 2.84 µas; taken into account near caustics"
+],
+[
+"And Roman?",
+"its bulge survey should find about 1,400 planets by microlensing (Penny et al. 2019)"
+],
+[
+"Assumptions",
+"uniform source (no limb darkening), straight-line motion, no parallax and no planet motion; OGLE: axis direction chosen so that the peak falls after the maximum, as observed"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Event",
+"chosen values: a 0.3 M☉ lens at 4 kpc, a bulge source at 8 kpc"
+],
+[
+"Einstein radius θE = √(4GM/c² · (Dₛ − Dₗ)/(Dₗ Dₛ))",
+"0.553 mas, i.e. 2.21 au at the distance of the lens"
+],
+[
+"Relative motion μ = θE/tE",
+"10.1 mas per year"
+],
+[
+"Closest approach: A(u₀) = (u₀² + 2)/(u₀ √(u₀² + 4))",
+"6.72 for u₀ = 0.150 (course: 6.7, 3.4, 1.9 for 0.15, 0.3, 0.6)"
+],
+[
+"Now",
+"t − t₀ = −50.00 d; u = 2.504; A = 1.031"
+],
+[
+"Images",
+"θ₊ = 2.855 θE and θ₋ = −0.350 θE, brightness 1.02 and 0.02; 1.771 mas apart: not resolved by telescopes"
+],
+[
+"Planet",
+"none (tick “Planet”)"
+],
+[
+"Planet’s peak",
+"—"
+],
+[
+"Source size",
+"ρ = 0.0100 θE, i.e. 5.53 µas; taken into account near caustics"
+],
+[
+"And Roman?",
+"its bulge survey should find about 1,400 planets by microlensing (Penny et al. 2019)"
+],
+[
+"Assumptions",
+"uniform source (no limb darkening), straight-line motion, no parallax and no planet motion; OGLE: axis direction chosen so that the peak falls after the maximum, as observed"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Animation speed, from 0.1 to 10 times the normal speed (logarithmic scale).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Speed",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "Free: chosen values (a 0.3 M☉ lens at 4 kpc, a bulge source at 8 kpc). OGLE-2005-BLG-390: the published parameters of the event in which a 5.5 Earth-mass planet was discovered (Beaulieu et al. 2006, Nature 439, 437).",
+"cle": "evenement",
+"defaut": "libre",
+"options": [
+[
+"free",
+"libre"
+],
+[
+"OGLE-2005-BLG-390 (planet)",
+"ogle390"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Smallest distance between the source and the lens, in Einstein radii. The course (III.13) shows u₀ = 0.15, 0.3 and 0.6.",
+"cle": "u0",
+"dec": 3,
+"defaut": 0.15,
+"libelle": "Impact parameter u₀",
+"log": true,
+"maxi": 1.5,
+"mini": 0.005,
+"type": "curseur",
+"unite": "",
+"valeur": 0.15
+},
+{
+"aide": "Time taken by the source to cross one Einstein radius (days): tE = θE/μ, μ being the relative motion of the lens and the source on the sky.",
+"cle": "te",
+"dec": 2,
+"defaut": 20.0,
+"libelle": "Timescale tE",
+"log": true,
+"maxi": 200.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "j",
+"valeur": 20.0
+},
+{
+"aide": "Mass of the lens star, in solar masses: the Einstein radius grows as its square root.",
+"cle": "masse",
+"dec": 2,
+"defaut": 0.3,
+"libelle": "Lens mass",
+"log": true,
+"maxi": 10.0,
+"mini": 0.01,
+"type": "curseur",
+"unite": "M☉",
+"valeur": 0.3
+},
+{
+"aide": "Distance of the lens star (kpc). It must be closer than the source.",
+"cle": "dl",
+"dec": 2,
+"defaut": 4.0,
+"libelle": "Lens distance Dₗ",
+"log": false,
+"maxi": 12.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "kpc",
+"valeur": 4.0
+},
+{
+"aide": "Distance of the source star (kpc); the Galactic centre is about 8 kpc away.",
+"cle": "ds",
+"dec": 2,
+"defaut": 8.0,
+"libelle": "Source distance Dₛ",
+"log": false,
+"maxi": 20.0,
+"mini": 0.5,
+"type": "curseur",
+"unite": "kpc",
+"valeur": 8.0
+},
+{
+"aide": "Angular radius of the source star, in Einstein radii. It matters when the source grazes the lens or a caustic: it then rounds off the peak.",
+"cle": "rho",
+"dec": 4,
+"defaut": 0.01,
+"libelle": "Source radius ρ",
+"log": true,
+"maxi": 0.05,
+"mini": 0.001,
+"type": "curseur",
+"unite": "",
+"valeur": 0.01
+},
+{
+"aide": "Gives the lens star a planet: the lens becomes binary (star + planet), with its caustics.",
+"cle": "planete",
+"defaut": false,
+"libelle": "Planet",
+"type": "coche"
+},
+{
+"aide": "Planet-to-star mass ratio, as a logarithm: −3 for a planet a thousand times less massive (Jupiter around the Sun), −5.5 for the Earth.",
+"cle": "logq",
+"dec": 3,
+"defaut": -3.0,
+"libelle": "log₁₀ q (planet/star)",
+"log": false,
+"maxi": -2.0,
+"mini": -5.0,
+"type": "curseur",
+"unite": "",
+"valeur": -3.0
+},
+{
+"aide": "Projected distance of the planet from its star, in Einstein radii. Near s = 1, the planet acts most often.",
+"cle": "s",
+"dec": 3,
+"defaut": 1.2,
+"libelle": "Separation s",
+"log": false,
+"maxi": 2.5,
+"mini": 0.4,
+"type": "curseur",
+"unite": "",
+"valeur": 1.2
+},
+{
+"aide": "Angle between the source trajectory and the axis from the planet to the star.",
+"cle": "alpha",
+"dec": 1,
+"defaut": 60.0,
+"libelle": "Trajectory angle α",
+"log": false,
+"maxi": 360.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 60.0
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"Événement",
+"valeurs choisies : lentille de 0,3 M☉ à 4 kpc, source du bulbe à 8 kpc"
+],
+[
+"Rayon d’Einstein θE = √(4GM/c² · (Dₛ − Dₗ)/(Dₗ Dₛ))",
+"0,553 mas, soit 2,21 ua à la distance de la lentille"
+],
+[
+"Mouvement relatif μ = θE/tE",
+"10,1 mas par an"
+],
+[
+"Au plus près : A(u₀) = (u₀² + 2)/(u₀ √(u₀² + 4))",
+"6,72 pour u₀ = 0,150 (cours : 6,7 ; 3,4 ; 1,9 pour 0,15 ; 0,3 ; 0,6)"
+],
+[
+"Maintenant",
+"t − t₀ = −50,00 j ; u = 2,504 ; A = 1,031"
+],
+[
+"Images",
+"θ₊ = 2,855 θE et θ₋ = −0,350 θE, éclats 1,02 et 0,02 ; 1,771 mas d’écart : non séparées au télescope"
+],
+[
+"Planète",
+"aucune (cochez « Planète »)"
+],
+[
+"Pic de la planète",
+"—"
+],
+[
+"Taille de la source",
+"ρ = 0,0100 θE, soit 5,53 µas ; comptée près des caustiques"
+],
+[
+"Et Roman ?",
+"son relevé du bulbe devrait trouver environ 1 400 planètes par microlentille (Penny et al. 2019)"
+],
+[
+"Hypothèses",
+"source uniforme (sans assombrissement centre-bord), mouvement rectiligne, sans parallaxe ni mouvement de la planète ; OGLE : sens de l’axe choisi pour que le pic tombe après le maximum, comme observé"
+]
+]
+],
+[
+"pas",
+[
+[
+"Événement",
+"valeurs choisies : lentille de 0,3 M☉ à 4 kpc, source du bulbe à 8 kpc"
+],
+[
+"Rayon d’Einstein θE = √(4GM/c² · (Dₛ − Dₗ)/(Dₗ Dₛ))",
+"0,553 mas, soit 2,21 ua à la distance de la lentille"
+],
+[
+"Mouvement relatif μ = θE/tE",
+"10,1 mas par an"
+],
+[
+"Au plus près : A(u₀) = (u₀² + 2)/(u₀ √(u₀² + 4))",
+"6,72 pour u₀ = 0,150 (cours : 6,7 ; 3,4 ; 1,9 pour 0,15 ; 0,3 ; 0,6)"
+],
+[
+"Maintenant",
+"t − t₀ = −37,67 j ; u = 1,889 ; A = 1,071"
+],
+[
+"Images",
+"θ₊ = 2,320 θE et θ₋ = −0,431 θE, éclats 1,04 et 0,04 ; 1,520 mas d’écart : non séparées au télescope"
+],
+[
+"Planète",
+"aucune (cochez « Planète »)"
+],
+[
+"Pic de la planète",
+"—"
+],
+[
+"Taille de la source",
+"ρ = 0,0100 θE, soit 5,53 µas ; comptée près des caustiques"
+],
+[
+"Et Roman ?",
+"son relevé du bulbe devrait trouver environ 1 400 planètes par microlentille (Penny et al. 2019)"
+],
+[
+"Hypothèses",
+"source uniforme (sans assombrissement centre-bord), mouvement rectiligne, sans parallaxe ni mouvement de la planète ; OGLE : sens de l’axe choisi pour que le pic tombe après le maximum, comme observé"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Événement",
+"OGLE-2005-BLG-390 : naine M de 0,22 M☉ à 6,6 kpc, source géante à 8,5 kpc, planète de 5,5 M⊕ (Beaulieu et al. 2006)"
+],
+[
+"Rayon d’Einstein θE = √(4GM/c² · (Dₛ − Dₗ)/(Dₗ Dₛ))",
+"0,261 mas, soit 0,86 ua à la distance de la lentille"
+],
+[
+"Mouvement relatif μ = θE/tE",
+"0,5 mas par an"
+],
+[
+"Au plus près : A(u₀) = (u₀² + 2)/(u₀ √(u₀² + 4))",
+"1,79 pour u₀ = 0,642 (publié : A max = 3,0)"
+],
+[
+"Maintenant",
+"t − t₀ = −367,34 j ; u = 1,990 ; A = 1,062"
+],
+[
+"Images",
+"θ₊ = 2,405 θE et θ₋ = −0,416 θE, éclats 1,03 et 0,03 ; 0,736 mas d’écart : non séparées au télescope"
+],
+[
+"Planète",
+"aucune (cochez « Planète »)"
+],
+[
+"Pic de la planète",
+"—"
+],
+[
+"Taille de la source",
+"ρ = 0,0109 θE, soit 2,84 µas ; comptée près des caustiques"
+],
+[
+"Et Roman ?",
+"son relevé du bulbe devrait trouver environ 1 400 planètes par microlentille (Penny et al. 2019)"
+],
+[
+"Hypothèses",
+"source uniforme (sans assombrissement centre-bord), mouvement rectiligne, sans parallaxe ni mouvement de la planète ; OGLE : sens de l’axe choisi pour que le pic tombe après le maximum, comme observé"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"Événement",
+"OGLE-2005-BLG-390 : naine M de 0,22 M☉ à 6,6 kpc, source géante à 8,5 kpc, planète de 5,5 M⊕ (Beaulieu et al. 2006)"
+],
+[
+"Rayon d’Einstein θE = √(4GM/c² · (Dₛ − Dₗ)/(Dₗ Dₛ))",
+"0,261 mas, soit 0,86 ua à la distance de la lentille"
+],
+[
+"Mouvement relatif μ = θE/tE",
+"0,5 mas par an"
+],
+[
+"Au plus près : A(u₀) = (u₀² + 2)/(u₀ √(u₀² + 4))",
+"1,79 pour u₀ = 0,642 (publié : A max = 3,0)"
+],
+[
+"Maintenant",
+"t − t₀ = −247,06 j ; u = 1,420 ; A = 1,153"
+],
+[
+"Images",
+"θ₊ = 1,936 θE et θ₋ = −0,516 θE, éclats 1,08 et 0,08 ; 0,640 mas d’écart : non séparées au télescope"
+],
+[
+"Planète",
+"aucune (cochez « Planète »)"
+],
+[
+"Pic de la planète",
+"—"
+],
+[
+"Taille de la source",
+"ρ = 0,0109 θE, soit 2,84 µas ; comptée près des caustiques"
+],
+[
+"Et Roman ?",
+"son relevé du bulbe devrait trouver environ 1 400 planètes par microlentille (Penny et al. 2019)"
+],
+[
+"Hypothèses",
+"source uniforme (sans assombrissement centre-bord), mouvement rectiligne, sans parallaxe ni mouvement de la planète ; OGLE : sens de l’axe choisi pour que le pic tombe après le maximum, comme observé"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Événement",
+"valeurs choisies : lentille de 0,3 M☉ à 4 kpc, source du bulbe à 8 kpc"
+],
+[
+"Rayon d’Einstein θE = √(4GM/c² · (Dₛ − Dₗ)/(Dₗ Dₛ))",
+"0,553 mas, soit 2,21 ua à la distance de la lentille"
+],
+[
+"Mouvement relatif μ = θE/tE",
+"10,1 mas par an"
+],
+[
+"Au plus près : A(u₀) = (u₀² + 2)/(u₀ √(u₀² + 4))",
+"6,72 pour u₀ = 0,150 (cours : 6,7 ; 3,4 ; 1,9 pour 0,15 ; 0,3 ; 0,6)"
+],
+[
+"Maintenant",
+"t − t₀ = −50,00 j ; u = 2,504 ; A = 1,031"
+],
+[
+"Images",
+"θ₊ = 2,855 θE et θ₋ = −0,350 θE, éclats 1,02 et 0,02 ; 1,771 mas d’écart : non séparées au télescope"
+],
+[
+"Planète",
+"aucune (cochez « Planète »)"
+],
+[
+"Pic de la planète",
+"—"
+],
+[
+"Taille de la source",
+"ρ = 0,0100 θE, soit 5,53 µas ; comptée près des caustiques"
+],
+[
+"Et Roman ?",
+"son relevé du bulbe devrait trouver environ 1 400 planètes par microlentille (Penny et al. 2019)"
+],
+[
+"Hypothèses",
+"source uniforme (sans assombrissement centre-bord), mouvement rectiligne, sans parallaxe ni mouvement de la planète ; OGLE : sens de l’axe choisi pour que le pic tombe après le maximum, comme observé"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Vitesse de l’animation, de 0,1 à 10 fois la vitesse normale (échelle logarithmique).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Vitesse",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "Libre : valeurs choisies (lentille de 0,3 M☉ à 4 kpc, source du bulbe à 8 kpc). OGLE-2005-BLG-390 : les paramètres publiés de l’événement où une planète de 5,5 masses terrestres a été découverte (Beaulieu et al. 2006, Nature 439, 437).",
+"cle": "evenement",
+"defaut": "libre",
+"options": [
+[
+"libre",
+"libre"
+],
+[
+"OGLE-2005-BLG-390 (planète)",
+"ogle390"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Plus petite distance entre la source et la lentille, en rayons d’Einstein. Le cours (III.13) montre u₀ = 0,15 ; 0,3 et 0,6.",
+"cle": "u0",
+"dec": 3,
+"defaut": 0.15,
+"libelle": "Paramètre d’impact u₀",
+"log": true,
+"maxi": 1.5,
+"mini": 0.005,
+"type": "curseur",
+"unite": "",
+"valeur": 0.15
+},
+{
+"aide": "Temps que met la source pour parcourir un rayon d’Einstein (jours) : tE = θE/μ, μ étant le mouvement relatif de la lentille et de la source sur le ciel.",
+"cle": "te",
+"dec": 2,
+"defaut": 20.0,
+"libelle": "Durée tE",
+"log": true,
+"maxi": 200.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "j",
+"valeur": 20.0
+},
+{
+"aide": "Masse de l’étoile lentille, en masses solaires : le rayon d’Einstein croît comme sa racine carrée.",
+"cle": "masse",
+"dec": 2,
+"defaut": 0.3,
+"libelle": "Masse de la lentille",
+"log": true,
+"maxi": 10.0,
+"mini": 0.01,
+"type": "curseur",
+"unite": "M☉",
+"valeur": 0.3
+},
+{
+"aide": "Distance de l’étoile lentille (kpc). Elle doit être plus proche que la source.",
+"cle": "dl",
+"dec": 2,
+"defaut": 4.0,
+"libelle": "Distance de la lentille Dₗ",
+"log": false,
+"maxi": 12.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "kpc",
+"valeur": 4.0
+},
+{
+"aide": "Distance de l’étoile source (kpc) ; le centre de la Galaxie est à environ 8 kpc.",
+"cle": "ds",
+"dec": 2,
+"defaut": 8.0,
+"libelle": "Distance de la source Dₛ",
+"log": false,
+"maxi": 20.0,
+"mini": 0.5,
+"type": "curseur",
+"unite": "kpc",
+"valeur": 8.0
+},
+{
+"aide": "Rayon angulaire de l’étoile source, en rayons d’Einstein. Il compte quand la source frôle la lentille ou une caustique : il arrondit alors le pic.",
+"cle": "rho",
+"dec": 4,
+"defaut": 0.01,
+"libelle": "Rayon de la source ρ",
+"log": true,
+"maxi": 0.05,
+"mini": 0.001,
+"type": "curseur",
+"unite": "",
+"valeur": 0.01
+},
+{
+"aide": "Donne une planète à l’étoile lentille : la lentille devient double (étoile + planète), avec ses caustiques.",
+"cle": "planete",
+"defaut": false,
+"libelle": "Planète",
+"type": "coche"
+},
+{
+"aide": "Rapport des masses de la planète et de l’étoile, en logarithme : −3 pour une planète mille fois moins massive (Jupiter autour du Soleil), −5,5 pour la Terre.",
+"cle": "logq",
+"dec": 3,
+"defaut": -3.0,
+"libelle": "log₁₀ q (planète/étoile)",
+"log": false,
+"maxi": -2.0,
+"mini": -5.0,
+"type": "curseur",
+"unite": "",
+"valeur": -3.0
+},
+{
+"aide": "Distance projetée de la planète à son étoile, en rayons d’Einstein. Près de s = 1, la planète agit le plus souvent.",
+"cle": "s",
+"dec": 3,
+"defaut": 1.2,
+"libelle": "Écart s",
+"log": false,
+"maxi": 2.5,
+"mini": 0.4,
+"type": "curseur",
+"unite": "",
+"valeur": 1.2
+},
+{
+"aide": "Angle entre la trajectoire de la source et l’axe qui va de la planète à l’étoile.",
+"cle": "alpha",
+"dec": 1,
+"defaut": 60.0,
+"libelle": "Angle de la trajectoire α",
+"log": false,
+"maxi": 360.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 60.0
 }
 ]
 },

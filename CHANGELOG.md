@@ -4,6 +4,16 @@
 
 ## Non publié
 
+- **Microlentille gravitationnelle** (Planètes extrasolaires) et **Ondes gravitationnelles : le chirp** (Évolution
+  stellaire, Étoiles doubles), 124 animations, jumelles des nouvelles animations `microlensing` et `gwchirp` de
+  Coupole (mêmes valeurs ; cours « Ondes et instruments », séance 7). Lentille ponctuelle : deux images, anneau
+  d'Einstein, courbe de Paczyński selon u₀ et tE, θE selon les distances ; planète compagne (lentille double de Witt et
+  Mao, source de taille finie), préréglage OGLE-2005-BLG-390 (Beaulieu et al. 2006). Chirp : masse de chirp, f(t) à
+  l'ordre quadrupolaire, temps restant, forme de l'onde, GW150914 et GW170817 face à la bande de LIGO et Virgo, orbite
+  à l'échelle.
+- Tests : `tests/unit/microlentille.test.ts` et `chirp.test.ts` (noyaux identiques à ceux de Coupole et à SageMath,
+  durées), `outils/references_microlentille.py` → `tests/references/{microlentille,chirp}_reference.json` +
+  `*_sage.json`. Fiches liées (chasse aux planètes, matière noire, pulsars, Schwarzschild) ; modules complétés.
 - **Lentilles, chromatisme et rapport f/D** et **Spectrographe et résolution spectrale** (Télescopes, 122
   animations), jumelles des nouvelles animations `lenses` et `spectrograph` de Coupole (mêmes valeurs au caractère
   près ; cours « Ondes et instruments », transparents II.37-II.69). Lentille simple N-BK7 ou F2 (Sellmeier, SCHOTT)
@@ -634,6 +644,15 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## Unreleased
 
+- **Gravitational Microlensing** (Extrasolar Planets) and **Gravitational Waves: the Chirp** (Stellar Evolution,
+  Binary Stars), 124 animations, twins of Coupole's new `microlensing` and `gwchirp` animations (same values; “Waves
+  and instruments” course, session 7). Point lens: two images, Einstein ring, Paczyński curve versus u₀ and tE, θE
+  versus distances; companion planet (Witt and Mao binary lens, finite source), OGLE-2005-BLG-390 preset (Beaulieu et
+  al. 2006). Chirp: chirp mass, quadrupole-order f(t), time left, waveform, GW150914 and GW170817 against the LIGO and
+  Virgo band, orbit to scale.
+- Tests: `tests/unit/microlentille.test.ts` and `chirp.test.ts` (kernels identical to Coupole's and to SageMath,
+  timings), `outils/references_microlentille.py` → `tests/references/{microlentille,chirp}_reference.json` +
+  `*_sage.json`. Linked outlines (planet hunting, dark matter, pulsars, Schwarzschild); modules completed.
 - **Lenses, Chromatism and Focal Ratio** and **Spectrograph and Spectral Resolution** (Telescopes, 122 animations),
   twins of Coupole's new `lenses` and `spectrograph` animations (same values to the character; “Waves and
   instruments” course, slides II.37-II.69). Single N-BK7 or F2 lens (Sellmeier, SCHOTT) or achromatic doublet, foci

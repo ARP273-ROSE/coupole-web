@@ -37,7 +37,9 @@ ANIMATIONS_AJOUTEES = {'renaissance': ['gravityorbits', 'newtoncannon', 'orbital
                                       'telescopefoci', 'adaptiveoptics', 'lenses', 'spectrograph'],
                        'solarsystemdebris': ['meteorradiant', 'occultation', 'aediagram', 'impactcrater',
                                              'secularprecession', 'meteoroidtrails'],
-                       'lunarcycles': ['libration'], 'coordsmotion': ['precession'], 'solar': ['mutualevents']}
+                       'lunarcycles': ['libration'], 'coordsmotion': ['precession'], 'solar': ['mutualevents'],
+                       'extrasolarplanets': ['microlensing'], 'stellarevolution': ['gwchirp'],
+                       'binaryvariablestars': ['gwchirp']}
 TYPES = {'warmup': 'W', 'general': 'G', 'challenge': 'C', 'discussion': 'D'}
 
 

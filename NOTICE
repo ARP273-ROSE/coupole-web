@@ -488,3 +488,33 @@ citées (vérifiées par SageMath : outils/verif_anim/spectrographe_verif.sage d
 Hypothèses (affichées) / assumptions (shown): raies infiniment fines, optiques parfaites, image de la fente
 rectangulaire ; rapports [N II]/Hα = 1/3, [O II] 1,5 et Hg 0,9 choisis ; « résolues » sous le creux 8/π². Détail :
 NOTICE de Coupole.
+
+Microlentille gravitationnelle / Gravitational Microlensing (src/calc/microlentille.ts, src/anim/animations/microlentille.ts)
+------------------------------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres / twin of Coupole's own animation. Valeurs et
+méthodes citées (vérifiées par SageMath : outils/verif_anim/microlentille_verif.sage de Coupole) / quoted values and
+methods:
+  - B. Paczyński, ApJ 304, 1 (1986) : A(u) = (u² + 2)/(u √(u² + 4)) ; valeurs du cours A(0,15) = 6,7, A(0,6) = 1,9 ;
+  - rayon d'Einstein ; GM☉ (UAI 2015 B3), parsec et unité astronomique (UAI 2015 B2, UAI 2012 B2) ;
+  - lentille double : polynôme de degré 5 de H. J. Witt et S. Mao, ApJ 447, L105 (1995) ; courbes critiques
+    (H. J. Witt, A&A 236, 311, 1990) ; source finie par le théorème de Green (A. Gould et C. Gaucherel, ApJ 477, 580,
+    1997) ; racines par la méthode de Laguerre (Press et al., « Numerical Recipes », Cambridge University Press) ;
+  - OGLE-2005-BLG-390 : J.-P. Beaulieu et al., Nature 439, 437 (2006), tableau 1 (s, q, u₀, tE, t*, θ ; 0,22 M☉ à
+    6,6 kpc, source à 8,5 kpc, planète de 5,5 M⊕) ;
+  - Roman : environ 1 400 planètes attendues (M. T. Penny et al., ApJS 241, 3, 2019).
+Hypothèses (affichées) / assumptions (shown): source uniforme, mouvement rectiligne, ni parallaxe ni mouvement orbital
+de la planète ; taille de la source prise en compte près des caustiques seulement ; précision ≤ 0,3 % pour OGLE, de
+l'ordre du pour cent ailleurs, davantage pour une très petite source sur une pointe. Détail : NOTICE de Coupole.
+
+Ondes gravitationnelles : le chirp / Gravitational Waves: the Chirp (src/calc/chirp.ts, src/anim/animations/chirp.ts)
+----------------------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres / twin of Coupole's own animation. Valeurs
+citées (vérifiées par SageMath : outils/verif_anim/chirp_verif.sage de Coupole) / quoted values:
+  - loi du chirp à l'ordre quadrupolaire (LIGO et Virgo, PRL 116, 061102, 2016, éq. 1), dernière orbite stable ;
+  - GW150914 : PRL 116, 061102 et 241102 (2016) — ℳ = 30,4 M☉, masse totale 70,6 M☉, 410 Mpc, environ 8 cycles en
+    0,2 s de 35 à 150 Hz, bras de 4 km, bande la plus sensible 100-300 Hz ;
+  - GW170817 : PRL 119, 161101 (2017) — ℳ = 1,1977 M☉, masse totale 2,74 M☉, 40 Mpc, ≈ 100 s à partir de 24 Hz,
+    analyse entre 30 Hz et 2 kHz (bande dessinée) ;
+  - GM☉ (UAI 2015 B3), parsec (UAI 2015 B2).
+Hypothèses (affichées) / assumptions (shown): orbite circulaire, ni spins ni termes post-newtoniens, arrêt à la
+dernière orbite stable (la fusion n'est pas calculée), amplitude d'une source vue de face. Détail : NOTICE de Coupole.

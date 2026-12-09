@@ -1886,8 +1886,8 @@
   ]
  },
  "reel": {
-  "documents": 852,
-  "vocabulaire": 6011,
+  "documents": 854,
+  "vocabulaire": 6044,
   "requetes": [
    [
     "seasons",
@@ -7477,6 +7477,480 @@
     ]
    ],
    [
+    "microlentille",
+    [
+     {
+      "g": "animation",
+      "id": "microlensing",
+      "n": 1,
+      "score": 39,
+      "mots": [
+       "microlentille"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "extrasolarplanets_planet_hunting",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "microlentille",
+       "microlentilles"
+      ]
+     }
+    ]
+   ],
+   [
+    "microlensing",
+    [
+     {
+      "g": "animation",
+      "id": "microlensing",
+      "n": 1,
+      "score": 39,
+      "mots": [
+       "microlensing"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "extrasolarplanets_planet_hunting",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "microlensing"
+      ]
+     }
+    ]
+   ],
+   [
+    "anneau d’Einstein",
+    [
+     {
+      "g": "animation",
+      "id": "microlensing",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "anneau",
+       "einstein"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_ringoccultation",
+      "n": 1,
+      "score": 25,
+      "mots": [
+       "anneaux"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_saturnringgaps",
+      "n": 1,
+      "score": 25,
+      "mots": [
+       "anneaux"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_jovianalignments",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "anneaux"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "jovianplanets_geantes",
+      "n": 1,
+      "score": 16,
+      "mots": [
+       "anneaux"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "anneau"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "roche",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "anneau",
+       "anneaux"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_shepherdmoons",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "anneau",
+       "anneaux"
+      ]
+     }
+    ]
+   ],
+   [
+    "Einstein ring",
+    [
+     {
+      "g": "animation",
+      "id": "microlensing",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "einstein",
+       "ring"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_ringoccultation",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "ring",
+       "rings"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_saturnringgaps",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "ring"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_coordsmotion_decranges",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "ranges"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarprops2_propertyranges",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "range",
+       "ranges"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "latsim",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "ranges"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "coordsmotion_slide6",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "ranges"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "jovianplanets_geantes",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "rings"
+      ]
+     }
+    ]
+   ],
+   [
+    "ondes gravitationnelles",
+    [
+     {
+      "g": "animation",
+      "id": "gwchirp",
+      "n": 2,
+      "score": 69,
+      "mots": [
+       "and",
+       "gravitationnelle",
+       "gravitationnelles",
+       "onde",
+       "ondes"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "cosmology_dark_matter_energy",
+      "n": 2,
+      "score": 42,
+      "mots": [
+       "and",
+       "gravitationnelle"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "microlensing",
+      "n": 2,
+      "score": 40,
+      "mots": [
+       "and",
+       "gravitationnelle",
+       "on"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "gravityassist",
+      "n": 2,
+      "score": 39,
+      "mots": [
+       "and",
+       "gravitationnelle",
+       "sonde"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "electromagneticwave",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "and",
+       "onde"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_ismstarform_wavelengths",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "onde",
+       "ont"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_waveproperties",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "ondes"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "waveproperties",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "and",
+       "onde"
+      ]
+     }
+    ]
+   ],
+   [
+    "gravitational waves",
+    [
+     {
+      "g": "animation",
+      "id": "gwchirp",
+      "n": 2,
+      "score": 69,
+      "mots": [
+       "gravitational",
+       "wave",
+       "waves"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "microlensing",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "gravitational"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_waveparams",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "wave",
+       "waves"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "electromagneticwave",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "wave"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_waveproperties",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "waves"
+      ]
+     },
+     {
+      "g": "module",
+      "id": "milkyway",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "way"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "milkywayrotationalvelocity",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "way"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "milkyway_structure",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "way"
+      ]
+     }
+    ]
+   ],
+   [
+    "chirp",
+    [
+     {
+      "g": "animation",
+      "id": "gwchirp",
+      "n": 1,
+      "score": 37,
+      "mots": [
+       "chirp"
+      ]
+     }
+    ]
+   ],
+   [
+    "masse de chirp",
+    [
+     {
+      "g": "animation",
+      "id": "gwchirp",
+      "n": 2,
+      "score": 41,
+      "mots": [
+       "chirp",
+       "mass",
+       "masse"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_masstransfer",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "mass",
+       "masse"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "intro_density",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "mass",
+       "masse"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_binaryvariablestars_massLuminosityRelation",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "mass",
+       "masse"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_intro_commondensities",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "masse",
+       "masses"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_ismstarform_formationmasses",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "masses"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_highmasstrack",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "mass"
+      ]
+     },
+     {
+      "g": "table",
+      "id": "densities",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "masse",
+       "masses"
+      ]
+     }
+    ]
+   ],
+   [
     "réseau de diffraction",
     [
      {
@@ -8555,7 +9029,7 @@
      },
      {
       "g": "animation",
-      "id": "impactcrater",
+      "id": "gwchirp",
       "n": 1,
       "score": 10,
       "mots": [
@@ -8564,7 +9038,7 @@
      },
      {
       "g": "animation",
-      "id": "occultation",
+      "id": "impactcrater",
       "n": 1,
       "score": 10,
       "mots": [
@@ -9323,6 +9797,17 @@
       ]
      },
      {
+      "g": "animation",
+      "id": "gwchirp",
+      "n": 2,
+      "score": 30,
+      "mots": [
+       "neutron",
+       "neutrons",
+       "stars"
+      ]
+     },
+     {
       "g": "question",
       "id": "ca_stellarevolution_pulsars",
       "n": 2,
@@ -9349,15 +9834,6 @@
       "score": 33,
       "mots": [
        "stars"
-      ]
-     },
-     {
-      "g": "question",
-      "id": "ca_light_pulsestar",
-      "n": 1,
-      "score": 33,
-      "mots": [
-       "star"
       ]
      }
     ]
@@ -9411,6 +9887,17 @@
       ]
      },
      {
+      "g": "animation",
+      "id": "gwchirp",
+      "n": 2,
+      "score": 30,
+      "mots": [
+       "etoiles",
+       "neutron",
+       "neutrons"
+      ]
+     },
+     {
       "g": "fiche",
       "id": "sunsolarenergy_fusion",
       "n": 2,
@@ -9439,18 +9926,6 @@
       "mots": [
        "etoile",
        "newton"
-      ]
-     },
-     {
-      "g": "image",
-      "id": "spectralclassification",
-      "n": 2,
-      "score": 15,
-      "mots": [
-       "etoiles",
-       "neutral",
-       "neutre",
-       "neutres"
       ]
      }
     ]

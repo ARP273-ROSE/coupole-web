@@ -1029,3 +1029,16 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   (`outils/references_lentilles.py`, écrit aussi celles du spectrographe) et SageMath ; `references_animations.py /src
   lenses spectrograph` ; comptes 122 et « vingt-cinq ».
 - `importer_contenu.py` : `lenses` et `spectrograph` dans le module « Télescopes » ; fiches réimportées.
+
+## 09/12/2026 — « Microlentille gravitationnelle » (`microlensing`) et « Ondes gravitationnelles : le chirp » (`gwchirp`), 124 animations, non publié
+- Jumelles des nouvelles animations de Coupole : `src/calc/microlentille.ts` (complexes à la main ; racines par
+  Laguerre avec déflation puis Laguerre sur le polynôme entier et 2 pas de Newton, en réels sans objets ; module sans
+  `Math.hypot`, lent dans V8 : 43 → 21 ms par courbe), `src/calc/chirp.ts`, `src/anim/animations/microlentille.ts` et
+  `chirp.ts`, textes « Ce qu'il faut voir » dans `src/i18n/a_voir_suite.ts`, textes et catalogue réexportés.
+- Tests : `tests/unit/microlentille.test.ts` (5, dont durées en temps de calcul) et `chirp.test.ts` (2) contre les
+  références du bureau (`outils/references_microlentille.py`) et SageMath ; `references_animations.py /src
+  microlensing gwchirp` ; comptes 124 et « vingt-sept ».
+- `importer_contenu.py` : `microlensing` (Planètes extrasolaires), `gwchirp` (Évolution stellaire, Étoiles doubles) ;
+  fiches réimportées.
+- Performance (Node, seul) : courbe complète ≤ 24 ms (grande caustique), OGLE 10 ms, contours 0,2 ms ; images de 17 à
+  24 ms (médiane) en Chromium sans accélération.
