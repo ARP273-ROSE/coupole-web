@@ -1057,3 +1057,13 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
 - `importer_contenu.py` : `xraymirrors` (Télescopes), `numericalsim` (Renaissance) ; fiches réimportées.
 - Vitest 1 560 réussis, tsc sans erreur, `npm run build` (morceaux : rayons_x 39 Ko, simulation_num 13 Ko).
 
+
+## 09/12/2026 — publication 0.14.0
+- Publiée sur demande (« publie ») : **Coupole 0.14.0** (tag v0.14.0, Release construite par la CI, « Latest ») et **Coupole Web 0.14.0** (Pages).
+- Contenu : dix animations des cours « Ondes et instruments » (séances 6-7) — jwstmirrors, seeing, telescopefoci,
+  adaptiveoptics, lenses, spectrograph, microlensing, gwchirp, xraymirrors, numericalsim (126 animations) ; Gaia DR4
+  (étoiles réelles d'Orion, fiche « Parallaxe et distance », Proxima).
+- Vérifié avant publication : pytest complet 1 995 réussis / 31 sautés (bureau) ; vitest 1 560, tsc, build (web).
+- Reste proposé : aberrations de Seidel / anastigmat (partiellement couvert par telescopefoci). Test de durée
+  `test_animations_sans_gel_ni_exception` instable sur machine chargée (anciennes animations : aperturesynthesis,
+  occultation, spectrum010, resolution, meteoroidtrails).
