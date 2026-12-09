@@ -191,13 +191,21 @@ test('titres des panneaux : dans leur panneau, sans recouvrement, titre complet 
     const toile = page.locator('.scene canvas');
     await expect(toile).toBeVisible({ timeout: 30_000 });
     await expect.poll(() => couleursToile(page), { message: id }).toBeGreaterThan(3);
-    // mise en page stable : deux lectures identiques à 250 ms d'écart
+    // mise en page stable : deux lectures identiques à 250 ms d'écart.  Un titre peut porter un compteur qui avance
+    // tant que l'animation tourne (seeing : « Pose longue : 1 234 poses courtes ») : on compare sans les chiffres ni la
+    // largeur du titre, et l'on vérifie la dernière lecture, cohérente en elle-même.
     let avant = '';
+    let cle = '';
+    const sansCompteur = (v: string): string =>
+      JSON.stringify((JSON.parse(v) as { boite: number[]; panneau: number[]; complet: string; abrege: boolean }[])
+        .map((u) => [u.panneau, u.boite[0], u.boite[1], u.boite[3], u.complet.replace(/\d[\d\s  ]*/g, '#'), u.abrege]));
     await expect
       .poll(async () => {
         const v = (await toile.getAttribute('data-titres')) ?? '';
-        const stable = v !== '' && v === avant;
+        const k = v === '' ? '' : sansCompteur(v);
+        const stable = k !== '' && k === cle;
         avant = v;
+        cle = k;
         return stable;
       }, { message: id, intervals: [250] })
       .toBe(true);
@@ -207,7 +215,9 @@ test('titres des panneaux : dans leur panneau, sans recouvrement, titre complet 
       const [x, y, w, h] = u.boite as [number, number, number, number];
       const [px, py, pw, ph] = u.panneau as [number, number, number, number];
       if (x < px + 4 || x + w > px + pw - 4 || y < py || y + h > py + ph) fautes.push(`${id} : titre ${j} « ${u.complet} » hors de son panneau`);
-      if (!etiquette.includes(u.complet)) fautes.push(`${id} : « ${u.complet} » absent du libellé accessible`);
+      // libellé lu un instant après les titres : un compteur a pu avancer entre-temps
+      const chiffres = (x: string): string => x.replace(/\d[\d\s  ,.]*/g, '#');
+      if (!chiffres(etiquette).includes(chiffres(u.complet))) fautes.push(`${id} : « ${u.complet} » absent du libellé accessible`);
       for (const v of t.slice(j + 1)) {
         const [a, b, c, d] = v.boite as [number, number, number, number];
         const ww = Math.min(x + w, a + c) - Math.max(x, a),

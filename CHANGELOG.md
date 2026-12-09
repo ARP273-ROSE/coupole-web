@@ -12,6 +12,10 @@
   **Rester sur place** (moteurs qui compensent exactement la gravitation ; impossible sous l’horizon ou dans
   l’ergosphère). Les observateurs immobiles de Cygnus X-1 se reprennent immobiles. Les textes de la page ne sont plus
   chargés sur l’accueil (première page 134 Ko).
+- **Autour d’un trou noir sur une machine lente** : la page attend que la carte graphique ait fini une image avant
+  d’en commander une autre, et règle la finesse sur les images réellement finies. Sans carte graphique, les images
+  s’empilaient et le navigateur se figeait (vu en intégration continue, sur tablette Chromium).
+- Essais : le contrôle des titres de panneaux sur téléphone tolère les titres à compteur (seeing, optique adaptative).
 
 - **Les aberrations optiques (Seidel)** (Télescopes), 127 animations, jumelle de la nouvelle animation `aberrations`
   de Coupole (mêmes valeurs ; cours « Ondes et instruments », séance 6, transparents II.38-II.45) : sphérique, coma,
@@ -676,6 +680,10 @@ Première version de Coupole Web, la version navigateur des animations d’astro
   (impulse to the circular orbit, counted) and **Hover here** (engines exactly cancelling gravity; impossible below the
   horizon or in the ergosphere). Cygnus X-1's static observers start hovering. The page's texts are no longer loaded
   on the home page (first page 134 KB).
+- **Around a black hole on a slow machine**: the page waits for the graphics card to finish a frame before ordering the
+  next, and sets the resolution from frames actually finished. Without a graphics card, frames piled up and the browser
+  froze (seen in continuous integration, Chromium tablet).
+- Tests: the phone panel-title check accepts titles with a running counter (seeing, adaptive optics).
 
 - **Optical Aberrations (Seidel)** (Telescopes), 127 animations, twin of Coupole’s new `aberrations` animation (same
   values; “Waves and instruments” course, session 6, slides II.38-II.45): spherical, coma, astigmatism, field curvature

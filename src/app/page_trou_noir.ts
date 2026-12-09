@@ -30,6 +30,8 @@ const ECHELLE_MIN = 0.2;
 
 interface Rendu {
   dessiner(camera: number[], scene: V.Scene, r: V.Reglages, largeur: number, hauteur: number): void;
+  /** Vrai quand la carte graphique a fini l'image précédente : on n'en empile pas d'autres derrière. */
+  pret(): boolean;
   liberer(): void;
 }
 
@@ -106,8 +108,18 @@ function creerRendu(canevas: HTMLCanvasElement, d: V.Donnees, etoiles: Float32Ar
   gl.uniform3f(u('voile'), 0, 0, 0);
   gl.uniformMatrix3fv(u('ciel_rot'), false, V.rotationCiel());
   const noms = ['cov_u', 'cov_droite', 'cov_haut', 'cov_avant'];
+  // Barrière posée après chaque image.  Sans elle, une carte graphique lente (ou logicielle) laisse s'empiler les
+  // images commandées : la cadence mesurée côté page reste bonne, la résolution monte, et le navigateur se fige.
+  let barriere: WebGLSync | null = null;
 
   return {
+    pret() {
+      if (!barriere) return true;
+      if (gl.getSyncParameter(barriere, gl.SYNC_STATUS) !== gl.SIGNALED && !gl.isContextLost()) return false;
+      gl.deleteSync(barriere);
+      barriere = null;
+      return true;
+    },
     dessiner(camera, scene, r, largeur, hauteur) {
       gl.viewport(0, 0, largeur, hauteur);
       gl.activeTexture(gl.TEXTURE2);
@@ -130,8 +142,11 @@ function creerRendu(canevas: HTMLCanvasElement, d: V.Donnees, etoiles: Float32Ar
       gl.uniform1f(u('expo_ciel'), 2.5e-3 * 10 ** -r.logCd);
       gl.uniform1f(u('expo_etoiles'), V.gainEtoiles(r.logCd, anglePixel));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      barriere = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
     },
     liberer() {
+      if (barriere) gl.deleteSync(barriere);
       for (const t of textures) gl.deleteTexture(t);
       gl.deleteBuffer(tampon);
       gl.deleteProgram(prog);
@@ -194,6 +209,7 @@ export function pageTrouNoir(): Page {
   let image = 0;
   let detruit = false;
   let dernier = 0;
+  let dernierDessin = 0;             // instant de la dernière image commandée à la carte graphique
   let echelle = 0.35;                  // part de la résolution de l'écran réellement calculée : on part bas, on affine
   let duree = 1 / IMAGES_PAR_S_VISEES;
   let compte = 0;
@@ -471,11 +487,15 @@ export function pageTrouNoir(): Page {
       reste -= dt;
       if (reste <= 0) aller(etape + 1);
     }
-    // La résolution calculée suit la cadence : un téléphone garde une image fluide, moins fine.  Très en dessous de
-    // la cadence visée, on réduit d'un coup (le coût est proportionnel au nombre de pixels) ; sinon par petites touches.
+    // La résolution calculée suit la cadence des images réellement finies par la carte graphique : un téléphone garde
+    // une image fluide, moins fine.  Très en dessous de la cadence visée, on réduit d'un coup (le coût est
+    // proportionnel au nombre de pixels) ; sinon par petites touches.  Tant que l'image précédente n'est pas finie, on
+    // n'en commande pas d'autre (le mouvement, lui, continue).
     const cible = 1 / IMAGES_PAR_S_VISEES;
-    if (brut > 0) duree += 0.3 * (Math.min(brut, 2) - duree);
-    if (++compte % 5 === 0) {
+    const libre = rendu.pret();
+    if (libre && dernierDessin) duree += 0.3 * (Math.min((t - dernierDessin) / 1000, 2) - duree);
+    if (libre) dernierDessin = t;
+    if (libre && ++compte % 5 === 0) {
       if (duree > 2 * cible && echelle > ECHELLE_MIN) echelle = Math.max(echelle * Math.max(0.4, Math.sqrt(cible / duree)), ECHELLE_MIN);
       else if (compte % 20 === 0 && duree > 1.15 * cible && echelle > ECHELLE_MIN) echelle = Math.max(echelle * 0.88, ECHELLE_MIN);
       else if (compte % 10 === 0 && duree < 0.75 * cible && echelle < 1) echelle = Math.min(echelle * (duree < 0.6 * cible ? 1.25 : 1.08), 1);
@@ -483,7 +503,7 @@ export function pageTrouNoir(): Page {
     const rapport = Math.min(window.devicePixelRatio || 1, 2) * echelle;
     const l = Math.max(160, Math.round(canevas.clientWidth * rapport));
     const hh = Math.max(90, Math.round(canevas.clientHeight * rapport));
-    if (canevas.width !== l || canevas.height !== hh) {
+    if (libre && (canevas.width !== l || canevas.height !== hh)) {
       canevas.width = l;
       canevas.height = hh;
     }
@@ -526,7 +546,7 @@ export function pageTrouNoir(): Page {
         }
       }
     } else ({ scene, image: cam } = filmCourant(donnees));
-    rendu.dessiner(V.regarder(cam, lacet, tangage), scene, V.reglages(donnees, V.ETAPES[etape]!), l, hh);
+    if (libre) rendu.dessiner(V.regarder(cam, lacet, tangage), scene, V.reglages(donnees, V.ETAPES[etape]!), canevas.width, canevas.height);
     // les valeurs des équations suivent le mouvement, quatre fois par seconde (lisible, et sans peser sur l'image)
     if (tiroir.open && t - majEquations > 250) {
       majEquations = t;
