@@ -1886,8 +1886,8 @@
   ]
  },
  "reel": {
-  "documents": 846,
-  "vocabulaire": 5885,
+  "documents": 847,
+  "vocabulaire": 5913,
   "requetes": [
    [
     "seasons",
@@ -5905,6 +5905,328 @@
       "score": 7,
       "mots": [
        "became"
+      ]
+     }
+    ]
+   ],
+   [
+    "jwst",
+    [
+     {
+      "g": "animation",
+      "id": "jwstmirrors",
+      "n": 1,
+      "score": 38,
+      "mots": [
+       "jwst",
+       "jwstmirrors"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lagrange",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "jwst"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "ptolemaic",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "juste"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_ancientastro_moonstacking",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "juste"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_binaryvariablestars_cepheidflowcht",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "justes"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_extrasolarplanets_fireflies",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "juste"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_galaxies_mergercharacteristics",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "just"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_lunarcycles_syncrot",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "just"
+      ]
+     }
+    ]
+   ],
+   [
+    "james webb",
+    [
+     {
+      "g": "question",
+      "id": "ca_telescopes_jameswebb",
+      "n": 2,
+      "score": 70,
+      "mots": [
+       "james",
+       "webb"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "jwstmirrors",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "james",
+       "same",
+       "webb"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_aberration_spherical",
+      "n": 1,
+      "score": 14,
+      "mots": [
+       "lame"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "antikythera",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "same"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "gravityassist",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "same"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "interferometry",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "lame"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "meteoroidtrails",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "same"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "pathtracer",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "same"
+      ]
+     }
+    ]
+   ],
+   [
+    "miroir segmenté",
+    [
+     {
+      "g": "animation",
+      "id": "jwstmirrors",
+      "n": 2,
+      "score": 41,
+      "mots": [
+       "miroir",
+       "miroirs",
+       "segment",
+       "segments"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_jameswebb",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "miroirs",
+       "segment",
+       "segments"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_mirror",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "miroir"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_aberration_spherical",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "miroir"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_reflection",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "miroir"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_hubbletelescope",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "miroir"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_sphericalaberration",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "miroir"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_telescopes",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "miroirs"
+      ]
+     }
+    ]
+   ],
+   [
+    "segmented mirror",
+    [
+     {
+      "g": "animation",
+      "id": "jwstmirrors",
+      "n": 2,
+      "score": 37,
+      "mots": [
+       "mirror",
+       "mirrors",
+       "segment",
+       "segments"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_jameswebb",
+      "n": 2,
+      "score": 15,
+      "mots": [
+       "mirrors",
+       "segment",
+       "segments"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_mirror",
+      "n": 1,
+      "score": 36,
+      "mots": [
+       "mirror"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_aberration_spherical",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "mirror"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_reflection",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "mirror"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_hubbletelescope",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "mirror"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_sphericalaberration",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "mirror"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_telescopes",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "mirror"
       ]
      }
     ]

@@ -403,3 +403,14 @@ Page « Autour d'un trou noir » : nuanceur de tracé de rayons, scènes, table 
 (public/trou-noir/vol.wasm, cœur de calcul compilé en WebAssembly) repris
 d'Ergosphère (même auteur, licence MIT, https://github.com/ARP273-ROSE/Ergosphere) ; étoiles du Bright Star
 Catalogue, 5e édition (D. Hoffleit et W. H. Warren, 1991, domaine public).
+
+Les miroirs du JWST / JWST's Mirrors (src/calc/pupille.ts, src/calc/jwst_optique.ts, src/anim/animations/jwst.ts)
+---------------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres, FFT écrite ici / twin of Coupole's own
+animation. Valeurs publiées (vérifiées par SageMath : outils/verif_anim/jwst_verif.sage de Coupole) / published values:
+  - M. W. McElwain, L. D. Feinberg, M. D. Perrin et al., PASP 135, 058001 (2023), arXiv:2301.01779 : segments, pupille,
+    focales, prescription des miroirs (tableau 2), surface ;
+  - JWST User Documentation (JDox), « JWST Telescope », STScI : 25,4 m² non obstrués, 26,3 m² polis ;
+  - NASA, « Webb's Diffraction Spikes » ; J. Rigby et al., PASP 135, 048001 (2023), arXiv:2207.05632 ;
+  - pupille de Hubble : Tiny Tim (J. E. Krist, R. N. Hook et F. Stoehr, Proc. SPIE 8127, 81270J, 2011).
+Non publié, déduit / not published, deduced: largeur des bras (0,125 m, des 0,9 m² cachés) ; numérotation des segments.

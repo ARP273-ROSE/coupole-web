@@ -980,3 +980,11 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   entrées bornées des deux côtés ; CSP `script-src 'self' 'wasm-unsafe-eval'` (vite.config.ts).
 - Essais : `tests/unit/vol_trou_noir.test.ts` (8), second essai de `tests/e2e/trou_noir.spec.ts`.
 - Non porté d'Ergosphère : pilotage libre (orientation à la main), schémas d'espace-temps, mode voyage, cours par phase.
+
+## 09/12/2026 — « Les miroirs du JWST » (`jwstmirrors`, 117 animations, non publié)
+- Jumelle de l'animation de Coupole : `src/calc/pupille.ts` (FFT radix 2 écrite ici, élaguée), `src/calc/jwst_optique.ts`,
+  `src/anim/animations/jwst.ts` ; textes exportés de Coupole, références `animations.json` régénérées pour
+  `jwstmirrors`, `outils/references_jwst.py` → `tests/references/jwst_reference.json` + `jwst_sage.json`,
+  `tests/unit/jwst.test.ts` (7 tests, dont la mesure : tache ± 32 λ/D ≈ 6 ms, pupille ≈ 6,5 ms sous Node).
+- « Ce qu'il faut voir » FR/EN, comptes 117, fiches réimportées, NOTICE, CHANGELOG, README.
+- **Reste** : foyers et trains de miroirs, seeing contre diffraction.

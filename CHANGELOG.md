@@ -4,6 +4,17 @@
 
 ## Non publié
 
+- **Les miroirs du JWST** (Télescopes, 117 animations), jumelle de la nouvelle animation `jwstmirrors` de Coupole
+  (mêmes valeurs au caractère près ; cours « Ondes et instruments », transparents III.9-III.10). Trajet de la lumière
+  à l'échelle (primaire segmenté → secondaire → tertiaire → miroir de pointage fin → instruments, prescription de
+  McElwain et al. 2023), un clic sur un miroir donne son rôle. Pupille à bricoler : 18 segments à retirer
+  (double-clic) ou à dérégler en piston et tip-tilt, erreurs au hasard, secondaire et bras à retirer, décaler,
+  tourner ; tache image par FFT élaguée 512 × 512 écrite ici (6 ms), aigrettes, rapport de Strehl, Maréchal,
+  comparaison avec la même pupille en phase, un disque de même surface ou Hubble.
+- Tests : `tests/unit/jwst.test.ts` (références du bureau `jwst_reference.json`, produites par
+  `outils/references_jwst.py`, et SageMath `jwst_sage.json` : Airy, anneau, figure exacte des 18 hexagones, Strehl en
+  piston, chaîne paraxiale, largeur des bras).
+
 - **Autour d'un trou noir : prenez les commandes.** À toute étape de la visite, le bouton « Prendre les commandes »
   vous rend le vaisseau là où il se trouve : les flèches du clavier, ou quatre boutons à tenir enfoncés sur
   téléphone, poussent vers l'astre, à l'opposé ou de côté ; sans poussée le vaisseau est en chute libre. Poussée et
@@ -583,6 +594,14 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 ## English
 
 ## Unreleased
+
+- **JWST's Mirrors** (Telescopes, 117 animations), twin of Coupole's new `jwstmirrors` animation (same values to the
+  character; “Waves and instruments” course, slides III.9-III.10). To-scale light path (segmented primary →
+  secondary → tertiary → fine steering mirror → instruments, prescription of McElwain et al. 2023), a click on a
+  mirror gives its role. A pupil to tinker with: 18 segments to remove (double-click) or misalign in piston and
+  tip-tilt, random errors, secondary and struts to remove, shift, rotate; image by a pruned 512 × 512 FFT written
+  here (6 ms), diffraction spikes, Strehl ratio, Maréchal, comparison with the same pupil phased, a filled disc of the
+  same area or Hubble.
 
 - **Around a black hole: take the controls.** At any step of the tour, the “Take the controls” button hands you
   the ship where it is: the keyboard arrows, or four hold-down buttons on a phone, thrust towards the body, away

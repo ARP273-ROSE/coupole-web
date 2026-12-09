@@ -20399,6 +20399,736 @@ true
 },
 "lecture_au_depart": false
 },
+"jwstmirrors": {
+"animee": false,
+"changements": [
+[
+"montage",
+"pupille"
+],
+[
+"miroir",
+"instruments"
+],
+[
+"comparer",
+"hubble"
+],
+[
+"champ",
+32
+],
+[
+"lambda",
+0.66
+],
+[
+"segment",
+5.0
+],
+[
+"present",
+false
+],
+[
+"piston",
+998.0
+],
+[
+"tip",
+842.0
+],
+[
+"tilt",
+-1602.0
+],
+[
+"sigma",
+458.0
+],
+[
+"secondaire",
+false
+],
+[
+"decal_x",
+-0.46
+],
+[
+"decal_y",
+0.36
+],
+[
+"rotation",
+88.0
+],
+[
+"largeur",
+0.181
+],
+[
+"etirer",
+false
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"Role",
+"Collect the light: 18 hexagonal gold-coated beryllium segments, 1.32 m flat to flat, 7 mm apart, forming a single 6.5 m concave mirror (25.4 m² of useful area). Each segment is adjusted in six degrees of freedom and in curvature: this is phasing, which makes them one mirror to within a few tens of nanometres."
+],
+[
+"Focal length of the primary (R/2)",
+"7.94 m"
+],
+[
+"Focal length primary + secondary",
+"59.5 m (published: 59.4 m)"
+],
+[
+"Focal length of the telescope",
+"132.8 m (published: 131.4 m)"
+],
+[
+"Focal ratio (6.6 m)",
+"f/20.1"
+]
+]
+],
+[
+"reglages",
+[
+[
+"λ / D (D = 6.5 m)",
+"20.9 mas"
+],
+[
+"Strehl ratio (peak)",
+"1.000"
+],
+[
+"Maréchal exp(−σ²)",
+"1.000"
+],
+[
+"Wavefront error (rms)",
+"0 nm"
+],
+[
+"Collecting area (model)",
+"25.66 m², 17 segments (published: 25.4 m²)"
+],
+[
+"Diameter of the disc of equal area",
+"5.72 m"
+],
+[
+"JWST peak / compared peak",
+"44.51"
+],
+[
+"Image pixel",
+"5.3 mas"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Role",
+"Collect the light: 18 hexagonal gold-coated beryllium segments, 1.32 m flat to flat, 7 mm apart, forming a single 6.5 m concave mirror (25.4 m² of useful area). Each segment is adjusted in six degrees of freedom and in curvature: this is phasing, which makes them one mirror to within a few tens of nanometres."
+],
+[
+"Focal length of the primary (R/2)",
+"7.94 m"
+],
+[
+"Focal length primary + secondary",
+"59.5 m (published: 59.4 m)"
+],
+[
+"Focal length of the telescope",
+"132.8 m (published: 131.4 m)"
+],
+[
+"Focal ratio (6.6 m)",
+"f/20.1"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Light path: the five stages, from the primary to the instruments, with the role of each mirror. Pupil: the 18 segments and the secondary, to be modified, and the image spot they produce.",
+"cle": "montage",
+"defaut": "trajet",
+"options": [
+[
+"light path",
+"trajet"
+],
+[
+"pupil and image spot",
+"pupille"
+]
+],
+"type": "choix"
+},
+{
+"aide": "The mirror whose role is shown below the diagram (you can also click on it).",
+"cle": "miroir",
+"defaut": "primaire",
+"options": [
+[
+"primary (M1)",
+"primaire"
+],
+[
+"secondary (M2)",
+"secondaire"
+],
+[
+"tertiary (M3)",
+"tertiaire"
+],
+[
+"fine steering mirror",
+"fsm"
+],
+[
+"instruments",
+"instruments"
+]
+],
+"type": "choix"
+},
+{
+"aide": "The third image: the same pupil without phasing errors, a filled circular mirror of the same area, or Hubble (2.4 m, obstruction 0.33, two crossed struts and three pads), on the same scale.",
+"cle": "comparer",
+"defaut": "hubble",
+"options": [
+[
+"same pupil, phased",
+"parfait"
+],
+[
+"filled disc of the same area",
+"disque"
+],
+[
+"Hubble",
+"hubble"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Half-width of the images, in about λ / D. Near the centre, the six spots in a hexagon come from the regular array of segments; farther out the spikes dominate, perpendicular to the segment edges and to the struts.",
+"cle": "champ",
+"defaut": 32,
+"options": [
+[
+"± 8 λ/D",
+8
+],
+[
+"± 16 λ/D",
+16
+],
+[
+"± 32 λ/D",
+32
+]
+],
+"type": "choix"
+},
+{
+"aide": "From 0.6 to 28 µm, the range of JWST. The spot grows as λ (the image scale follows); the same phasing error, in nanometres, matters less at long wavelengths.",
+"cle": "lambda",
+"dec": 2,
+"defaut": 2.0,
+"libelle": "Wavelength λ",
+"log": true,
+"maxi": 28.0,
+"mini": 0.6,
+"type": "curseur",
+"unite": "µm",
+"valeur": 2.0
+},
+{
+"aide": "The segment to adjust (numbers on the pupil; you can also click on it).",
+"cle": "segment",
+"dec": 0,
+"defaut": 1.0,
+"libelle": "Segment",
+"log": false,
+"maxi": 18.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "",
+"valeur": 1.0
+},
+{
+"aide": "Unticking removes the segment from the pupil (double-click on a segment: same).",
+"cle": "present",
+"defaut": true,
+"libelle": "Segment in place",
+"type": "coche"
+},
+{
+"aide": "Forward or backward shift of the segment along the axis, in nanometres of surface: the reflected wavefront is shifted by twice as much.",
+"cle": "piston",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Piston",
+"log": false,
+"maxi": 1000.0,
+"mini": -1000.0,
+"type": "curseur",
+"unite": "nm",
+"valeur": 0.0
+},
+{
+"aide": "Tilt of the segment: height difference between its two opposite edges, along x, in nanometres of surface. It moves the image given by this segment.",
+"cle": "tip",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Tip (along x)",
+"log": false,
+"maxi": 2000.0,
+"mini": -2000.0,
+"type": "curseur",
+"unite": "nm",
+"valeur": 0.0
+},
+{
+"aide": "Tilt of the segment along y (height difference between its top and bottom flats, in nanometres of surface).",
+"cle": "tilt",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Tilt (along y)",
+"log": false,
+"maxi": 2000.0,
+"mini": -2000.0,
+"type": "curseur",
+"unite": "nm",
+"valeur": 0.0
+},
+{
+"aide": "Standard deviation of the random pistons (nm of surface; tip and tilt: half). The next button draws them.",
+"cle": "sigma",
+"dec": 0,
+"defaut": 30.0,
+"libelle": "Random errors σ",
+"log": false,
+"maxi": 500.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "nm",
+"valeur": 30.0
+},
+{
+"aide": "The shadow of the secondary (0.74 m, inside the central hole) and of its three struts; untick to remove them.",
+"cle": "secondaire",
+"defaut": true,
+"libelle": "Secondary and struts",
+"type": "coche"
+},
+{
+"aide": "Moves the secondary and its struts as one block, along x.",
+"cle": "decal_x",
+"dec": 2,
+"defaut": 0.0,
+"libelle": "Secondary offset x",
+"log": false,
+"maxi": 1.5,
+"mini": -1.5,
+"type": "curseur",
+"unite": "m",
+"valeur": 0.0
+},
+{
+"aide": "Moves the secondary and its struts as one block, along y.",
+"cle": "decal_y",
+"dec": 2,
+"defaut": 0.0,
+"libelle": "Secondary offset y",
+"log": false,
+"maxi": 1.5,
+"mini": -1.5,
+"type": "curseur",
+"unite": "m",
+"valeur": 0.0
+},
+{
+"aide": "Rotates the three struts around the secondary. In JWST, the two lower struts run along the gaps: their spikes coincide with those of the segments.",
+"cle": "rotation",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Strut rotation",
+"log": false,
+"maxi": 180.0,
+"mini": -180.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 0.0
+},
+{
+"aide": "Width not published: 12.5 cm is deduced from the 0.9 m² hidden by the struts (26.3 m² polished, 25.4 m² useful). Order of magnitude only.",
+"cle": "largeur",
+"dec": 3,
+"defaut": 0.125,
+"libelle": "Strut width",
+"log": false,
+"maxi": 0.4,
+"mini": 0.0,
+"type": "curseur",
+"unite": "m",
+"valeur": 0.125
+},
+{
+"aide": "Shows five decades of intensity: the rings and spikes, a thousand to a hundred thousand times fainter than the centre, become visible.",
+"cle": "etirer",
+"defaut": true,
+"libelle": "Logarithmic scale",
+"type": "coche"
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"Rôle",
+"Collecter la lumière : 18 segments hexagonaux de béryllium doré, de 1,32 m entre plats, séparés de 7 mm, qui forment un seul miroir concave de 6,5 m (25,4 m² utiles). Chaque segment se règle en six degrés de liberté et en courbure : c’est le phasage, qui en fait un seul miroir à quelques dizaines de nanomètres près."
+],
+[
+"Focale du primaire (R/2)",
+"7,94 m"
+],
+[
+"Focale primaire + secondaire",
+"59,5 m (publiée : 59,4 m)"
+],
+[
+"Focale du télescope",
+"132,8 m (publiée : 131,4 m)"
+],
+[
+"Rapport d’ouverture (6,6 m)",
+"f/20,1"
+]
+]
+],
+[
+"reglages",
+[
+[
+"λ / D (D = 6,5 m)",
+"20,9 mas"
+],
+[
+"Rapport de Strehl (pic)",
+"1,000"
+],
+[
+"Maréchal exp(−σ²)",
+"1,000"
+],
+[
+"Erreur de front d’onde (rms)",
+"0 nm"
+],
+[
+"Surface collectrice (modèle)",
+"25,66 m², 17 segments (publiée : 25,4 m²)"
+],
+[
+"Diamètre du disque de même surface",
+"5,72 m"
+],
+[
+"Pic JWST / pic comparé",
+"44,51"
+],
+[
+"Case de l’image",
+"5,3 mas"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Rôle",
+"Collecter la lumière : 18 segments hexagonaux de béryllium doré, de 1,32 m entre plats, séparés de 7 mm, qui forment un seul miroir concave de 6,5 m (25,4 m² utiles). Chaque segment se règle en six degrés de liberté et en courbure : c’est le phasage, qui en fait un seul miroir à quelques dizaines de nanomètres près."
+],
+[
+"Focale du primaire (R/2)",
+"7,94 m"
+],
+[
+"Focale primaire + secondaire",
+"59,5 m (publiée : 59,4 m)"
+],
+[
+"Focale du télescope",
+"132,8 m (publiée : 131,4 m)"
+],
+[
+"Rapport d’ouverture (6,6 m)",
+"f/20,1"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Trajet de la lumière : les cinq étapes, du primaire aux instruments, avec le rôle de chaque miroir. Pupille : les 18 segments et le secondaire, à modifier, et la tache image qu’ils donnent.",
+"cle": "montage",
+"defaut": "trajet",
+"options": [
+[
+"trajet de la lumière",
+"trajet"
+],
+[
+"pupille et tache image",
+"pupille"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Le miroir dont le rôle s’affiche sous le schéma (on peut aussi cliquer dessus).",
+"cle": "miroir",
+"defaut": "primaire",
+"options": [
+[
+"primaire (M1)",
+"primaire"
+],
+[
+"secondaire (M2)",
+"secondaire"
+],
+[
+"tertiaire (M3)",
+"tertiaire"
+],
+[
+"miroir de pointage fin",
+"fsm"
+],
+[
+"instruments",
+"instruments"
+]
+],
+"type": "choix"
+},
+{
+"aide": "La troisième image : la même pupille sans erreur de phasage, un miroir circulaire plein de même surface, ou Hubble (2,4 m, obstruction 0,33, deux bras croisés et trois patins), à la même échelle.",
+"cle": "comparer",
+"defaut": "hubble",
+"options": [
+[
+"même pupille, en phase",
+"parfait"
+],
+[
+"disque plein de même surface",
+"disque"
+],
+[
+"Hubble",
+"hubble"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Demi-largeur des images, en λ / D environ. Près du centre, les six taches en hexagone viennent du réseau régulier des segments ; plus loin dominent les aigrettes, perpendiculaires aux bords des segments et aux bras.",
+"cle": "champ",
+"defaut": 32,
+"options": [
+[
+"± 8 λ/D",
+8
+],
+[
+"± 16 λ/D",
+16
+],
+[
+"± 32 λ/D",
+32
+]
+],
+"type": "choix"
+},
+{
+"aide": "De 0,6 à 28 µm, le domaine du JWST. La tache grandit comme λ (l’échelle des images suit) ; une même erreur de phasage, en nanomètres, compte moins aux grandes longueurs d’onde.",
+"cle": "lambda",
+"dec": 2,
+"defaut": 2.0,
+"libelle": "Longueur d’onde λ",
+"log": true,
+"maxi": 28.0,
+"mini": 0.6,
+"type": "curseur",
+"unite": "µm",
+"valeur": 2.0
+},
+{
+"aide": "Le segment à régler (numéros sur la pupille ; on peut aussi cliquer dessus).",
+"cle": "segment",
+"dec": 0,
+"defaut": 1.0,
+"libelle": "Segment",
+"log": false,
+"maxi": 18.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "",
+"valeur": 1.0
+},
+{
+"aide": "Décocher retire le segment de la pupille (double-clic sur un segment : idem).",
+"cle": "present",
+"defaut": true,
+"libelle": "Segment en place",
+"type": "coche"
+},
+{
+"aide": "Avance ou recul du segment le long de l’axe, en nanomètres de surface : le front d’onde réfléchi est décalé du double.",
+"cle": "piston",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Piston",
+"log": false,
+"maxi": 1000.0,
+"mini": -1000.0,
+"type": "curseur",
+"unite": "nm",
+"valeur": 0.0
+},
+{
+"aide": "Inclinaison du segment : écart de hauteur entre ses deux bords opposés, selon x, en nanomètres de surface. Elle déplace l’image que donne ce segment.",
+"cle": "tip",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Tip (selon x)",
+"log": false,
+"maxi": 2000.0,
+"mini": -2000.0,
+"type": "curseur",
+"unite": "nm",
+"valeur": 0.0
+},
+{
+"aide": "Inclinaison du segment selon y (écart de hauteur entre ses plats haut et bas, en nanomètres de surface).",
+"cle": "tilt",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Tilt (selon y)",
+"log": false,
+"maxi": 2000.0,
+"mini": -2000.0,
+"type": "curseur",
+"unite": "nm",
+"valeur": 0.0
+},
+{
+"aide": "Écart type des pistons tirés au hasard (nm de surface ; tip et tilt : moitié). Le bouton suivant les tire.",
+"cle": "sigma",
+"dec": 0,
+"defaut": 30.0,
+"libelle": "Erreurs au hasard σ",
+"log": false,
+"maxi": 500.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "nm",
+"valeur": 30.0
+},
+{
+"aide": "L’ombre du secondaire (0,74 m, dans le trou central) et de ses trois bras ; décocher les retire.",
+"cle": "secondaire",
+"defaut": true,
+"libelle": "Secondaire et bras",
+"type": "coche"
+},
+{
+"aide": "Déplace le secondaire et ses bras d’un bloc, selon x.",
+"cle": "decal_x",
+"dec": 2,
+"defaut": 0.0,
+"libelle": "Décalage du secondaire x",
+"log": false,
+"maxi": 1.5,
+"mini": -1.5,
+"type": "curseur",
+"unite": "m",
+"valeur": 0.0
+},
+{
+"aide": "Déplace le secondaire et ses bras d’un bloc, selon y.",
+"cle": "decal_y",
+"dec": 2,
+"defaut": 0.0,
+"libelle": "Décalage du secondaire y",
+"log": false,
+"maxi": 1.5,
+"mini": -1.5,
+"type": "curseur",
+"unite": "m",
+"valeur": 0.0
+},
+{
+"aide": "Fait pivoter les trois bras autour du secondaire. Dans le JWST, les deux bras du bas passent le long des interstices : leurs aigrettes se confondent avec celles des segments.",
+"cle": "rotation",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Rotation des bras",
+"log": false,
+"maxi": 180.0,
+"mini": -180.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 0.0
+},
+{
+"aide": "Largeur non publiée : 12,5 cm est déduit des 0,9 m² que les bras cachent (26,3 m² polis, 25,4 m² utiles). Ordre de grandeur seulement.",
+"cle": "largeur",
+"dec": 3,
+"defaut": 0.125,
+"libelle": "Largeur des bras",
+"log": false,
+"maxi": 0.4,
+"mini": 0.0,
+"type": "curseur",
+"unite": "m",
+"valeur": 0.125
+},
+{
+"aide": "Montre cinq décades d’intensité : les anneaux et les aigrettes, mille à cent mille fois plus faibles que le centre, deviennent visibles.",
+"cle": "etirer",
+"defaut": true,
+"libelle": "Échelle logarithmique",
+"type": "coche"
+}
+]
+},
+"lecture_au_depart": false
+},
 "kepler": {
 "animee": true,
 "changements": [
