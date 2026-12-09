@@ -1,4 +1,728 @@
 {
+"aberrations": {
+"animee": false,
+"changements": [
+[
+"montage",
+"telescopes"
+],
+[
+"telescope",
+"tma"
+],
+[
+"w040",
+0.38
+],
+[
+"w131",
+-0.66
+],
+[
+"w222",
+-0.9
+],
+[
+"w220",
+-0.2
+],
+[
+"w311",
+1.64
+],
+[
+"champ",
+0.8
+],
+[
+"ouverture",
+5.2
+],
+[
+"defocus",
+-0.87
+],
+[
+"rayons",
+false
+],
+[
+"log",
+true
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"Focal ratio and field point",
+"f/8.0; H = 0.00; λ/D = λN = 4.40 µm at focus (λ = 550 nm)"
+],
+[
+"Spherical W₀₄₀ ρ⁴ (∝ D⁴)",
+"0.500 λ"
+],
+[
+"Coma W₁₃₁ H ρ³ cos θ (∝ D³ H)",
+"0.000 λ"
+],
+[
+"Astigmatism W₂₂₂ H² ρ² cos² θ (∝ D² H²)",
+"0.000 λ"
+],
+[
+"Field curvature W₂₂₀ H² ρ² (∝ D² H²)",
+"0.000 λ"
+],
+[
+"Distortion W₃₁₁ H³ ρ cos θ (∝ D H³)",
+"0.000 λ"
+],
+[
+"Defocus W₀₂₀ ρ²",
+"0.00 λ; best focus (minimal σ): W₀₂₀ = −0.500 λ"
+],
+[
+"Wavefront standard deviation σ",
+"0.149 λ (tilt removed); 0.037 λ at best focus"
+],
+[
+"Strehl ratio",
+"0.395 (computed over the pupil, tilt removed); exp(−(2πσ)²): 0.416"
+],
+[
+"Diffraction spot",
+"FFT of a 128-cell pupil in a 512 grid: 4 cells per λ/D"
+],
+[
+"Geometric spot (RMS radius)",
+"2.00 λ/D, i.e. 8.8 µm (Airy disc: 1.22 λ/D)"
+],
+[
+"Zernike (Wyant and Creath)",
+"0.250 λ (Z₃), 0.000 λ (Z₄), 0.000 λ (Z₆), 0.083 λ (Z₈)"
+],
+[
+"Image distortion",
+"none"
+],
+[
+"Assumptions",
+"third-order aberrations only, full uniformly lit pupil, λ = 550 nm; coefficients set at f/8 at the edge of the field, stopping down keeps the focal length"
+],
+[
+"See also",
+"chromatism comes from the glass: “Lenses, Chromatism and Focal Ratio”; mirrors traced exactly: “Telescope Foci and Mirror Trains”"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Combination",
+"three curved mirrors (primary, secondary, tertiary)"
+],
+[
+"Corrected by the mirror shapes",
+"spherical, coma, astigmatism, field curvature"
+],
+[
+"Remaining",
+"none of the four"
+],
+[
+"Distortion",
+"not targeted by these mirror shapes"
+],
+[
+"Coma 10′ from the centre (Schroeder)",
+"zero (aplanatic combination)"
+],
+[
+"Example and source",
+"JWST (STScI, JDox); Korsch, Applied Optics 11, 2986 (1972)"
+],
+[
+"Assumptions",
+"grid: 1 λ at the edge of the field for each remaining aberration (illustration, not a real telescope)"
+],
+[
+"See also",
+"exact ray tracing: “Telescope Foci and Mirror Trains”"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Focal ratio and field point",
+"f/8.0; H = 0.00; λ/D = λN = 4.40 µm at focus (λ = 550 nm)"
+],
+[
+"Spherical W₀₄₀ ρ⁴ (∝ D⁴)",
+"0.500 λ"
+],
+[
+"Coma W₁₃₁ H ρ³ cos θ (∝ D³ H)",
+"0.000 λ"
+],
+[
+"Astigmatism W₂₂₂ H² ρ² cos² θ (∝ D² H²)",
+"0.000 λ"
+],
+[
+"Field curvature W₂₂₀ H² ρ² (∝ D² H²)",
+"0.000 λ"
+],
+[
+"Distortion W₃₁₁ H³ ρ cos θ (∝ D H³)",
+"0.000 λ"
+],
+[
+"Defocus W₀₂₀ ρ²",
+"0.00 λ; best focus (minimal σ): W₀₂₀ = −0.500 λ"
+],
+[
+"Wavefront standard deviation σ",
+"0.149 λ (tilt removed); 0.037 λ at best focus"
+],
+[
+"Strehl ratio",
+"0.395 (computed over the pupil, tilt removed); exp(−(2πσ)²): 0.416"
+],
+[
+"Diffraction spot",
+"FFT of a 128-cell pupil in a 512 grid: 4 cells per λ/D"
+],
+[
+"Geometric spot (RMS radius)",
+"2.00 λ/D, i.e. 8.8 µm (Airy disc: 1.22 λ/D)"
+],
+[
+"Zernike (Wyant and Creath)",
+"0.250 λ (Z₃), 0.000 λ (Z₄), 0.000 λ (Z₆), 0.083 λ (Z₈)"
+],
+[
+"Image distortion",
+"none"
+],
+[
+"Assumptions",
+"third-order aberrations only, full uniformly lit pupil, λ = 550 nm; coefficients set at f/8 at the edge of the field, stopping down keeps the focal length"
+],
+[
+"See also",
+"chromatism comes from the glass: “Lenses, Chromatism and Focal Ratio”; mirrors traced exactly: “Telescope Foci and Mirror Trains”"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Image of a point: the wavefront, the spot by FFT and by rays, the best focus. The field: a grid of points seen through the instrument. Mirror combinations: what Newton, Cassegrain, Ritchey-Chrétien and the three-mirror anastigmat correct.",
+"cle": "montage",
+"defaut": "point",
+"options": [
+[
+"image of a point",
+"point"
+],
+[
+"the field: grid, curvature, distortion",
+"champ"
+],
+[
+"mirror combinations",
+"telescopes"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Paraboloid alone (Newton), classical Cassegrain (paraboloid + hyperboloid), Ritchey-Chrétien (two hyperboloids) or three-mirror anastigmat (like JWST).",
+"cle": "telescope",
+"defaut": "rc",
+"options": [
+[
+"Newton (paraboloid)",
+"newton"
+],
+[
+"classical Cassegrain",
+"cassegrain"
+],
+[
+"Ritchey-Chrétien",
+"rc"
+],
+[
+"three-mirror anastigmat",
+"tma"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Spherical aberration, in wavelengths at the edge of the pupil, for the lens open at f/8: W₀₄₀ ρ⁴. It does not depend on the field; it grows as D⁴.",
+"cle": "w040",
+"dec": 2,
+"defaut": 0.5,
+"libelle": "Spherical W₀₄₀",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.5
+},
+{
+"aide": "Coma at the edge of the field (H = 1), at f/8: W₁₃₁ H ρ³ cos θ. Zero on axis, it grows as H and as D³.",
+"cle": "w131",
+"dec": 2,
+"defaut": 0.5,
+"libelle": "Coma W₁₃₁",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.5
+},
+{
+"aide": "Astigmatism at the edge of the field, at f/8: W₂₂₂ H² ρ² cos² θ. It grows as H² and as D².",
+"cle": "w222",
+"dec": 2,
+"defaut": 0.25,
+"libelle": "Astigmatism W₂₂₂",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.25
+},
+{
+"aide": "Field curvature at the edge of the field, at f/8: W₂₂₀ H² ρ², a defocus growing as H².",
+"cle": "w220",
+"dec": 2,
+"defaut": 0.25,
+"libelle": "Field curvature W₂₂₀",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.25
+},
+{
+"aide": "Distortion at the edge of the field, at f/8: W₃₁₁ H³ ρ cos θ, a tilt that moves the image as H³ without blurring it (barrel if W₃₁₁ > 0).",
+"cle": "w311",
+"dec": 2,
+"defaut": 0.5,
+"libelle": "Distortion W₃₁₁",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.5
+},
+{
+"aide": "Height of the point in the field: 0 on axis, 1 at the edge.",
+"cle": "champ",
+"dec": 2,
+"defaut": 0.0,
+"libelle": "Position in the field H",
+"log": false,
+"maxi": 1.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "",
+"valeur": 0.0
+},
+{
+"aide": "Focal ratio. At fixed focal length, stopping down multiplies each coefficient by (8/N) to the power of ρ: spherical drops as N⁻⁴, coma as N⁻³, astigmatism and curvature as N⁻², distortion as N⁻¹. Mirror combinations: the telescope’s f/D.",
+"cle": "ouverture",
+"dec": 1,
+"defaut": 8.0,
+"libelle": "Focal ratio f/D",
+"log": true,
+"maxi": 32.0,
+"mini": 4.0,
+"type": "curseur",
+"unite": "",
+"valeur": 8.0
+},
+{
+"aide": "Moving the observation plane adds W₀₂₀ ρ² to the wavefront: look for the best focus.",
+"cle": "defocus",
+"dec": 2,
+"defaut": 0.0,
+"libelle": "Defocus W₀₂₀",
+"log": false,
+"maxi": 6.0,
+"mini": -6.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.0
+},
+{
+"aide": "Hits of rays spread uniformly over the pupil (geometric spot), over the diffraction spot.",
+"cle": "rayons",
+"defaut": true,
+"libelle": "Overlay the rays",
+"type": "coche"
+},
+{
+"aide": "Diffraction spot over three decades: rings and scattered light become visible.",
+"cle": "log",
+"defaut": false,
+"libelle": "Logarithmic scale",
+"type": "coche"
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"Ouverture et point du champ",
+"f/8,0 ; H = 0,00 ; λ/D = λN = 4,40 µm au foyer (λ = 550 nm)"
+],
+[
+"Sphérique W₀₄₀ ρ⁴ (∝ D⁴)",
+"0,500 λ"
+],
+[
+"Coma W₁₃₁ H ρ³ cos θ (∝ D³ H)",
+"0,000 λ"
+],
+[
+"Astigmatisme W₂₂₂ H² ρ² cos² θ (∝ D² H²)",
+"0,000 λ"
+],
+[
+"Courbure de champ W₂₂₀ H² ρ² (∝ D² H²)",
+"0,000 λ"
+],
+[
+"Distorsion W₃₁₁ H³ ρ cos θ (∝ D H³)",
+"0,000 λ"
+],
+[
+"Défocalisation W₀₂₀ ρ²",
+"0,00 λ ; meilleur foyer (σ minimal) : W₀₂₀ = −0,500 λ"
+],
+[
+"Écart type du front d’onde σ",
+"0,149 λ (basculement ôté) ; 0,037 λ au meilleur foyer"
+],
+[
+"Rapport de Strehl",
+"0,395 (calcul sur la pupille, basculement ôté) ; exp(−(2πσ)²) : 0,416"
+],
+[
+"Tache de diffraction",
+"FFT d’une pupille de 128 cases dans une grille de 512 : 4 cases par λ/D"
+],
+[
+"Tache géométrique (rayon quadratique moyen)",
+"2,00 λ/D, soit 8,8 µm (tache d’Airy : 1,22 λ/D)"
+],
+[
+"Zernike (Wyant et Creath)",
+"0,250 λ (Z₃), 0,000 λ (Z₄), 0,000 λ (Z₆), 0,083 λ (Z₈)"
+],
+[
+"Distorsion de l’image",
+"aucune"
+],
+[
+"Hypothèses",
+"aberrations du 3ᵉ ordre seules, pupille pleine uniformément éclairée, λ = 550 nm ; coefficients réglés à f/8 au bord du champ, diaphragmer garde la focale"
+],
+[
+"Voir aussi",
+"le chromatisme vient du verre : « Lentilles, chromatisme et rapport f/D » ; miroirs tracés exactement : « Foyers et trains de miroirs »"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Combinaison",
+"trois miroirs courbes (primaire, secondaire, tertiaire)"
+],
+[
+"Corrigées par la forme des miroirs",
+"sphérique, coma, astigmatisme, courbure de champ"
+],
+[
+"Restent",
+"aucune des quatre"
+],
+[
+"Distorsion",
+"pas visée par ces formes de miroirs"
+],
+[
+"Coma à 10′ du centre (Schroeder)",
+"nulle (combinaison aplanétique)"
+],
+[
+"Exemple et source",
+"le JWST (STScI, JDox) ; Korsch, Applied Optics 11, 2986 (1972)"
+],
+[
+"Hypothèses",
+"grille : 1 λ au bord du champ pour chaque aberration qui reste (illustration, pas un vrai télescope)"
+],
+[
+"Voir aussi",
+"tracé exact de rayons : « Foyers et trains de miroirs »"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Ouverture et point du champ",
+"f/8,0 ; H = 0,00 ; λ/D = λN = 4,40 µm au foyer (λ = 550 nm)"
+],
+[
+"Sphérique W₀₄₀ ρ⁴ (∝ D⁴)",
+"0,500 λ"
+],
+[
+"Coma W₁₃₁ H ρ³ cos θ (∝ D³ H)",
+"0,000 λ"
+],
+[
+"Astigmatisme W₂₂₂ H² ρ² cos² θ (∝ D² H²)",
+"0,000 λ"
+],
+[
+"Courbure de champ W₂₂₀ H² ρ² (∝ D² H²)",
+"0,000 λ"
+],
+[
+"Distorsion W₃₁₁ H³ ρ cos θ (∝ D H³)",
+"0,000 λ"
+],
+[
+"Défocalisation W₀₂₀ ρ²",
+"0,00 λ ; meilleur foyer (σ minimal) : W₀₂₀ = −0,500 λ"
+],
+[
+"Écart type du front d’onde σ",
+"0,149 λ (basculement ôté) ; 0,037 λ au meilleur foyer"
+],
+[
+"Rapport de Strehl",
+"0,395 (calcul sur la pupille, basculement ôté) ; exp(−(2πσ)²) : 0,416"
+],
+[
+"Tache de diffraction",
+"FFT d’une pupille de 128 cases dans une grille de 512 : 4 cases par λ/D"
+],
+[
+"Tache géométrique (rayon quadratique moyen)",
+"2,00 λ/D, soit 8,8 µm (tache d’Airy : 1,22 λ/D)"
+],
+[
+"Zernike (Wyant et Creath)",
+"0,250 λ (Z₃), 0,000 λ (Z₄), 0,000 λ (Z₆), 0,083 λ (Z₈)"
+],
+[
+"Distorsion de l’image",
+"aucune"
+],
+[
+"Hypothèses",
+"aberrations du 3ᵉ ordre seules, pupille pleine uniformément éclairée, λ = 550 nm ; coefficients réglés à f/8 au bord du champ, diaphragmer garde la focale"
+],
+[
+"Voir aussi",
+"le chromatisme vient du verre : « Lentilles, chromatisme et rapport f/D » ; miroirs tracés exactement : « Foyers et trains de miroirs »"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Image d’un point : le front d’onde, la tache par FFT et par rayons, le meilleur foyer. Le champ : une grille de points vue à travers l’instrument. Combinaisons de miroirs : ce que corrigent Newton, Cassegrain, Ritchey-Chrétien et l’anastigmat à trois miroirs.",
+"cle": "montage",
+"defaut": "point",
+"options": [
+[
+"image d’un point",
+"point"
+],
+[
+"le champ : grille, courbure, distorsion",
+"champ"
+],
+[
+"combinaisons de miroirs",
+"telescopes"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Paraboloïde seul (Newton), Cassegrain classique (paraboloïde + hyperboloïde), Ritchey-Chrétien (deux hyperboloïdes) ou anastigmat à trois miroirs (comme le JWST).",
+"cle": "telescope",
+"defaut": "rc",
+"options": [
+[
+"Newton (paraboloïde)",
+"newton"
+],
+[
+"Cassegrain classique",
+"cassegrain"
+],
+[
+"Ritchey-Chrétien",
+"rc"
+],
+[
+"anastigmat à trois miroirs",
+"tma"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Aberration sphérique, en longueurs d’onde au bord de la pupille, pour l’objectif ouvert à f/8 : W₀₄₀ ρ⁴. Elle ne dépend pas du champ ; elle croît comme D⁴.",
+"cle": "w040",
+"dec": 2,
+"defaut": 0.5,
+"libelle": "Sphérique W₀₄₀",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.5
+},
+{
+"aide": "Coma au bord du champ (H = 1), à f/8 : W₁₃₁ H ρ³ cos θ. Nulle sur l’axe, elle croît comme H et comme D³.",
+"cle": "w131",
+"dec": 2,
+"defaut": 0.5,
+"libelle": "Coma W₁₃₁",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.5
+},
+{
+"aide": "Astigmatisme au bord du champ, à f/8 : W₂₂₂ H² ρ² cos² θ. Il croît comme H² et comme D².",
+"cle": "w222",
+"dec": 2,
+"defaut": 0.25,
+"libelle": "Astigmatisme W₂₂₂",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.25
+},
+{
+"aide": "Courbure de champ au bord du champ, à f/8 : W₂₂₀ H² ρ², une défocalisation qui croît comme H².",
+"cle": "w220",
+"dec": 2,
+"defaut": 0.25,
+"libelle": "Courbure de champ W₂₂₀",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.25
+},
+{
+"aide": "Distorsion au bord du champ, à f/8 : W₃₁₁ H³ ρ cos θ, un basculement qui déplace l’image comme H³ sans la rendre floue (barillet si W₃₁₁ > 0).",
+"cle": "w311",
+"dec": 2,
+"defaut": 0.5,
+"libelle": "Distorsion W₃₁₁",
+"log": false,
+"maxi": 2.0,
+"mini": -2.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.5
+},
+{
+"aide": "Hauteur du point dans le champ : 0 sur l’axe, 1 au bord.",
+"cle": "champ",
+"dec": 2,
+"defaut": 0.0,
+"libelle": "Position dans le champ H",
+"log": false,
+"maxi": 1.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "",
+"valeur": 0.0
+},
+{
+"aide": "Rapport f/D. À focale fixe, diaphragmer multiplie chaque coefficient par (8/N) à la puissance de ρ : la sphérique baisse comme N⁻⁴, la coma comme N⁻³, l’astigmatisme et la courbure comme N⁻², la distorsion comme N⁻¹. Combinaisons de miroirs : le f/D du télescope.",
+"cle": "ouverture",
+"dec": 1,
+"defaut": 8.0,
+"libelle": "Ouverture f/D",
+"log": true,
+"maxi": 32.0,
+"mini": 4.0,
+"type": "curseur",
+"unite": "",
+"valeur": 8.0
+},
+{
+"aide": "Déplacer le plan d’observation ajoute W₀₂₀ ρ² au front d’onde : cherchez le meilleur foyer.",
+"cle": "defocus",
+"dec": 2,
+"defaut": 0.0,
+"libelle": "Défocalisation W₀₂₀",
+"log": false,
+"maxi": 6.0,
+"mini": -6.0,
+"type": "curseur",
+"unite": "λ",
+"valeur": 0.0
+},
+{
+"aide": "Points d’impact de rayons répartis uniformément sur la pupille (tache géométrique), sur la tache de diffraction.",
+"cle": "rayons",
+"defaut": true,
+"libelle": "Superposer les rayons",
+"type": "coche"
+},
+{
+"aide": "Tache de diffraction sur trois décades : les anneaux et la lumière diffusée deviennent visibles.",
+"cle": "log",
+"defaut": false,
+"libelle": "Échelle logarithmique",
+"type": "coche"
+}
+]
+},
+"lecture_au_depart": false
+},
 "adaptiveoptics": {
 "animee": true,
 "changements": [

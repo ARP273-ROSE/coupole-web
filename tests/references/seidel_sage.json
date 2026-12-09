@@ -1,0 +1,445 @@
+{
+ "sage": "10.10",
+ "formes": {
+  "spherique": true,
+  "coma_x": true,
+  "coma_y": true,
+  "astig": true,
+  "distorsion": true
+ },
+ "variances": {
+  "defocus": "1/12",
+  "spherique": "4/45",
+  "spherique_defocus": "1/180",
+  "astig": "1/16",
+  "astig_defocus": "1/24",
+  "coma": "1/8",
+  "coma_tilt": "1/72",
+  "courbure": "1/12",
+  "distorsion": "1/4",
+  "spherique_moindre_diffusion": "19/720"
+ },
+ "variances_num": {
+  "defocus": 0.08333333333333333,
+  "spherique": 0.08888888888888889,
+  "spherique_defocus": 0.005555555555555556,
+  "astig": 0.0625,
+  "astig_defocus": 0.041666666666666664,
+  "coma": 0.125,
+  "coma_tilt": 0.013888888888888888,
+  "courbure": 0.08333333333333333,
+  "distorsion": 0.25,
+  "spherique_moindre_diffusion": 0.02638888888888889
+ },
+ "tableau_vi": {
+  "defocus": [
+   0.28867513459481287,
+   0.289,
+   true
+  ],
+  "spherique": [
+   0.2981423969999719,
+   0.298,
+   true
+  ],
+  "spherique_defocus": [
+   0.07453559924999298,
+   0.075,
+   true
+  ],
+  "astig": [
+   0.25,
+   0.25,
+   true
+  ],
+  "astig_defocus": [
+   0.2041241452319315,
+   0.204,
+   true
+  ],
+  "coma": [
+   0.3535533905932738,
+   0.354,
+   true
+  ],
+  "coma_tilt": [
+   0.11785113019775792,
+   0.118,
+   true
+  ]
+ },
+ "formule_generale_exacte": true,
+ "formule_avec_basculement_exacte": true,
+ "variance_generale": "4/45*a^2 + 1/72*c^2 + 1/6*a*d + 1/12*d^2 + 1/6*a*k + 1/6*d*k + 1/12*k^2 + 1/12*a*s + 1/12*d*s + 1/12*k*s + 1/16*s^2",
+ "zernike_exact": true,
+ "tableau_v": {
+  "w040": true,
+  "w131": true,
+  "w222": true,
+  "w020": true
+ },
+ "meilleur_foyer": "-a - k - 1/2*s",
+ "meilleur_foyer_exact": true,
+ "meilleur_foyer_spherique": "-a",
+ "taches": {
+  "spherique_paraxial": {
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 4.0,
+   "largeur_x": 16,
+   "largeur_y": 16,
+   "rayon_max": 8.000000000000002
+  },
+  "spherique_moindre_diffusion": {
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 1.4142135623730951,
+   "largeur_x": 4,
+   "largeur_y": 4,
+   "rayon_max": 2.000000000000002
+  },
+  "spherique_meilleur_foyer": {
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 1.632993161855452,
+   "largeur_x": 8,
+   "largeur_y": 8,
+   "rayon_max": 4.000000000000003
+  },
+  "coma": {
+   "cx": -2.0,
+   "cy": 0.0,
+   "rms": 1.632993161855452,
+   "largeur_x": 6,
+   "largeur_y": 4,
+   "rayon_max": 6.0
+  },
+  "astig_sagittal": {
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 2.0,
+   "largeur_x": 8,
+   "largeur_y": 0,
+   "rayon_max": 4.0
+  },
+  "astig_tangentiel": {
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 2.0,
+   "largeur_x": 0,
+   "largeur_y": 8,
+   "rayon_max": 4.0
+  },
+  "astig_median": {
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 1.4142135623730951,
+   "largeur_x": 4,
+   "largeur_y": 4,
+   "rayon_max": 2.0
+  },
+  "courbure": {
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 2.8284271247461903,
+   "largeur_x": 8,
+   "largeur_y": 8,
+   "rayon_max": 4.0
+  },
+  "distorsion": {
+   "cx": -2.0,
+   "cy": 0.0,
+   "rms": 0.0,
+   "largeur_x": 0,
+   "largeur_y": 0,
+   "rayon_max": 2.0
+  }
+ },
+ "taches_publiees": {
+  "spherique_paraxial": [
+   "rayon_max",
+   8,
+   true
+  ],
+  "spherique_moindre_diffusion": [
+   "rayon_max",
+   2,
+   true
+  ],
+  "spherique_meilleur_foyer": [
+   "rayon_max",
+   4,
+   true
+  ],
+  "coma": [
+   "largeur_x",
+   6,
+   true
+  ],
+  "astig_sagittal": [
+   "largeur_x",
+   8,
+   true
+  ],
+  "astig_tangentiel": [
+   "largeur_y",
+   8,
+   true
+  ],
+  "astig_median": [
+   "largeur_x",
+   4,
+   true
+  ],
+  "courbure": [
+   "largeur_x",
+   8,
+   true
+  ],
+  "distorsion": [
+   "rayon_max",
+   2,
+   true
+  ]
+ },
+ "coma_largeur_y": 4.0,
+ "cas": [
+  {
+   "co": [
+    0.5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d": 0,
+   "variance": 0.022222222222222223,
+   "variance_avec_basculement": 0.022222222222222223,
+   "meilleur_foyer": -0.5,
+   "marechal": 0.4159051003159293,
+   "strehl_axe": 0.3947413208873546,
+   "strehl": 0.3947413208873546,
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 2.0
+  },
+  {
+   "co": [
+    0.5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d": -0.5,
+   "variance": 0.001388888888888891,
+   "variance_avec_basculement": 0.001388888888888891,
+   "meilleur_foyer": -0.5,
+   "marechal": 0.9466449891318054,
+   "strehl_axe": 0.9464415832819619,
+   "strehl": 0.9464415832819619,
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 0.816496580927726
+  },
+  {
+   "co": [
+    0.5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "d": -0.75,
+   "variance": 0.006597222222222223,
+   "variance_avec_basculement": 0.006597222222222223,
+   "meilleur_foyer": -0.5,
+   "marechal": 0.7707063138164847,
+   "strehl_axe": 0.7702120376985859,
+   "strehl": 0.7702120376985859,
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 0.7071067811865476
+  },
+  {
+   "co": [
+    0,
+    0.5,
+    0,
+    0,
+    0
+   ],
+   "d": 0,
+   "variance": 0.003472222222222222,
+   "variance_avec_basculement": 0.03125,
+   "meilleur_foyer": 0.0,
+   "marechal": 0.8719023555668897,
+   "strehl_axe": null,
+   "strehl": 0.8712304286588365,
+   "cx": -1.0,
+   "cy": 0.0,
+   "rms": 0.816496580927726
+  },
+  {
+   "co": [
+    0,
+    0,
+    0.5,
+    0,
+    0
+   ],
+   "d": -0.25,
+   "variance": 0.010416666666666666,
+   "variance_avec_basculement": 0.010416666666666666,
+   "meilleur_foyer": -0.25,
+   "marechal": 0.6628321311472736,
+   "strehl_axe": 0.660163436617912,
+   "strehl": 0.660163436617912,
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 0.7071067811865476
+  },
+  {
+   "co": [
+    0,
+    0,
+    0,
+    0.4,
+    0
+   ],
+   "d": -0.4,
+   "variance": 0.0,
+   "variance_avec_basculement": 0.0,
+   "meilleur_foyer": -0.4,
+   "marechal": 1.0,
+   "strehl_axe": 1.0,
+   "strehl": 1.0,
+   "cx": 0.0,
+   "cy": 0.0,
+   "rms": 0.0
+  },
+  {
+   "co": [
+    0,
+    0,
+    0,
+    0,
+    0.7
+   ],
+   "d": 0,
+   "variance": 0.0,
+   "variance_avec_basculement": 0.12249999999999998,
+   "meilleur_foyer": 0.0,
+   "marechal": 1.0,
+   "strehl_axe": null,
+   "strehl": 1.0,
+   "cx": -1.4,
+   "cy": 0.0,
+   "rms": 0.0
+  },
+  {
+   "co": [
+    0.3,
+    0.4,
+    -0.25,
+    0.2,
+    0.6
+   ],
+   "d": -0.1,
+   "variance": 0.011628472222222224,
+   "variance_avec_basculement": 0.19940624999999998,
+   "meilleur_foyer": -0.375,
+   "marechal": 0.6318686855263878,
+   "strehl_axe": null,
+   "strehl": 0.6349345524158324,
+   "cx": -2.0,
+   "cy": 0.0,
+   "rms": 1.3552367566837416
+  },
+  {
+   "co": [
+    -0.2,
+    -0.3,
+    0.3,
+    -0.15,
+    -0.4
+   ],
+   "d": 0.35,
+   "variance": 0.007097222222222222,
+   "variance_avec_basculement": 0.09709722222222222,
+   "meilleur_foyer": 0.2,
+   "marechal": 0.755642345490305,
+   "strehl_axe": null,
+   "strehl": 0.7557252098526224,
+   "cx": 1.4,
+   "cy": 0.0,
+   "rms": 0.7393691004272944
+  },
+  {
+   "co": [
+    1,
+    0.7,
+    0.5,
+    0.25,
+    0.3
+   ],
+   "d": -1.2,
+   "variance": 0.030277777777777796,
+   "variance_avec_basculement": 0.17722222222222223,
+   "meilleur_foyer": -1.5,
+   "marechal": 0.3026074810861261,
+   "strehl_axe": null,
+   "strehl": 0.39284750100030863,
+   "cx": -2.0,
+   "cy": 0.0,
+   "rms": 2.606402373643282
+  },
+  {
+   "co": [
+    0.12,
+    0.08,
+    0.1,
+    0.05,
+    0
+   ],
+   "d": -0.1,
+   "variance": 0.0017855555555555559,
+   "variance_avec_basculement": 0.002496666666666667,
+   "meilleur_foyer": -0.21999999999999997,
+   "marechal": 0.9319362127650206,
+   "strehl_axe": null,
+   "strehl": 0.9321186640274721,
+   "cx": -0.16,
+   "cy": 0.0,
+   "rms": 0.5171717960858525
+  }
+ ],
+ "strehl_spherique": [
+  [
+   0.1,
+   0.997808815129579,
+   0.9978091579828703
+  ],
+  [
+   0.25,
+   0.9863724984517125,
+   0.9863857399565921
+  ],
+  [
+   0.5,
+   0.9464415832819619,
+   0.9466449891318054
+  ],
+  [
+   0.75,
+   0.8829750192205341,
+   0.8839364968975114
+  ],
+  [
+   1,
+   0.8003047962226442,
+   0.8030610486200367
+  ]
+ ],
+ "marechal_lambda_14": 0.817568573328328
+}

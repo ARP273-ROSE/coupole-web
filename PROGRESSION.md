@@ -1067,3 +1067,14 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
 - Reste proposé : aberrations de Seidel / anastigmat (partiellement couvert par telescopefoci). Test de durée
   `test_animations_sans_gel_ni_exception` instable sur machine chargée (anciennes animations : aperturesynthesis,
   occultation, spectrum010, resolution, meteoroidtrails).
+
+## 09/12/2026 — « Les aberrations optiques (Seidel) » (`aberrations`), 127 animations, non publié
+- Jumelle de la nouvelle animation de Coupole : `src/calc/seidel.ts` (front d'onde, rayons, Zernike, variances,
+  meilleur foyer, tache par `intensite_focale` de `pupille.ts`, Strehl au centre de la tache recentrée, champ,
+  combinaisons de miroirs) et `src/anim/animations/seidel.ts` (trois montages, comme au bureau) ; « Ce qu'il faut
+  voir » FR/EN dans `src/i18n/a_voir_suite.ts` ; textes et catalogue réexportés.
+- Tests : `tests/unit/seidel.test.ts` (7) contre les références du bureau (`outils/references_seidel.py`) et SageMath,
+  durée comprise (FFT + Strehl + taches < 100 ms) ; `references_animations.py /src aberrations` ; comptes 127 ;
+  `recherche_cas.json` régénéré.
+- `importer_contenu.py` : `aberrations` (Télescopes) ; fiches réimportées.
+- Vitest 1 578 réussis, tsc sans erreur, `npm run build` (morceau seidel 17 Ko).

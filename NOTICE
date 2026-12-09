@@ -548,3 +548,19 @@ citées (vérifiées par SageMath : outils/verif_anim/simulation_num_verif.sage 
     Courant, Friedrichs et Lewy, Math. Ann. 100, 32 (1928).
 Hypothèses (affichées) / assumptions (shown): unités réduites, pas fixe, double précision, boîte périodique.
 Détail : NOTICE de Coupole.
+
+Les aberrations optiques (Seidel) / Optical Aberrations (Seidel) (src/calc/seidel.ts, src/anim/animations/seidel.ts)
+----------------------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres / twin of Coupole's own animation. Formules
+citées (vérifiées par SageMath : outils/verif_anim/seidel_verif.sage de Coupole) / quoted formulas:
+  - J. C. Wyant et K. Creath, « Basic Wavefront Aberration Theory for Optical Metrology », Applied Optics and Optical
+    Engineering XI, Academic Press (1992) : développement de Seidel, rayons ε = −(R/h) ∇W, taches géométriques,
+    surfaces focales et de Petzval, polynômes de Zernike, écarts types (tableau VI), Strehl ≈ exp(−(2πσ)²) ;
+    Welford (« Aberrations of Optical Systems », 1986) et Born et Wolf (« Principles of Optics », chap. 5 et 9) en
+    références générales ;
+  - combinaisons de miroirs : Schroeder, « Astronomical Optics », 2ᵉ éd. (2000) (coma 3θ/(16 N²) du paraboloïde,
+    Cassegrain classique, Ritchey-Chrétien aplanétique) ; Korsch, Applied Optics 11, 2986 (1972) (anastigmat à trois
+    miroirs) ; STScI, JDox, « JWST Telescope » (« 3-mirror anastigmat design »).
+Hypothèses (affichées) / assumptions (shown): troisième ordre seul, pupille pleine, λ = 550 nm, coefficients donnés à
+f/8 au bord du champ et multipliés par (8/N)^l en diaphragmant ; FFT seulement si |∇W| ≤ 30 λ ; distorsion agrandie
+sur la grille ; grille des combinaisons : 1 λ par aberration qui reste (illustration). Détail : NOTICE de Coupole.

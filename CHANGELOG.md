@@ -13,6 +13,13 @@
   l’ergosphère). Les observateurs immobiles de Cygnus X-1 se reprennent immobiles. Les textes de la page ne sont plus
   chargés sur l’accueil (première page 134 Ko).
 
+- **Les aberrations optiques (Seidel)** (Télescopes), 127 animations, jumelle de la nouvelle animation `aberrations`
+  de Coupole (mêmes valeurs ; cours « Ondes et instruments », séance 6, transparents II.38-II.45) : sphérique, coma,
+  astigmatisme, courbure de champ et distorsion (W₀₄₀ ρ⁴ … W₃₁₁ H³ ρ cos θ) en λ, avec leurs lois en ouverture et en
+  champ ; image d'un point (front d'onde, tache de diffraction par FFT, rayons), rapport de Strehl selon la
+  défocalisation et meilleur foyer ; grille vue à travers l'instrument, surfaces focales, distorsion ; ce que
+  corrigent le Cassegrain, le Ritchey-Chrétien et l'anastigmat à trois miroirs du JWST.
+
 ## 0.14.0 — 2026-12-09 — Dix animations des cours d’optique et d’instruments (126 animations), Gaia DR4
 
 - **Télescopes X : l'incidence rasante** (Télescopes) et **Simulation numérique : pas de temps et stabilité**
@@ -669,6 +676,12 @@ Première version de Coupole Web, la version navigateur des animations d’astro
   (impulse to the circular orbit, counted) and **Hover here** (engines exactly cancelling gravity; impossible below the
   horizon or in the ergosphere). Cygnus X-1's static observers start hovering. The page's texts are no longer loaded
   on the home page (first page 134 KB).
+
+- **Optical Aberrations (Seidel)** (Telescopes), 127 animations, twin of Coupole’s new `aberrations` animation (same
+  values; “Waves and instruments” course, session 6, slides II.38-II.45): spherical, coma, astigmatism, field curvature
+  and distortion (W₀₄₀ ρ⁴ … W₃₁₁ H³ ρ cos θ) in λ, with their laws in aperture and field; image of a point (wavefront,
+  diffraction spot by FFT, rays), Strehl ratio versus defocus and best focus; grid seen through the instrument, focal
+  surfaces, distortion; what the Cassegrain, the Ritchey-Chrétien and JWST’s three-mirror anastigmat correct.
 
 ## 0.14.0 — 2026-12-09 — Ten animations from the optics and instruments lectures (126 animations), Gaia DR4
 
