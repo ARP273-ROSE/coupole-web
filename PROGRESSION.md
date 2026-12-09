@@ -999,3 +999,11 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
 - « Ce qu'il faut voir » FR/EN, comptes 118, fiche `telescopes_resolution` réimportée, NOTICE, CHANGELOG, README.
 - Vérifié : vitest 1 446/1 446, tsc, `npm run build`.
 - **Reste** : foyers et trains de miroirs (P16).
+
+## 09/12/2026 — « Foyers et trains de miroirs » (`telescopefoci`, 119 animations, non publié)
+- Jumelle de l'animation de Coupole : `src/calc/trains_miroirs.ts`, `src/anim/animations/foyers.ts` ; textes exportés
+  de Coupole, `animations.json` régénérées pour `telescopefoci`, `outils/references_foyers.py` →
+  `tests/references/foyers_reference.json` + `foyers_sage.json`, `tests/unit/foyers.test.ts` (10 tests ; éventails ×3
+  et courbes de rotation bien sous 100 ms).
+- « Ce qu'il faut voir » FR/EN, comptes 119, fiche `telescopes_telescopes` réimportée, `recherche_cas.json`, NOTICE,
+  CHANGELOG, README.

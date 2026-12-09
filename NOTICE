@@ -428,3 +428,21 @@ valeurs publiées (vérifiées par SageMath : outils/verif_anim/seeing_verif.sag
   - tavelures ≈ (D/r₀)² : A. Labeyrie, A&A 6, 85 (1970) ; J₀ : Numerical Recipes ; Γ : approximation de Lanczos.
 Choix du modèle, non mesurés / modelling choices: une couche figée (Taylor), vent de 10 m·s⁻¹ par défaut, échelle
 externe infinie ; r₀ = 12 cm à 500 nm par défaut (valeur du cours « Ondes et instruments »).
+
+Foyers et trains de miroirs / Telescope Foci and Mirror Trains (src/calc/trains_miroirs.ts, src/anim/animations/foyers.ts)
+-------------------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres / twin of Coupole's own animation. Valeurs
+publiées (vérifiées par SageMath : outils/verif_anim/foyers_verif.sage de Coupole) / published values:
+  - Merkle, Delabre et Enard, « Design of telescope optics », VLT Report 58, ESO (1989) : prescription de M1 et M2,
+    distances, M3, conversion au Cassegrain, rendements des revêtements (§ 13) ;
+  - ESO, « Requirements for VLT UT Instruments », VLT-SPE-ESO-10000-2723 (2005) : focales, f/D, échelles, champs,
+    obstruction, réflectivité ;
+  - Avila, Delabre, Enard et Merkle, VLT Report 61, ESO (1990) : train coudé M4–M8, F/49,9, 399 m ;
+  - Avila et Wirenstrand, VLT Report 63, ESO (1991) : formules de rotation de champ ;
+  - Boccas et al., Gemini Newsletter 29 (2004) : réflectivités à 10 µm ;
+  - D. J. Schroeder, « Astronomical Optics », 2ᵉ éd. (2000) : coniques du Cassegrain et du Ritchey-Chrétien, coma ;
+  - ω de la Terre : IERS Conventions (2010).
+Déduit / deduced: réflectivité visible de l'argent protégé 0,939 = √(0,75/0,85) ; 0,90 « aluminium neuf » est une
+borne inférieure. Choix de dessin ou de modèle / drawing or modelling choices: trou de M1 schématique, diagonale du
+Newton à 5 m du foyer, foyer primaire traité comme le Cassegrain pour la rotation, latitude −24,62° (Paranal
+arrondi), focale du coudé publiée (non recalculée), rayons dans le plan méridien. Détail : NOTICE de Coupole.

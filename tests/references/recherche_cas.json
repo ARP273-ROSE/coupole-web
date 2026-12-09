@@ -1886,8 +1886,8 @@
   ]
  },
  "reel": {
-  "documents": 848,
-  "vocabulaire": 5928,
+  "documents": 849,
+  "vocabulaire": 5946,
   "requetes": [
    [
     "seasons",
@@ -6105,6 +6105,16 @@
       ]
      },
      {
+      "g": "animation",
+      "id": "telescopefoci",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "miroir",
+       "miroirs"
+      ]
+     },
+     {
       "g": "fiche",
       "id": "telescopes_aberration_spherical",
       "n": 1,
@@ -6138,15 +6148,6 @@
       "score": 10,
       "mots": [
        "miroir"
-      ]
-     },
-     {
-      "g": "fiche",
-      "id": "telescopes_telescopes",
-      "n": 1,
-      "score": 10,
-      "mots": [
-       "miroirs"
       ]
      }
     ]
@@ -6187,6 +6188,15 @@
       ]
      },
      {
+      "g": "animation",
+      "id": "telescopefoci",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "mirror"
+      ]
+     },
+     {
       "g": "fiche",
       "id": "telescopes_aberration_spherical",
       "n": 1,
@@ -6216,15 +6226,6 @@
      {
       "g": "question",
       "id": "ca_telescopes_sphericalaberration",
-      "n": 1,
-      "score": 10,
-      "mots": [
-       "mirror"
-      ]
-     },
-     {
-      "g": "fiche",
-      "id": "telescopes_telescopes",
       "n": 1,
       "score": 10,
       "mots": [
@@ -6395,6 +6396,338 @@
     ]
    ],
    [
+    "foyer nasmyth",
+    [
+     {
+      "g": "animation",
+      "id": "telescopefoci",
+      "n": 2,
+      "score": 41,
+      "mots": [
+       "foyer",
+       "foyers",
+       "nasmyth"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "renaissance_ellipse",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "foyer",
+       "foyers"
+      ]
+     }
+    ]
+   ],
+   [
+    "nasmyth focus",
+    [
+     {
+      "g": "animation",
+      "id": "telescopefoci",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "focus",
+       "nasmyth"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "renaissance_ellipse",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "focus"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_aberration_chromatic",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "focus"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_aberration_spherical",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "focuses"
+      ]
+     }
+    ]
+   ],
+   [
+    "ritchey-chrétien",
+    [
+     {
+      "g": "fiche",
+      "id": "telescopes_telescopes",
+      "n": 2,
+      "score": 40,
+      "mots": [
+       "chretien",
+       "ritchey"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "telescopefoci",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "chretien",
+       "ritchey"
+      ]
+     }
+    ]
+   ],
+   [
+    "coudé",
+    [
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_turnoffpoints",
+      "n": 1,
+      "score": 37,
+      "mots": [
+       "coude"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_galaxies_protogalacticcloud",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "cloud"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_ismstarform_molecularclouds",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "cloud",
+       "clouds"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_hydrogenclouds",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "clouds"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "hydrogenelectronclouds",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "clouds"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_binaryvariablestars_ccdcounts",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "coups"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_binaryvariablestars_magnitudevstime",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "cours"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_ismstarform_starformmolcloud",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "cloud",
+       "coupe"
+      ]
+     }
+    ]
+   ],
+   [
+    "rotation de champ",
+    [
+     {
+      "g": "fiche",
+      "id": "stellarevolution_pulsars",
+      "n": 2,
+      "score": 40,
+      "mots": [
+       "champ",
+       "rotation"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "champ",
+       "rotation"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "telescopefoci",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "champ",
+       "rotation"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_intro_earthrotations",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "rotations"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_jupiterrotation",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "rotation"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_lunarcycles_syncrot",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "rotation"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_milkyway_rotationcurves",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "rotation"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_sunsolarenergy_spotrotation",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "rotation"
+      ]
+     }
+    ]
+   ],
+   [
+    "field rotation",
+    [
+     {
+      "g": "fiche",
+      "id": "stellarevolution_pulsars",
+      "n": 2,
+      "score": 40,
+      "mots": [
+       "field",
+       "rotation"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "field",
+       "rotation"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "telescopefoci",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "field",
+       "rotation"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_intro_earthrotations",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "rotations"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_jupiterrotation",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "rotation"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_magneticfields",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "fields"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_lunarcycles_syncrot",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "rotation"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_milkyway_rotationcurves",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "rotation"
+      ]
+     }
+    ]
+   ],
+   [
     "telescope",
     [
      {
@@ -6464,11 +6797,13 @@
       ]
      },
      {
-      "g": "module",
-      "id": "telescopes",
+      "g": "animation",
+      "id": "telescopefoci",
       "n": 1,
-      "score": 32,
+      "score": 37,
       "mots": [
+       "telescope",
+       "telescopefoci",
        "telescopes"
       ]
      }
@@ -6544,11 +6879,13 @@
       ]
      },
      {
-      "g": "module",
-      "id": "telescopes",
+      "g": "animation",
+      "id": "telescopefoci",
       "n": 1,
-      "score": 32,
+      "score": 37,
       "mots": [
+       "telescope",
+       "telescopefoci",
        "telescopes"
       ]
      }

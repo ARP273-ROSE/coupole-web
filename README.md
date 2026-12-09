@@ -18,7 +18,7 @@
 <p align="center"><img src="docs/captures/telephone.webp" alt="Un module sur téléphone, barre de navigation en bas" width="260" /></p>
 
 **22 modules d’astronomie** comme dans ClassAction : **517 questions** à discuter en groupe (variantes, figures,
-réponse qui clignote, indice, explication, ressources liées ★), **118 animations**, **112 fiches**, **14 tables** et des
+réponse qui clignote, indice, explication, ressources liées ★), **119 animations**, **112 fiches**, **14 tables** et des
 images libres (crédit et licence affichés), une **bibliothèque** qui montre tout le contenu d’un type rangé par module
 (la présentation d’origine de ClassAction), une **recherche bilingue** (en français ou en anglais, accents, pluriels et
 petites fautes tolérés, mots trouvés surlignés), des **favoris** (étoile sur tout : module, animation, question, fiche,
@@ -130,7 +130,7 @@ ClassAction (Apache 2.0), fiches, tables et schémas écrits pour Coupole, photo
 *Screenshots: see above (home, a question, the Antikythera Mechanism, Orion in 3D, Gravity and Orbits, a module on a phone).*
 
 **22 astronomy modules** as in ClassAction: **517 questions** to discuss in groups (variants, figures, flashing
-answer, hint, explanation, related resources ★), **118 animations**, **112 outlines**, **14 tables** and free images
+answer, hint, explanation, related resources ★), **119 animations**, **112 outlines**, **14 tables** and free images
 (credit and licence shown), a **library** showing all the content of a type grouped by module (ClassAction’s original
 presentation), a **bilingual search** (in English or in French, accents, plurals and small typos tolerated, matches
 highlighted), **favourites** (a star on everything: module, animation, question, outline, table, image; collections

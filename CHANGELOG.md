@@ -4,6 +4,14 @@
 
 ## Non publié
 
+- **Foyers et trains de miroirs** (Télescopes, 119 animations), jumelle de la nouvelle animation `telescopefoci` de
+  Coupole (mêmes valeurs au caractère près ; cours « Ondes et instruments », thèmes II.36-II.43). Un télescope du VLT
+  à l'échelle et ses foyers primaire, Cassegrain, Nasmyth et coudé (VLT Reports 58 et 61), focales recalculées
+  comparées à celles de l'ESO, transmission Rⁿ selon le nombre de miroirs et le revêtement ; Newton, Cassegrain et
+  Ritchey-Chrétien comparés par tracé exact de rayons (éventail, meilleur plan, coma) ; rotation de champ d'une
+  monture alt-azimutale aux foyers Cassegrain, Nasmyth et coudé (VLT Report 63).
+- Tests : `tests/unit/foyers.test.ts` (noyau identique à celui de Coupole et à SageMath, durées),
+  `outils/references_foyers.py` → `tests/references/foyers_reference.json` + `foyers_sage.json`.
 - **Seeing contre diffraction** (Télescopes, 118 animations), jumelle de la nouvelle animation `seeing` de Coupole
   (mêmes valeurs au caractère près ; cours « Ondes et instruments », transparents II.43-II.49). Un écran de phase de
   Kolmogorov (FFT de 512 × 512 écrite ici et 5 × 8 sous-harmoniques, méthode de McGlamery 1976 et Lane et al. 1992)
@@ -605,6 +613,14 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## Unreleased
 
+- **Telescope Foci and Mirror Trains** (Telescopes, 119 animations), twin of Coupole's new `telescopefoci` animation
+  (same values to the character; “Waves and instruments” course, themes II.36-II.43). A VLT unit telescope to scale
+  and its prime, Cassegrain, Nasmyth and coudé foci (VLT Reports 58 and 61), recomputed focal lengths compared with
+  ESO's, transmission Rⁿ by number of mirrors and coating; Newtonian, Cassegrain and Ritchey-Chrétien compared by
+  exact ray tracing (ray fan, best plane, coma); field rotation of an alt-azimuth mount at the Cassegrain, Nasmyth and
+  coudé foci (VLT Report 63).
+- Tests: `tests/unit/foyers.test.ts` (kernel identical to Coupole's and to SageMath, timings),
+  `outils/references_foyers.py` → `tests/references/foyers_reference.json` + `foyers_sage.json`.
 - **Seeing versus Diffraction** (Telescopes, 118 animations), twin of Coupole's new `seeing` animation (same values
   to the character; “Waves and instruments” course, slides II.43-II.49). A Kolmogorov phase screen (512 × 512 FFT
   written here and 5 × 8 subharmonics, the method of McGlamery 1976 and Lane et al. 1992) is blown across the

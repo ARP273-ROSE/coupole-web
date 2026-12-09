@@ -48719,6 +48719,620 @@ false
 },
 "lecture_au_depart": false
 },
+"telescopefoci": {
+"animee": false,
+"changements": [
+[
+"montage",
+"rotation"
+],
+[
+"foyer",
+"coude"
+],
+[
+"revetement",
+"ag_10um"
+],
+[
+"combinaison",
+"rc"
+],
+[
+"champ",
+14.8
+],
+[
+"latitude",
+37.29
+],
+[
+"declinaison",
+48.1
+],
+[
+"horaire",
+1.28
+],
+[
+"pose",
+78.0
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"Focus",
+"Nasmyth: the flat tertiary, at 45°, sends the beam along the elevation axis to a fixed platform: a heavy, stable instrument, but the field rotates."
+],
+[
+"Mirrors used",
+"3 (M1, M2, M3)"
+],
+[
+"Equivalent focal length",
+"120.01 m computed (published: 120 m)"
+],
+[
+"Focal ratio f/D",
+"f/15.00 (published: f/15)"
+],
+[
+"Plate scale",
+"582 µm per arcsecond, i.e. 1.72″ per mm (published: 582 µm)"
+],
+[
+"Total field (published)",
+"30′, i.e. 1 047 mm at the focus"
+],
+[
+"Mirror transmission Rⁿ",
+"61.4 % (R = 0.850, n = 3)"
+],
+[
+"Coating",
+"aluminium, visible: 0.85, the mean that gives back the efficiencies of VLT Report 58 (72 % at Cassegrain, 61 % at Nasmyth); it is also the reflectivity of M1 and M3 after 18 months (ESO, 2005)"
+],
+[
+"Central obstruction",
+"1.9 % of the area (a 1.116 m M2 in front of an 8 m beam)"
+],
+[
+"Field rotation (alt-azimuth mount)",
+"parallactic angle and altitude: a derotator on the platform"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Position (azimuth from south towards west)",
+"altitude 72.3°, azimuth 133.7°"
+],
+[
+"Parallactic angle p",
+"120.6°"
+],
+[
+"Field rotation rate",
+"d(−p − a + A)/dt, with dA/dt = ω (sin φ + tan a cos A cos φ)"
+],
+[
+"Rate right now",
+"19.05″ per second, i.e. 19.05° per hour"
+],
+[
+"Rotation during the exposure",
+"24.41° in 78 min"
+],
+[
+"Without derotator: arc of a star at the edge of the field",
+"25.6″ (edge of the published field, 1.0′ from the centre)"
+],
+[
+"Earth’s rotation",
+"ω = 15.0411″ per second (IERS)"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Focus",
+"Nasmyth: the flat tertiary, at 45°, sends the beam along the elevation axis to a fixed platform: a heavy, stable instrument, but the field rotates."
+],
+[
+"Mirrors used",
+"3 (M1, M2, M3)"
+],
+[
+"Equivalent focal length",
+"120.01 m computed (published: 120 m)"
+],
+[
+"Focal ratio f/D",
+"f/15.00 (published: f/15)"
+],
+[
+"Plate scale",
+"582 µm per arcsecond, i.e. 1.72″ per mm (published: 582 µm)"
+],
+[
+"Total field (published)",
+"30′, i.e. 1 047 mm at the focus"
+],
+[
+"Mirror transmission Rⁿ",
+"61.4 % (R = 0.850, n = 3)"
+],
+[
+"Coating",
+"aluminium, visible: 0.85, the mean that gives back the efficiencies of VLT Report 58 (72 % at Cassegrain, 61 % at Nasmyth); it is also the reflectivity of M1 and M3 after 18 months (ESO, 2005)"
+],
+[
+"Central obstruction",
+"1.9 % of the area (a 1.116 m M2 in front of an 8 m beam)"
+],
+[
+"Field rotation (alt-azimuth mount)",
+"parallactic angle and altitude: a derotator on the platform"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "VLT foci: the telescope to scale, its four foci and the light lost at each mirror. Combinations: Newtonian, Cassegrain and Ritchey-Chrétien compared by exact ray tracing. Field rotation: what an instrument sees at the focus of an alt-azimuth mount through the night.",
+"cle": "montage",
+"defaut": "foyers",
+"options": [
+[
+"VLT foci",
+"foyers"
+],
+[
+"Newtonian, Cassegrain, Ritchey-Chrétien",
+"combinaisons"
+],
+[
+"field rotation",
+"rotation"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Prime (M1 alone), Cassegrain (M1, M2), Nasmyth (M1, M2, M3) or coudé (eight mirrors). The VLT has one Cassegrain, two Nasmyth and one coudé focus, no prime focus.",
+"cle": "foyer",
+"defaut": "nasmyth",
+"options": [
+[
+"prime",
+"primaire"
+],
+[
+"Cassegrain",
+"cassegrain"
+],
+[
+"Nasmyth",
+"nasmyth"
+],
+[
+"coudé",
+"coude"
+]
+],
+"type": "choix"
+},
+{
+"aide": "The reflectivity R of one mirror; the transmission of a train of n mirrors is Rⁿ. Each value comes from a published source (or is deduced from one, as stated): ESO for the VLT’s aluminium, Gemini for protected silver.",
+"cle": "revetement",
+"defaut": "al_visible",
+"options": [
+[
+"aluminium, visible (0.85)",
+"al_visible"
+],
+[
+"fresh aluminium, 670 nm (0.90)",
+"al_neuf"
+],
+[
+"protected silver, visible (0.94, deduced)",
+"ag_visible"
+],
+[
+"aluminium, 10 µm (0.987)",
+"al_10um"
+],
+[
+"protected silver, 10 µm (0.991)",
+"ag_10um"
+]
+],
+"type": "choix"
+},
+{
+"aide": "The same 8 m primary: as a Newtonian (paraboloid and flat mirror); or with the VLT’s secondary, as a classical Cassegrain (paraboloid and hyperboloid) or as a Ritchey-Chrétien (two hyperboloids, the real VLT).",
+"cle": "combinaison",
+"defaut": "rc",
+"options": [
+[
+"Newtonian",
+"newton"
+],
+[
+"classical Cassegrain",
+"cassegrain"
+],
+[
+"Ritchey-Chrétien",
+"rc"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Distance of the star from the axis, in arcminutes: 15′ is the edge of the VLT’s Nasmyth field (30′ total field).",
+"cle": "champ",
+"dec": 1,
+"defaut": 10.0,
+"libelle": "Field angle θ",
+"log": false,
+"maxi": 15.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "′",
+"valeur": 10.0
+},
+{
+"aide": "Paranal by default, −24°37′ (VLT Report 63). Try your own latitude as well.",
+"cle": "latitude",
+"dec": 2,
+"defaut": -24.62,
+"libelle": "Site latitude φ",
+"log": false,
+"maxi": 89.0,
+"mini": -89.0,
+"type": "curseur",
+"unite": "°",
+"valeur": -24.62
+},
+{
+"aide": "The closer the object passes to the zenith (δ close to φ), the faster the field rotates when it crosses the meridian.",
+"cle": "declinaison",
+"dec": 1,
+"defaut": -40.0,
+"libelle": "Declination δ",
+"log": false,
+"maxi": 89.0,
+"mini": -89.0,
+"type": "curseur",
+"unite": "°",
+"valeur": -40.0
+},
+{
+"aide": "Time since the meridian crossing (negative before), in hours: the object is in the east before, in the west after.",
+"cle": "horaire",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Hour angle H",
+"log": false,
+"maxi": 6.0,
+"mini": -6.0,
+"type": "curseur",
+"unite": "h",
+"valeur": 1.0
+},
+{
+"aide": "Exposure centred on the chosen hour angle (coloured band on the graphs): field rotation during that time, and the arc described by a star at the edge of the field if nothing compensates it. ESO requires the VLT derotator to keep the error at the edge of the field below 0.1″ in one hour.",
+"cle": "pose",
+"dec": 0,
+"defaut": 60.0,
+"libelle": "Exposure time",
+"log": false,
+"maxi": 180.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "min",
+"valeur": 60.0
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"Foyer",
+"Nasmyth : le tertiaire plan, à 45°, renvoie le faisceau le long de l’axe d’élévation vers une plate-forme fixe : instrument lourd et stable, mais le champ tourne."
+],
+[
+"Miroirs traversés",
+"3 (M1, M2, M3)"
+],
+[
+"Focale équivalente",
+"120,01 m calculée (publiée : 120 m)"
+],
+[
+"Rapport f/D",
+"f/15,00 (publié : f/15)"
+],
+[
+"Échelle au foyer",
+"582 µm par seconde d’arc, soit 1,72″ par mm (publiée : 582 µm)"
+],
+[
+"Champ total (publié)",
+"30′, soit 1 047 mm au foyer"
+],
+[
+"Transmission des miroirs Rⁿ",
+"61,4 % (R = 0,850, n = 3)"
+],
+[
+"Revêtement",
+"aluminium, visible : 0,85, moyenne qui redonne les rendements du VLT Report 58 (72 % au Cassegrain, 61 % au Nasmyth) ; c’est aussi la réflectivité de M1 et M3 après 18 mois (ESO, 2005)"
+],
+[
+"Obstruction centrale",
+"1,9 % de la surface (M2 de 1,116 m devant un faisceau de 8 m)"
+],
+[
+"Rotation de champ (monture alt-azimutale)",
+"angle parallactique et hauteur : un dérotateur sur la plate-forme"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Position (azimut compté du sud vers l’ouest)",
+"hauteur 72,3°, azimut 133,7°"
+],
+[
+"Angle parallactique p",
+"120,6°"
+],
+[
+"Vitesse de rotation du champ",
+"d(−p − a + A)/dt, avec dA/dt = ω (sin φ + tan a cos A cos φ)"
+],
+[
+"Vitesse en ce moment",
+"19,05″ par seconde, soit 19,05° par heure"
+],
+[
+"Rotation pendant la pose",
+"24,41° en 78 min"
+],
+[
+"Sans dérotateur : arc d’une étoile au bord du champ",
+"25,6″ (bord du champ publié, à 1,0′ du centre)"
+],
+[
+"Rotation de la Terre",
+"ω = 15,0411″ par seconde (IERS)"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Foyer",
+"Nasmyth : le tertiaire plan, à 45°, renvoie le faisceau le long de l’axe d’élévation vers une plate-forme fixe : instrument lourd et stable, mais le champ tourne."
+],
+[
+"Miroirs traversés",
+"3 (M1, M2, M3)"
+],
+[
+"Focale équivalente",
+"120,01 m calculée (publiée : 120 m)"
+],
+[
+"Rapport f/D",
+"f/15,00 (publié : f/15)"
+],
+[
+"Échelle au foyer",
+"582 µm par seconde d’arc, soit 1,72″ par mm (publiée : 582 µm)"
+],
+[
+"Champ total (publié)",
+"30′, soit 1 047 mm au foyer"
+],
+[
+"Transmission des miroirs Rⁿ",
+"61,4 % (R = 0,850, n = 3)"
+],
+[
+"Revêtement",
+"aluminium, visible : 0,85, moyenne qui redonne les rendements du VLT Report 58 (72 % au Cassegrain, 61 % au Nasmyth) ; c’est aussi la réflectivité de M1 et M3 après 18 mois (ESO, 2005)"
+],
+[
+"Obstruction centrale",
+"1,9 % de la surface (M2 de 1,116 m devant un faisceau de 8 m)"
+],
+[
+"Rotation de champ (monture alt-azimutale)",
+"angle parallactique et hauteur : un dérotateur sur la plate-forme"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Foyers du VLT : le télescope à l’échelle, ses quatre foyers et la lumière perdue à chaque miroir. Combinaisons : Newton, Cassegrain et Ritchey-Chrétien comparés par tracé exact de rayons. Rotation de champ : ce que voit un instrument au foyer d’une monture alt-azimutale au fil de la nuit.",
+"cle": "montage",
+"defaut": "foyers",
+"options": [
+[
+"foyers du VLT",
+"foyers"
+],
+[
+"Newton, Cassegrain, Ritchey-Chrétien",
+"combinaisons"
+],
+[
+"rotation de champ",
+"rotation"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Primaire (M1 seul), Cassegrain (M1, M2), Nasmyth (M1, M2, M3) ou coudé (huit miroirs). Le VLT a un Cassegrain, deux Nasmyth et un coudé, pas de foyer primaire.",
+"cle": "foyer",
+"defaut": "nasmyth",
+"options": [
+[
+"primaire",
+"primaire"
+],
+[
+"Cassegrain",
+"cassegrain"
+],
+[
+"Nasmyth",
+"nasmyth"
+],
+[
+"coudé",
+"coude"
+]
+],
+"type": "choix"
+},
+{
+"aide": "La réflectivité R d’un miroir ; la transmission d’un train de n miroirs vaut Rⁿ. Chaque valeur vient d’une source publiée (ou en est déduite, c’est dit) : ESO pour l’aluminium du VLT, Gemini pour l’argent protégé.",
+"cle": "revetement",
+"defaut": "al_visible",
+"options": [
+[
+"aluminium, visible (0,85)",
+"al_visible"
+],
+[
+"aluminium neuf, 670 nm (0,90)",
+"al_neuf"
+],
+[
+"argent protégé, visible (0,94, déduit)",
+"ag_visible"
+],
+[
+"aluminium, 10 µm (0,987)",
+"al_10um"
+],
+[
+"argent protégé, 10 µm (0,991)",
+"ag_10um"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Le même primaire de 8 m : en Newton (paraboloïde et miroir plan) ; ou avec le secondaire du VLT, en Cassegrain classique (paraboloïde et hyperboloïde) ou en Ritchey-Chrétien (deux hyperboloïdes, le vrai VLT).",
+"cle": "combinaison",
+"defaut": "rc",
+"options": [
+[
+"Newton",
+"newton"
+],
+[
+"Cassegrain classique",
+"cassegrain"
+],
+[
+"Ritchey-Chrétien",
+"rc"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Écart de l’étoile à l’axe, en minutes d’arc : 15′, c’est le bord du champ Nasmyth du VLT (30′ de champ total).",
+"cle": "champ",
+"dec": 1,
+"defaut": 10.0,
+"libelle": "Angle de champ θ",
+"log": false,
+"maxi": 15.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "′",
+"valeur": 10.0
+},
+{
+"aide": "Par défaut Paranal, −24°37′ (VLT Report 63). Essayez aussi la latitude de chez vous.",
+"cle": "latitude",
+"dec": 2,
+"defaut": -24.62,
+"libelle": "Latitude du site φ",
+"log": false,
+"maxi": 89.0,
+"mini": -89.0,
+"type": "curseur",
+"unite": "°",
+"valeur": -24.62
+},
+{
+"aide": "Plus l’astre passe près du zénith (δ proche de φ), plus le champ tourne vite au passage au méridien.",
+"cle": "declinaison",
+"dec": 1,
+"defaut": -40.0,
+"libelle": "Déclinaison δ",
+"log": false,
+"maxi": 89.0,
+"mini": -89.0,
+"type": "curseur",
+"unite": "°",
+"valeur": -40.0
+},
+{
+"aide": "Temps écoulé depuis le passage au méridien (négatif avant), en heures : l’astre est à l’est avant, à l’ouest après.",
+"cle": "horaire",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Angle horaire H",
+"log": false,
+"maxi": 6.0,
+"mini": -6.0,
+"type": "curseur",
+"unite": "h",
+"valeur": 1.0
+},
+{
+"aide": "Pose centrée sur l’angle horaire choisi (bande colorée des graphiques) : rotation du champ pendant ce temps, et arc décrit par une étoile au bord du champ si rien ne la compense. L’ESO demande au dérotateur du VLT moins de 0,1″ d’erreur au bord du champ en une heure.",
+"cle": "pose",
+"dec": 0,
+"defaut": 60.0,
+"libelle": "Durée de la pose",
+"log": false,
+"maxi": 180.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "min",
+"valeur": 60.0
+}
+]
+},
+"lecture_au_depart": false
+},
 "threeviewsspectra": {
 "animee": false,
 "changements": [
