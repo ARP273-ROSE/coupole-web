@@ -340,6 +340,12 @@ export function tf_inverse(V: Spectre, n = N_GRILLE): Image {
   return fft2(V[0], V[1], n, +1)[0];
 }
 
+/** Somme inverse complexe [réelle, imaginaire] (sans division par n²) : la partie imaginaire mesure l'écart à la
+ * symétrie hermitienne (optique de Fourier à bricoler, `bricolage.ts`). */
+export function tf_inverse_complexe(V: Spectre, n = N_GRILLE): Spectre {
+  return fft2(V[0], V[1], n, +1);
+}
+
 function reel(a: Image): Spectre {
   return [a, new Float64Array(a.length)];
 }

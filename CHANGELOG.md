@@ -4,6 +4,16 @@
 
 ## Non publié
 
+- **Synthèse d'ouverture : troisième montage « bricoler »**, jumeau de Coupole (`src/calc/bricolage.ts`) : on dessine
+  au doigt ou à la souris dans l'image ou dans le module de sa transformée de Fourier (dessiner, gommer, rayon
+  réglable), l'autre panneau se refait en direct (symétrie hermitienne gardée : l'image reste réelle) ; phase ; formes
+  toutes faites (fente, double fente, réseau, disque, anneau, hexagones du JWST, point, sinusoïde d'orientation et de
+  période réglables…) ; image PNG ou JPEG chargée (elle reste sur l'appareil), remise à zéro ; échange module/phase
+  avec une image B. Idée du site « 2D FFT » de monman53, cité en cours (l'idée seulement). Au doigt, la page ne
+  défile pas pendant le dessin ; FFT une fois par image affichée (requestAnimationFrame), moins de 100 ms par
+  opération. Essais : `tests/unit/bricolage.test.ts` (références du bureau et SageMath, durées),
+  `tests/e2e/bricoler.spec.ts` (dessin au doigt, page sans débordement sur téléphone, image chargée).
+
 - **Pluies de météores : le planificateur d'une nuit d'observation**, jumeau de Coupole (`td_relief.ts`,
   `td_meteores.ts`). Relief de l'horizon du lieu calculé depuis le modèle de terrain Copernicus 90 m d'Open-Meteo
   (16 requêtes espacées, environ 2 min, sans bloquer la page, annulables), gardé dans le navigateur et resservi hors
@@ -684,6 +694,15 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 ## English
 
 ## Unreleased
+
+- **Aperture synthesis: third “tinker” set-up**, twin of Coupole (`src/calc/bricolage.ts`): draw with a finger or the
+  mouse in the image or in the modulus of its Fourier transform (draw, erase, adjustable radius), the other panel is
+  rebuilt live (Hermitian symmetry kept: the image stays real); phase; ready-made shapes (slit, double slit, grating,
+  disc, ring, JWST hexagons, point, sinusoid with adjustable orientation and period…); loaded PNG or JPEG image (it
+  stays on the device), clear; modulus/phase swap with an image B. Idea of the “2D FFT” site by monman53, cited in
+  class (the idea only). With a finger, the page does not scroll while drawing; FFT once per displayed frame
+  (requestAnimationFrame), under 100 ms per operation. Tests: `tests/unit/bricolage.test.ts` (desktop and SageMath
+  references, durations), `tests/e2e/bricoler.spec.ts` (finger drawing, no page overflow on phones, loaded image).
 
 - **Meteor showers: the observing-night planner**, twin of Coupole (`td_relief.ts`, `td_meteores.ts`). Terrain
   horizon of the place from Open-Meteo's Copernicus 90 m terrain model (16 spaced requests, about 2 min, never

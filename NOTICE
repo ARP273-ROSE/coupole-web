@@ -70,7 +70,12 @@ Formules et valeurs vérifiées par SageMath (outils/verif_anim/synthese_verif.s
   - CLEAN : J. A. Högbom, Astronomy and Astrophysics Supplement 15, 417 (1974) ; pondération robuste : D. S. Briggs,
     thèse, New Mexico Institute of Mining and Technology (1995) ;
   - réseaux en Y « façon VLA » (stylisés) : plus grandes distances entre antennes des configurations D, C, B et A
-    (1,03, 3,4, 11,1 et 36,4 km), antennes de 25 m (NRAO, VLA Observational Status Summary).
+    (1,03, 3,4, 11,1 et 36,4 km), antennes de 25 m (NRAO, VLA Observational Status Summary) ;
+  - troisième montage « bricoler » (src/calc/bricolage.ts) : idée d'un site cité en cours de radioastronomie pour
+    « jouer avec » la transformée de Fourier 2D, « 2D FFT » de monman53 (https://monman53.github.io/2dfft/) ; seule
+    l'idée est reprise : aucune ligne de code, aucune image ni aucun texte / “tinker” set-up: idea of the “2D FFT”
+    site by monman53, idea only, nothing copied.  Vérifié par SageMath (outils/verif_anim/bricolage_verif.sage de
+    Coupole, tests/references/bricolage_sage.json).
 
 Animations de cours de la 0.10.0 / Course animations of 0.10.0 (src/calc/diagramme_ae.ts, assistance.ts, cratere.ts,
 libration.ts, precession.ts, resonances.ts, roche.ts ; src/anim/animations/ mêmes noms)

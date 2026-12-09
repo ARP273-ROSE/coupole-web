@@ -1091,3 +1091,13 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
 - Tests : `tests/unit/td_meteores_planif.test.ts` (références SageMath et bureau, réseau simulé, < 100 ms),
   e2e « Planificateur de nuit des météores » (profil en cache puis hors ligne, exports, LM, séance, lieux) sur
   Chromium, Firefox, WebKit × téléphone, tablette, bureau : 18/18 avec l'ancien test météores.
+
+## 09/12/2026 — Synthèse d'ouverture : montage « bricoler » (non publié)
+- Jumeau du bureau : `src/calc/bricolage.ts` (grille 256², FFT paresseuse, pinceau hermitien, formes, échange
+  module/phase, image chargée par `createImageBitmap`, jamais envoyée) ; `tf_inverse_complexe` dans `synthese.ts` ;
+  animation : montage « bricoler », traits au doigt (la scène bloque le défilement pendant le trait), rendu regroupé
+  par `requestAnimationFrame` (une FFT par image affichée, ~3 ms pour 256²). Textes réexportés ; « Ce qu'il faut voir ».
+- Idée du site « 2D FFT » de monman53 : l'idée seulement, ni code ni image (NOTICE).
+- Tests : `tests/unit/bricolage.test.ts` (références `outils/references_bricolage.py` et SageMath, une FFT par
+  lecture, durées < 100 ms), `tests/e2e/bricoler.spec.ts` (dessin au doigt sans défilement, page sans débordement sur
+  téléphone, Parseval, image réelle ; image chargée sur Chromium).

@@ -1,21 +1,28 @@
 /**
  * Synthèse d'ouverture (interférométrie radio) : chaque couple d'antennes mesure un point du plan de Fourier (u, v) ;
  * la rotation de la Terre étire ces points en arcs d'ellipses ; dirty beam, dirty image, CLEAN.  Second montage :
- * l'optique de Fourier.  Inspiré des simulateurs de synthèse d'ouverture utilisés en cours (dont APSYNSIM) ; code
- * propre.  Jumeau de `animations/synthese.py` de Coupole (calculs : `calc/synthese.ts`).
+ * l'optique de Fourier.  Troisième montage, « bricoler » : dessin au pinceau dans l'image ou dans le module de sa
+ * transformée (symétrie hermitienne gardée), formes toutes faites, image chargée, phase, échange module/phase.
+ * Inspiré des simulateurs de synthèse d'ouverture utilisés en cours (dont APSYNSIM) et, pour le troisième montage, du
+ * site « 2D FFT » cité en cours (idée seulement) ; code propre.  Jumeau de `animations/synthese.py` de Coupole
+ * (calculs : `calc/synthese.ts`, `calc/bricolage.ts`).
  */
+import * as BR from '../../calc/bricolage';
 import * as S from '../../calc/synthese';
 import { tr } from '../../i18n/i18n';
 import * as dessin from '../../noyau/dessin';
 import { Axes } from '../../noyau/graphe';
 import { type Peintre, Pt, Rect } from '../../noyau/peintre';
 import { Animation, type Bouton, type Bouton_souris, type Choix, type Coche, nombre, type Reglage } from '../base';
+import { pmod } from '../../noyau/py';
 
 const N = S.N_GRILLE;
 const NITER_MAX = 500;
 const GAIN_CLEAN = 0.1;
 const MAX_ANTENNES = 40;
 const MIN_ANTENNES = 2;
+/** × n² : plancher du module sous lequel la phase est montrée en gris */
+const SEUIL_AFFICHAGE = 1e-9;
 
 const ARRETS = [0.0, 0.15, 0.35, 0.5, 0.65, 0.85, 1.0];
 const COULEURS: [number, number, number][] = [
@@ -62,6 +69,37 @@ export function etirer(a: S.Image, puissance = 0.5): S.Image {
   return out;
 }
 
+/** Phase (−π à π) → roue des teintes (rouge à 0, cyan à ±π) ; gris sombre là où elle n'est pas définie. */
+export function couleur_phase(phi: number, defini: boolean): [number, number, number] {
+  if (!defini) return [48, 48, 48];
+  const h = pmod(phi / (2.0 * Math.PI), 1.0) * 6.0;
+  const k = Math.floor(h);
+  const f = h - k;
+  const q = 1.0 - f;
+  const t = f;
+  const ki = pmod(k, 6);
+  const rgb = [[1, t, 0], [q, 1, 0], [0, 1, t], [0, q, 1], [t, 0, 1], [1, 0, q]][ki]!;
+  return [rgb[0]! * 255, rgb[1]! * 255, rgb[2]! * 255];
+}
+
+/** log₁₀ du module du spectre, sur six décades sous le maximum. */
+export function module_log(V: S.Spectre): S.Image {
+  const amp = new Float64Array(V[0].length);
+  let mx = -Infinity;
+  for (let k = 0; k < amp.length; k++) {
+    amp[k] = Math.log10(1e-12 + Math.hypot(V[0][k]!, V[1][k]!));
+    mx = Math.max(mx, amp[k]!);
+  }
+  for (let k = 0; k < amp.length; k++) amp[k] = Math.max(amp[k]!, mx - 6.0);
+  return amp;
+}
+
+/** Nombre avec quatre chiffres significatifs (au plus). */
+export function chiffres(x: number): string {
+  if (x === 0 || !Number.isFinite(x)) return nombre(x, 0);
+  return nombre(x, Math.max(0, 3 - Math.floor(Math.log10(Math.abs(x)))));
+}
+
 export function apercu_modele(img: S.Image): S.Image {
   return etirer(S.convoluer(img, S.gaussienne_centree(N, 2.0)), 0.6);
 }
@@ -101,6 +139,55 @@ function toile_image(arr: S.Image, mode: 'couleur' | 'gris', ciel: boolean, atte
     }
   ctx.putImageData(im, 0, 0);
   return c;
+}
+
+/** Image n × n (y vers le haut, x vers la droite) remplie case par case ; null hors navigateur (tests). */
+function toile_cases(n: number, couleur_de: (k: number) => [number, number, number]): Toile | null {
+  if (typeof document === 'undefined' && typeof OffscreenCanvas === 'undefined') return null;
+  let c: Toile;
+  if (typeof OffscreenCanvas !== 'undefined') c = new OffscreenCanvas(n, n);
+  else {
+    c = document.createElement('canvas');
+    c.width = c.height = n;
+  }
+  const ctx = c.getContext('2d') as CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
+  if (!ctx) return null;
+  const im = ctx.createImageData(n, n);
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < n; j++) {
+      const [r, g, b] = couleur_de(i * n + j);
+      const o = 4 * ((n - 1 - i) * n + j);
+      im.data[o] = r;
+      im.data[o + 1] = g;
+      im.data[o + 2] = b;
+      im.data[o + 3] = 255;
+    }
+  ctx.putImageData(im, 0, 0);
+  return c;
+}
+
+function toile_valeurs(arr: S.Image, n: number, mode: 'couleur' | 'gris'): Toile | null {
+  let lo = Infinity,
+    hi = -Infinity;
+  for (let k = 0; k < arr.length; k++) {
+    lo = Math.min(lo, arr[k]!);
+    hi = Math.max(hi, arr[k]!);
+  }
+  return toile_cases(n, (k) => {
+    const t = hi > lo ? (arr[k]! - lo) / (hi - lo) : 0;
+    return mode === 'gris' ? [255 * t, 255 * t, 255 * t] : couleur(t);
+  });
+}
+
+interface CalculBricoler {
+  I: S.Image;
+  V: S.Spectre;
+  module: S.Image;
+  phase: S.Image;
+  defini: Uint8Array;
+  Ib?: S.Image;
+  ab?: S.Image;
+  ba?: S.Image;
 }
 
 interface Calcul {
@@ -144,6 +231,25 @@ export class Synthese extends Animation {
   rayon!: Reglage;
   fu!: Reglage;
   fv!: Reglage;
+  forme!: Choix;
+  taille!: Reglage;
+  periode!: Reglage;
+  angle!: Reglage;
+  outil!: Choix;
+  pinceau!: Reglage;
+  b_charger!: Bouton;
+  b_zero!: Bouton;
+  c_echange!: Coche;
+  image_b!: Choix;
+  /** optique de Fourier à bricoler : l'image et son spectre */
+  brico = new BR.Bricolage();
+  /** forme posée (forme, a, p, angle) ; une autre forme réglée la remplace */
+  private cle_forme: string | null = null;
+  /** forme, retouche, dessin, fichier, vide */
+  contenu = 'forme';
+  private trait_en_cours: { cible: BR.Cible; valeur: number; q: [number, number]; ax: Axes } | null = null;
+  private ax_image: Axes | null = null;
+  private ax_module: Axes | null = null;
   antennes: S.Antenne[] = [];
   h_cour: number | null = null;
   private pause = 0.0;
@@ -155,7 +261,7 @@ export class Synthese extends Animation {
   private etendue_figee: number | null = null;
 
   override construire(): void {
-    this.montage = this.choix('montage', [['anim_aperturesynthesis_m_synthese', 'synthese'], ['anim_aperturesynthesis_m_fourier', 'fourier']], 'synthese');
+    this.montage = this.choix('montage', [['anim_aperturesynthesis_m_synthese', 'synthese'], ['anim_aperturesynthesis_m_fourier', 'fourier'], ['anim_aperturesynthesis_m_bricoler', 'bricoler']], 'synthese');
     this.reseau = this.choix('reseau', S.RESEAUX.map((k) => ['anim_aperturesynthesis_r_' + k, k] as [string, string]), 'trois');
     this.modele = this.choix('modele', S.MODELES.map((k) => ['anim_aperturesynthesis_o_' + k, k] as [string, string]), 'point');
     this.lat = this.curseur('lat', -90.0, 90.0, 45.0, { dec: 1, unite: '°' });
@@ -176,6 +282,17 @@ export class Synthese extends Animation {
     this.rayon = this.curseur('rayon', 1.0, 63.0, 8.0, { dec: 0 });
     this.fu = this.curseur('fu', -40.0, 40.0, 4.0, { dec: 0 });
     this.fv = this.curseur('fv', -40.0, 40.0, 0.0, { dec: 0 });
+    // optique de Fourier à bricoler
+    this.forme = this.choix('forme', BR.FORMES.map((k) => ['anim_aperturesynthesis_f_' + k, k] as [string, string]), 'double_fente');
+    this.taille = this.curseur('taille', ...BR.TAILLE, { dec: 0, unite: 'px' });
+    this.periode = this.curseur('periode_forme', ...BR.PERIODE, { dec: 0, unite: 'px' });
+    this.angle = this.curseur('angle', 0.0, 180.0, 0.0, { dec: 0, unite: '°' });
+    this.outil = this.choix('outil', [['anim_aperturesynthesis_g_dessiner', 'dessiner'], ['anim_aperturesynthesis_g_gommer', 'gommer']], 'dessiner');
+    this.pinceau = this.curseur('pinceau', ...BR.PINCEAU, { dec: 1, unite: 'px' });
+    this.b_charger = this.bouton('anim_aperturesynthesis_charger', () => this.charger());
+    this.b_zero = this.bouton('anim_aperturesynthesis_zero', () => this.remettre_a_zero());
+    this.c_echange = this.coche('echange', false);
+    this.image_b = this.choix('image_b', BR.FORMES.map((k) => ['anim_aperturesynthesis_f_' + k, k] as [string, string]), 'radiogalaxie');
     this.reseau_applique = this.reseau.currentData();
     this.antennes = S.reseau(String(this.reseau_applique));
     this.etat_initial();
@@ -187,6 +304,10 @@ export class Synthese extends Animation {
     this.h_cour = null;
     this.pause = 0.0;
     this.tirage = new S.Aleatoire(4242);
+    this.brico = new BR.Bricolage();
+    this.cle_forme = null;
+    this.contenu = 'forme';
+    this.trait_en_cours = null;
     if (this.reseau) {
       this.reseau_applique = this.reseau.currentData();
       this.antennes = S.reseau(String(this.reseau_applique));
@@ -197,11 +318,17 @@ export class Synthese extends Animation {
     return this.montage.currentData() === 'fourier';
   }
 
+  bricoler(): boolean {
+    return this.montage.currentData() === 'bricoler';
+  }
+
   private reglagesUtiles(): void {
-    const f = this.fourier();
+    const m = this.montage.currentData();
     for (const w of [this.reseau, this.lat, this.dec, this.h0, this.h1, this.lam, this.diametre, this.ponderation, this.robuste, this.c_primaire, this.c_clean, this.niter, this.b_ajouter, this.b_retirer])
-      w.setEnabled(!f);
-    for (const w of [this.masque, this.rayon, this.fu, this.fv]) w.setVisible(f);
+      w.setEnabled(m === 'synthese');
+    for (const w of [this.modele, this.champ]) w.setEnabled(m !== 'bricoler');
+    for (const w of [this.masque, this.rayon, this.fu, this.fv]) w.setVisible(m === 'fourier');
+    for (const w of [this.forme, this.taille, this.periode, this.angle, this.outil, this.pinceau, this.b_charger, this.b_zero, this.c_echange, this.image_b]) w.setVisible(m === 'bricoler');
   }
 
   override reglage_change(): void {
@@ -255,6 +382,7 @@ export class Synthese extends Animation {
   }
 
   override presser(pos: Pt, _b: Bouton_souris): boolean {
+    if (this.bricoler()) return this.commencer_trait(pos);
     if (this.fourier()) {
       const ax = this.ax_spectre;
       if (ax !== null && ax.r.contains(pos)) {
@@ -285,6 +413,7 @@ export class Synthese extends Animation {
 
   override relacher(pos: Pt): void {
     super.relacher(pos);
+    this.trait_en_cours = null;
     if (this.etendue_figee !== null) {
       this.etendue_figee = null;
       this.rafraichir();
@@ -292,7 +421,7 @@ export class Synthese extends Animation {
   }
 
   override doubleClic(pos: Pt): boolean {
-    if (this.fourier()) return false;
+    if (this.fourier() || this.bricoler()) return false;
     const ax = this.ax_reseau;
     if (ax === null || !ax.r.contains(pos)) return false;
     const i = this.antenne_sous(pos);
@@ -315,9 +444,146 @@ export class Synthese extends Animation {
     this.fv.setValue(Math.max(this.fv.mini, Math.min(this.fv.maxi, fv)));
   }
 
+  // ------------------------------------------------------------ bricoler : pinceau, formes, image chargée
+  /** Position [colonne, ligne] continue de la case sous le pointeur, bornée à la grille. */
+  private case_sous(ax: Axes, pos: Pt): [number, number] {
+    const c = this.brico.n >> 1;
+    const x = Math.max(ax.r.left, Math.min(ax.r.right, pos.x));
+    const y = Math.max(ax.r.top, Math.min(ax.r.bottom, pos.y));
+    return [ax.x_de_px(x) + c, ax.y_de_px(y) + c];
+  }
+
+  private commencer_trait(pos: Pt): boolean {
+    for (const [cible, ax] of [['image', this.ax_image], ['spectre', this.ax_module]] as [BR.Cible, Axes | null][]) {
+      if (ax !== null && ax.r.contains(pos)) {
+        this.appliquer_forme();
+        const valeur = this.outil.currentData() === 'gommer' ? 0.0 : this.brico.valeur_pinceau(cible);
+        const q = this.case_sous(ax, pos);
+        this.trait_en_cours = { cible, valeur, q, ax };
+        this.brico.trait(cible, [q], this.pinceau.value(), valeur);
+        this.retouche();
+        // les points du glisser sont posés tout de suite (rapide) ; la FFT attend l'image suivante (une par image)
+        this._glisse = (p) => this.continuer_trait(p);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private continuer_trait(pos: Pt): void {
+    const t = this.trait_en_cours;
+    if (t === null) return;
+    const q = this.case_sous(t.ax, pos);
+    this.brico.trait(t.cible, [t.q, q], this.pinceau.value(), t.valeur);
+    t.q = q;
+  }
+
+  private retouche(): void {
+    if (this.contenu === 'forme') this.contenu = 'retouche';
+    else if (this.contenu === 'vide') this.contenu = 'dessin';
+  }
+
+  /** Pose la forme réglée si elle a changé depuis la dernière fois (sinon l'image dessinée ou chargée reste). */
+  private appliquer_forme(): void {
+    const f = String(this.forme.currentData()),
+      a = this.taille.value(),
+      p = this.periode.value(),
+      t = this.angle.value();
+    const cle = [f, a, p, t].join('|');
+    if (cle !== this.cle_forme) {
+      this.cle_forme = cle;
+      this.brico.poser(BR.forme(f, this.brico.n, a, p, t));
+      this.contenu = 'forme';
+    }
+  }
+
+  remettre_a_zero(): void {
+    this.appliquer_forme();
+    this.brico.zero();
+    this.contenu = 'vide';
+    this.rafraichir();
+  }
+
+  charger(): void {
+    if (typeof document === 'undefined') return;
+    const entree = document.createElement('input');
+    entree.type = 'file';
+    entree.accept = 'image/png,image/jpeg';
+    entree.addEventListener('change', () => {
+      const f = entree.files?.[0];
+      if (f) void this.charger_fichier(f);
+    });
+    entree.click();
+  }
+
+  /** Image PNG ou JPEG mise en niveaux de gris dans le carré n × n (proportions gardées, fond noir). */
+  async charger_fichier(f: Blob): Promise<boolean> {
+    try {
+      const bmp = await createImageBitmap(f);
+      const n = this.brico.n;
+      const [x, y, lw, lh] = BR.place_image(bmp.width, bmp.height, n);
+      let c: Toile;
+      if (typeof OffscreenCanvas !== 'undefined') c = new OffscreenCanvas(n, n);
+      else {
+        c = document.createElement('canvas');
+        c.width = c.height = n;
+      }
+      const ctx = c.getContext('2d') as CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
+      if (!ctx) return false;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, n, n);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(bmp, x, y, lw, lh);
+      bmp.close();
+      const d = ctx.getImageData(0, 0, n, n).data;
+      this.appliquer_forme();
+      this.brico.poser(BR.niveaux_de_gris(d, n));
+      this.contenu = 'fichier';
+      this.rafraichir();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  calcul_bricoler(): CalculBricoler {
+    this.appliquer_forme();
+    const b = this.brico;
+    const n = b.n;
+    const I = b.image();
+    const V = b.spectre();
+    const v = String(b.version);
+    const module = this.cache('b_module', v, () => module_log(V));
+    const [phase, defini] = this.cache('b_phase', v, () => {
+      let mx = 0;
+      const m = BR.module_(V);
+      for (let k = 0; k < m.length; k++) mx = Math.max(mx, m[k]!);
+      const seuil = 1e-6 * Math.max(mx, SEUIL_AFFICHAGE * n * n);
+      const d = new Uint8Array(m.length);
+      for (let k = 0; k < m.length; k++) d[k] = m[k]! > seuil ? 1 : 0;
+      return [BR.phase(V), d] as [S.Image, Uint8Array];
+    });
+    const out: CalculBricoler = { I, V, module, phase, defini };
+    if (this.c_echange.isChecked()) {
+      const fb = String(this.image_b.currentData()),
+        a = this.taille.value(),
+        p = this.periode.value(),
+        t = this.angle.value();
+      const cle_b = [fb, a, p, t].join('|');
+      const Ib = this.cache('b_image_b', cle_b, () => BR.forme(fb, n, a, p, t));
+      const Vb = this.cache('b_spectre_b', cle_b, () => BR.tf(Ib, n));
+      const [ab, ba] = this.cache('b_echange', v + '|' + cle_b, () => BR.echange(V, Vb, n));
+      out.Ib = Ib;
+      out.ab = ab;
+      out.ba = ba;
+    }
+    return out;
+  }
+
   // ------------------------------------------------------------ temps
   override avancer(dt: number): void {
-    if (this.fourier()) return;
+    if (this.fourier() || this.bricoler()) return;
     const h0 = this.h0.value(),
       h1 = this.h1.value();
     if (h1 <= h0) {
@@ -414,6 +680,7 @@ export class Synthese extends Animation {
 
   // ------------------------------------------------------------ valeurs
   override valeurs(): [string, string][] {
+    if (this.bricoler()) return this.valeurs_bricoler();
     if (this.fourier()) return this.valeurs_fourier();
     const c = this.calcul();
     const n = this.antennes.length;
@@ -475,6 +742,32 @@ export class Synthese extends Animation {
     return out;
   }
 
+  private valeurs_bricoler(): [string, string][] {
+    const c = this.calcul_bricoler();
+    const n = this.brico.n;
+    const cle = String(this.forme.currentData());
+    const a = this.taille.value(),
+      p = this.periode.value();
+    const quoi =
+      this.contenu === 'forme' || this.contenu === 'retouche'
+        ? tr('anim_aperturesynthesis_c_' + this.contenu, { f: tr('anim_aperturesynthesis_f_' + cle) })
+        : tr('anim_aperturesynthesis_c_' + this.contenu);
+    const out: [string, string][] = [
+      [tr('anim_aperturesynthesis_v_grille'), tr('anim_aperturesynthesis_grille', { n })],
+      [tr('anim_aperturesynthesis_v_contenu'), quoi],
+    ];
+    const att = this.contenu === 'forme' ? BR.attendu(cle, n, a, p) : null;
+    if (att !== null) out.push([tr('anim_aperturesynthesis_v_attendu'), tr('anim_aperturesynthesis_att_' + att[0], { f: nombre(att[1], 1) })]);
+    const [e_i, e_v] = BR.parseval(c.I, c.V, n);
+    out.push([tr('anim_aperturesynthesis_v_parseval'), tr('anim_aperturesynthesis_parseval', { a: chiffres(e_i), b: chiffres(e_v) })]);
+    out.push([tr('anim_aperturesynthesis_v_reelle'), tr(this.brico.imag_max < 1e-12 ? 'anim_aperturesynthesis_reelle_oui' : 'anim_aperturesynthesis_reelle_non')]);
+    if (c.ab && c.ba && c.Ib) {
+      out.push([tr('anim_aperturesynthesis_v_ab'), tr('anim_aperturesynthesis_ressemble', { b: nombre(BR.correlation(c.ab, c.Ib), 2), a: nombre(BR.correlation(c.ab, c.I), 2) })]);
+      out.push([tr('anim_aperturesynthesis_v_ba'), tr('anim_aperturesynthesis_ressemble', { b: nombre(BR.correlation(c.ba, c.Ib), 2), a: nombre(BR.correlation(c.ba, c.I), 2) })]);
+    }
+    return out;
+  }
+
   // ------------------------------------------------------------ dessin
   private static grille(rect: Rect, n: number, rapports: [number, number][]): Rect[] {
     const w = rect.w,
@@ -494,6 +787,10 @@ export class Synthese extends Animation {
   }
 
   override dessiner(p: Peintre, rect: Rect): void {
+    if (this.bricoler()) {
+      this.dessiner_bricoler(p, rect);
+      return;
+    }
     if (this.fourier()) {
       this.dessiner_fourier(p, rect);
       return;
@@ -663,5 +960,39 @@ export class Synthese extends Animation {
       p.drawEllipse(ax.px(sg * fu), ax.py(sg * fv), 4.5, 4.5);
     }
     p.restore();
+  }
+
+  // ------------------------------------------------------------ bricoler
+  /** Image n × n posée case pour case (x vers la droite, y vers le haut) ; rend ses axes (ou null). */
+  private panneau_cases(p: Peintre, r: Rect, t: Toile | null, titre_x: string): Axes | null {
+    if (r.w < 40 || r.h < 40) return null;
+    const c = this.brico.n >> 1;
+    const ax = this.axes_carres(r, -c - 0.5, c - 0.5, -c - 0.5, c - 0.5).avec(p);
+    ax.fond(p, { titre_x, grille: false, fmt_x: (v) => nombre(v, 0), fmt_y: (v) => nombre(v, 0), n_x: 4, n_y: 4 });
+    if (t) {
+      const ctx = p.ctx as CanvasRenderingContext2D;
+      const lisse = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = false;
+      p.drawImage(ax.r.x, ax.r.y, t, ax.r.w, ax.r.h);
+      ctx.imageSmoothingEnabled = lisse;
+    }
+    return ax;
+  }
+
+  private dessiner_bricoler(p: Peintre, rect: Rect): void {
+    const c = this.calcul_bricoler();
+    const n = this.brico.n;
+    const ech = !!c.ab;
+    const z = Synthese.grille(rect, ech ? 6 : 3, ech ? [[3, 1.15], [2, 0.55]] : [[3, 1.2], [2, 0.55]]);
+    const px = tr('anim_aperturesynthesis_axe_px'),
+      f = tr('anim_aperturesynthesis_axe_f');
+    this.ax_image = this.panneau_cases(p, dessin.cadre(p, z[0]!, tr('anim_aperturesynthesis_t_b_image')), toile_valeurs(c.I, n, 'gris'), px);
+    this.ax_module = this.panneau_cases(p, dessin.cadre(p, z[1]!, tr('anim_aperturesynthesis_t_b_module')), toile_valeurs(c.module, n, 'couleur'), f);
+    this.panneau_cases(p, dessin.cadre(p, z[2]!, tr('anim_aperturesynthesis_t_b_phase')), toile_cases(n, (k) => couleur_phase(c.phase[k]!, !!c.defini[k])), f);
+    if (c.ab && c.ba && c.Ib) {
+      this.panneau_cases(p, dessin.cadre(p, z[3]!, tr('anim_aperturesynthesis_t_b_image_b', { f: tr('anim_aperturesynthesis_f_' + String(this.image_b.currentData())) })), toile_valeurs(c.Ib, n, 'gris'), px);
+      this.panneau_cases(p, dessin.cadre(p, z[4]!, tr('anim_aperturesynthesis_t_b_ab')), toile_valeurs(c.ab, n, 'gris'), px);
+      this.panneau_cases(p, dessin.cadre(p, z[5]!, tr('anim_aperturesynthesis_t_b_ba')), toile_valeurs(c.ba, n, 'gris'), px);
+    }
   }
 }

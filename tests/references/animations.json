@@ -3792,7 +3792,7 @@ true
 "changements": [
 [
 "montage",
-"fourier"
+"bricoler"
 ],
 [
 "reseau",
@@ -3865,6 +3865,38 @@ true
 [
 "fv",
 4.0
+],
+[
+"forme",
+"nebuleuse"
+],
+[
+"taille",
+66.0
+],
+[
+"periode_forme",
+87.0
+],
+[
+"angle",
+143.0
+],
+[
+"outil",
+"gommer"
+],
+[
+"pinceau",
+8.8
+],
+[
+"echange",
+true
+],
+[
+"image_b",
+"nebuleuse"
 ]
 ],
 "en": {
@@ -3963,24 +3995,28 @@ true
 "reglages",
 [
 [
-"Components kept",
-"those beyond 29 cycles per field from the centre"
+"Grid",
+"256 × 256 pixels (FFT)"
 ],
 [
-"Widest fringes kept (period F / r)",
-"0.72″"
+"The image",
+"nebula (model, square root)"
 ],
 [
-"Image energy kept (Parseval)",
-"1.0 %"
+"Energy: Σ I² and Σ |V|² / n² (Parseval)",
+"1 539 and 1 539"
 ],
 [
-"Chosen point (fu; fv)",
-"(16; 4) and its mirror point"
+"Real image (Hermitian symmetry)",
+"yes: imaginary part < 10⁻¹² of the maximum"
 ],
 [
-"Its fringes",
-"period 1.3″, lines at 76° from the horizontal"
+"Modulus of the image, phase of B",
+"correlation 1.00 with B, 1.00 with the image"
+],
+[
+"Modulus of B, phase of the image",
+"correlation 1.00 with B, 1.00 with the image"
 ]
 ]
 ],
@@ -3988,24 +4024,28 @@ true
 "reglages_pas",
 [
 [
-"Components kept",
-"those beyond 29 cycles per field from the centre"
+"Grid",
+"256 × 256 pixels (FFT)"
 ],
 [
-"Widest fringes kept (period F / r)",
-"0.72″"
+"The image",
+"nebula (model, square root)"
 ],
 [
-"Image energy kept (Parseval)",
-"1.0 %"
+"Energy: Σ I² and Σ |V|² / n² (Parseval)",
+"1 539 and 1 539"
 ],
 [
-"Chosen point (fu; fv)",
-"(16; 4) and its mirror point"
+"Real image (Hermitian symmetry)",
+"yes: imaginary part < 10⁻¹² of the maximum"
 ],
 [
-"Its fringes",
-"period 1.3″, lines at 76° from the horizontal"
+"Modulus of the image, phase of B",
+"correlation 1.00 with B, 1.00 with the image"
+],
+[
+"Modulus of B, phase of the image",
+"correlation 1.00 with B, 1.00 with the image"
 ]
 ]
 ],
@@ -4070,7 +4110,7 @@ true
 "valeur": 1.0
 },
 {
-"aide": "Aperture synthesis: an array of radio antennas, the (u, v) plane it measures and the images it makes from it. Fourier optics: an image broken down into fringe patterns, keeping the centre or the outside.",
+"aide": "Aperture synthesis: an array of radio antennas, the (u, v) plane it measures and the images it makes from it. Fourier optics: an image broken down into fringe patterns, keeping the centre or the outside. Tinker: draw in an image or in its Fourier transform, and the other is rebuilt at once.",
 "cle": "montage",
 "defaut": "synthese",
 "options": [
@@ -4081,6 +4121,10 @@ true
 [
 "Fourier optics (image and fringes)",
 "fourier"
+],
+[
+"tinker (draw the image or its spectrum)",
+"bricoler"
 ]
 ],
 "type": "choix"
@@ -4370,6 +4414,177 @@ true
 "type": "curseur",
 "unite": "",
 "valeur": 0.0
+},
+{
+"aide": "Replaces the image with a shape whose transform is known. Changing the shape or a shape setting puts it back (the current drawing is then lost).",
+"cle": "forme",
+"defaut": "double_fente",
+"options": [
+[
+"point (one pixel at the centre)",
+"point"
+],
+[
+"slit (width a, length n / 4)",
+"fente"
+],
+[
+"double slit (width a, spacing d = p)",
+"double_fente"
+],
+[
+"grating (lines of width a, period p)",
+"reseau"
+],
+[
+"disc (radius a)",
+"disque"
+],
+[
+"ring (radius a, 2 pixels thick)",
+"anneau"
+],
+[
+"JWST hexagons (diameter 2a)",
+"jwst"
+],
+[
+"sinusoid (period p)",
+"sinusoide"
+],
+[
+"radio galaxy (model, square root)",
+"radiogalaxie"
+],
+[
+"nebula (model, square root)",
+"nebuleuse"
+]
+],
+"type": "choix"
+},
+{
+"aide": "In pixels: width of the slits and of the grating lines, radius of the disc, of the ring and of the JWST.",
+"cle": "taille",
+"dec": 0,
+"defaut": 10.0,
+"libelle": "Size a",
+"log": false,
+"maxi": 100.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "px",
+"valeur": 10.0
+},
+{
+"aide": "In pixels: period of the grating and of the sinusoid, distance between the centres of the two slits. The peaks of the spectrum are every n / p cycles per field (n = 256 pixels).",
+"cle": "periode_forme",
+"dec": 0,
+"defaut": 40.0,
+"libelle": "Period p (or spacing d)",
+"log": false,
+"maxi": 128.0,
+"mini": 2.0,
+"type": "curseur",
+"unite": "px",
+"valeur": 40.0
+},
+{
+"aide": "Turns the slit, the slits, the grating, the sinusoid and the JWST: the spectrum turns by the same angle.",
+"cle": "angle",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Orientation",
+"log": false,
+"maxi": 180.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 0.0
+},
+{
+"aide": "Draw sets the largest value of the image (or the largest modulus of the spectrum) at the start of the stroke; erase sets zero. In the spectrum, the phase of each cell is kept and the mirror point is updated (V(−f) = V(f)*): the rebuilt image stays real.",
+"cle": "outil",
+"defaut": "dessiner",
+"options": [
+[
+"draw",
+"dessiner"
+],
+[
+"erase",
+"gommer"
+]
+],
+"type": "choix"
+},
+{
+"aide": "In image pixels or spectrum cells (0: a single cell).",
+"cle": "pinceau",
+"dec": 1,
+"defaut": 3.0,
+"libelle": "Brush radius",
+"log": false,
+"maxi": 30.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "px",
+"valeur": 3.0
+},
+{
+"aide": "Two hybrids: the modulus of the image with the phase of B, and the reverse. Each looks like the image that gives it its phase: the phase carries the shape.",
+"cle": "echange",
+"defaut": false,
+"libelle": "Swap modulus and phase with an image B",
+"type": "coche"
+},
+{
+"aide": "A ready-made shape, with the same a, p and orientation settings.",
+"cle": "image_b",
+"defaut": "radiogalaxie",
+"options": [
+[
+"point (one pixel at the centre)",
+"point"
+],
+[
+"slit (width a, length n / 4)",
+"fente"
+],
+[
+"double slit (width a, spacing d = p)",
+"double_fente"
+],
+[
+"grating (lines of width a, period p)",
+"reseau"
+],
+[
+"disc (radius a)",
+"disque"
+],
+[
+"ring (radius a, 2 pixels thick)",
+"anneau"
+],
+[
+"JWST hexagons (diameter 2a)",
+"jwst"
+],
+[
+"sinusoid (period p)",
+"sinusoide"
+],
+[
+"radio galaxy (model, square root)",
+"radiogalaxie"
+],
+[
+"nebula (model, square root)",
+"nebuleuse"
+]
+],
+"type": "choix"
 }
 ]
 },
@@ -4469,24 +4684,28 @@ true
 "reglages",
 [
 [
-"Composantes gardées",
-"celles à plus de 29 cycles par champ du centre"
+"Grille",
+"256 × 256 pixels (FFT)"
 ],
 [
-"Franges les plus larges gardées (période F / r)",
-"0,72″"
+"L’image",
+"nébuleuse (modèle, racine carrée)"
 ],
 [
-"Énergie de l’image gardée (Parseval)",
-"1,0 %"
+"Énergie : Σ I² et Σ |V|² / n² (Parseval)",
+"1 539 et 1 539"
 ],
 [
-"Point choisi (fu ; fv)",
-"(16 ; 4) et son symétrique"
+"Image réelle (symétrie hermitienne)",
+"oui : partie imaginaire < 10⁻¹² du maximum"
 ],
 [
-"Ses franges",
-"période 1,3″, traits orientés à 76° de l’horizontale"
+"Module de l’image, phase de B",
+"corrélation 1,00 avec B, 1,00 avec l’image"
+],
+[
+"Module de B, phase de l’image",
+"corrélation 1,00 avec B, 1,00 avec l’image"
 ]
 ]
 ],
@@ -4494,24 +4713,28 @@ true
 "reglages_pas",
 [
 [
-"Composantes gardées",
-"celles à plus de 29 cycles par champ du centre"
+"Grille",
+"256 × 256 pixels (FFT)"
 ],
 [
-"Franges les plus larges gardées (période F / r)",
-"0,72″"
+"L’image",
+"nébuleuse (modèle, racine carrée)"
 ],
 [
-"Énergie de l’image gardée (Parseval)",
-"1,0 %"
+"Énergie : Σ I² et Σ |V|² / n² (Parseval)",
+"1 539 et 1 539"
 ],
 [
-"Point choisi (fu ; fv)",
-"(16 ; 4) et son symétrique"
+"Image réelle (symétrie hermitienne)",
+"oui : partie imaginaire < 10⁻¹² du maximum"
 ],
 [
-"Ses franges",
-"période 1,3″, traits orientés à 76° de l’horizontale"
+"Module de l’image, phase de B",
+"corrélation 1,00 avec B, 1,00 avec l’image"
+],
+[
+"Module de B, phase de l’image",
+"corrélation 1,00 avec B, 1,00 avec l’image"
 ]
 ]
 ],
@@ -4576,7 +4799,7 @@ true
 "valeur": 1.0
 },
 {
-"aide": "Synthèse d’ouverture : un réseau d’antennes radio, le plan (u, v) qu’il mesure et les images qu’il en tire. Optique de Fourier : une image décomposée en réseaux de franges, dont on garde le centre ou l’extérieur.",
+"aide": "Synthèse d’ouverture : un réseau d’antennes radio, le plan (u, v) qu’il mesure et les images qu’il en tire. Optique de Fourier : une image décomposée en réseaux de franges, dont on garde le centre ou l’extérieur. Bricoler : dessinez dans une image ou dans sa transformée de Fourier, l’autre se refait aussitôt.",
 "cle": "montage",
 "defaut": "synthese",
 "options": [
@@ -4587,6 +4810,10 @@ true
 [
 "optique de Fourier (image et franges)",
 "fourier"
+],
+[
+"bricoler (dessiner l’image ou son spectre)",
+"bricoler"
 ]
 ],
 "type": "choix"
@@ -4876,6 +5103,177 @@ true
 "type": "curseur",
 "unite": "",
 "valeur": 0.0
+},
+{
+"aide": "Remplace l’image par une forme dont la transformée est connue. Changer de forme ou de réglage de forme la repose (le dessin en cours est alors perdu).",
+"cle": "forme",
+"defaut": "double_fente",
+"options": [
+[
+"point (un pixel au centre)",
+"point"
+],
+[
+"fente (largeur a, longueur n / 4)",
+"fente"
+],
+[
+"double fente (largeur a, écart d = p)",
+"double_fente"
+],
+[
+"réseau (traits de largeur a, période p)",
+"reseau"
+],
+[
+"disque (rayon a)",
+"disque"
+],
+[
+"anneau (rayon a, 2 pixels d’épaisseur)",
+"anneau"
+],
+[
+"hexagones du JWST (diamètre 2a)",
+"jwst"
+],
+[
+"sinusoïde (période p)",
+"sinusoide"
+],
+[
+"radiogalaxie (modèle, racine carrée)",
+"radiogalaxie"
+],
+[
+"nébuleuse (modèle, racine carrée)",
+"nebuleuse"
+]
+],
+"type": "choix"
+},
+{
+"aide": "En pixels : largeur des fentes et des traits du réseau, rayon du disque, de l’anneau et du JWST.",
+"cle": "taille",
+"dec": 0,
+"defaut": 10.0,
+"libelle": "Taille a",
+"log": false,
+"maxi": 100.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "px",
+"valeur": 10.0
+},
+{
+"aide": "En pixels : période du réseau et de la sinusoïde, écart entre les centres des deux fentes. Les pics du spectre sont tous les n / p cycles par champ (n = 256 pixels).",
+"cle": "periode_forme",
+"dec": 0,
+"defaut": 40.0,
+"libelle": "Période p (ou écart d)",
+"log": false,
+"maxi": 128.0,
+"mini": 2.0,
+"type": "curseur",
+"unite": "px",
+"valeur": 40.0
+},
+{
+"aide": "Tourne la fente, les fentes, le réseau, la sinusoïde et le JWST : le spectre tourne du même angle.",
+"cle": "angle",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Orientation",
+"log": false,
+"maxi": 180.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 0.0
+},
+{
+"aide": "Dessiner pose la plus forte valeur de l’image (ou le plus fort module du spectre) au début du trait ; gommer pose zéro. Dans le spectre, la phase de chaque case est gardée et le point symétrique est mis à jour (V(−f) = V(f)*) : l’image refaite reste réelle.",
+"cle": "outil",
+"defaut": "dessiner",
+"options": [
+[
+"dessiner",
+"dessiner"
+],
+[
+"gommer",
+"gommer"
+]
+],
+"type": "choix"
+},
+{
+"aide": "En pixels de l’image ou en cases du spectre (0 : une seule case).",
+"cle": "pinceau",
+"dec": 1,
+"defaut": 3.0,
+"libelle": "Rayon du pinceau",
+"log": false,
+"maxi": 30.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "px",
+"valeur": 3.0
+},
+{
+"aide": "Deux hybrides : le module de l’image avec la phase de B, et l’inverse. Chacun ressemble à l’image qui lui donne sa phase : c’est la phase qui porte la forme.",
+"cle": "echange",
+"defaut": false,
+"libelle": "Échanger module et phase avec une image B",
+"type": "coche"
+},
+{
+"aide": "Une forme toute faite, avec les mêmes réglages a, p et orientation.",
+"cle": "image_b",
+"defaut": "radiogalaxie",
+"options": [
+[
+"point (un pixel au centre)",
+"point"
+],
+[
+"fente (largeur a, longueur n / 4)",
+"fente"
+],
+[
+"double fente (largeur a, écart d = p)",
+"double_fente"
+],
+[
+"réseau (traits de largeur a, période p)",
+"reseau"
+],
+[
+"disque (rayon a)",
+"disque"
+],
+[
+"anneau (rayon a, 2 pixels d’épaisseur)",
+"anneau"
+],
+[
+"hexagones du JWST (diamètre 2a)",
+"jwst"
+],
+[
+"sinusoïde (période p)",
+"sinusoide"
+],
+[
+"radiogalaxie (modèle, racine carrée)",
+"radiogalaxie"
+],
+[
+"nébuleuse (modèle, racine carrée)",
+"nebuleuse"
+]
+],
+"type": "choix"
 }
 ]
 },
