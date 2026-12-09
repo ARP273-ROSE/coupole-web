@@ -1,5 +1,6 @@
 """Références de « Foyers et trains de miroirs », tirées du noyau sans Qt de Coupole
-(coupole/modules/anim/trains_miroirs.py) : chaîne paraxiale, foyers, tracés de rayons, éventails, coniques, positions,
+(coupole/modules/anim/trains_miroirs.py) : chaîne paraxiale, foyers, tracés de rayons, éventails
+(M2 à sa place, écarté ou décentré), image de l'étoile, coniques, positions,
 vitesses et rotation de champ.  Les tests TypeScript (tests/unit/foyers.test.ts) refont les mêmes calculs avec
 src/calc/trains_miroirs.ts.
 
@@ -13,6 +14,8 @@ import sys
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parents[1]
+CAS_M2 = [('rc', 10.0, 0.001, 0.0), ('rc', 0.0, 0.0, 0.001), ('cassegrain', 7.5, 0.0282, -0.004), ('rc', 15.0, -0.03, 0.01),
+          ('newton', 10.0, 0.0, 0.0), ('rc', 10.0, 0.0, 0.0)]
 CAS_ROTATION = [(-24.62, -40.0, 1.0), (-24.62, -24.0, 0.05), (49.31, 20.0, -3.0), (49.31, 85.0, 4.5), (0.0, 10.0, -5.5)]
 
 
@@ -29,6 +32,11 @@ def main(coupole: Path) -> None:
         'traces': {c: [T.tracer(c, p, th / 60 * 3.141592653589793 / 180) for p in (-3.7, 0.9, 2.5) for th in (0.0, 7.5)]
                    for c in T.COMBINAISONS},
         'eventails': {c: {str(th): T.eventail(c, th) for th in (0.0, 3.3, 15.0)} for c in T.COMBINAISONS},
+        'm2': [{'comb': c, 'champ': th, 'ecart': ec, 'decentre': de, 'eventail': T.eventail(c, th, ec, de),
+                'image_etoile': list(T.image_etoile(c, th, ec, de)), 'image_paraxiale': T.image_paraxiale(c, th, ec, de),
+                'foyer_deplace': T.foyer_deplace(c, ec), 'focale': T.focale(c, ec),
+                'traces': [T.tracer(c, p, th / 60 * 3.141592653589793 / 180, ec, de) for p in (-3.1, 1.7)]}
+               for c, th, ec, de in CAS_M2],
         'rotation': [{'lat': lat, 'dec': dec, 'h': h,
                       'positions': list(T.positions(lat, dec, h)), 'derivees': list(T.derivees(lat, dec, h)),
                       'taux': {k: T.taux_rotation(k, lat, dec, h) for k in T.FOYERS},

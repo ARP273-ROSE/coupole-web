@@ -100,6 +100,47 @@ describe('Newton, Cassegrain, Ritchey-Chrétien', () => {
   });
 });
 
+describe('M2 déplacé (écartement, décentrement) et image de l’étoile', () => {
+  test('identiques au bureau (1e-9 près : libm et sommes compensées de Python 3.12)', () => {
+    for (const c of R.m2) {
+      const e = T.eventail(c.comb, c.champ, c.ecart, c.decentre);
+      liste(e.eps, c.eventail.eps, 1e-7, 1e-9);
+      liste(e.residus, c.eventail.residus, 1e-6, 1e-9);
+      for (const k of ['etalement', 'etalement_net', 'mise_au_point', 'image']) proche((e as any)[k], c.eventail[k], 1e-9, 1e-9);
+      liste(T.image_etoile(c.comb, c.champ, c.ecart, c.decentre), c.image_etoile, 1e-9, 1e-9);
+      proche(T.image_paraxiale(c.comb, c.champ, c.ecart, c.decentre), c.image_paraxiale, 1e-9, 1e-9);
+      proche(T.foyer_deplace(c.comb, c.ecart), c.foyer_deplace, 1e-9, 1e-9);
+      proche(T.focale(c.comb, c.ecart), c.focale, 1e-12, 1e-9);
+      [-3.1, 1.7].forEach((p, i) => {
+        const [pts, xi] = T.tracer(c.comb, p, ((c.champ / 60) * Math.PI) / 180, c.ecart, c.decentre);
+        points(pts, c.traces[i][0], 1e-9);
+        proche(xi, c.traces[i][1], 1e-9, 1e-9);
+      });
+    }
+  });
+  test('SageMath : foyer paraxial exact, éventails en 100 bits', () => {
+    const s = S.m2;
+    for (const [ec, v] of Object.entries(s.foyer_deplace_mm) as [string, number][]) proche(1000 * T.foyer_deplace('rc', Number(ec)), v, 1e-9, 1e-9);
+    expect(T.foyer_deplace('newton', 0.01)).toBe(0);
+    expect(Math.abs(s.cass_par_m2_mm)).toBeLessThan(4.0); // M2 écarté de 28,2 mm : le foyer arrive au Cassegrain
+    for (const c of s.cas) {
+      const e = T.eventail(c.comb, c.champ, c.ecart, c.decentre);
+      expect(Math.abs(1000 * e.image - c.image_mm)).toBeLessThan(1e-6);
+      expect(Math.abs(1e6 * e.etalement - c.etalement_um)).toBeLessThan(1e-5);
+      expect(Math.abs(1e6 * e.etalement_net - c.etalement_net_um)).toBeLessThan(1e-5);
+      expect(Math.abs(1000 * e.mise_au_point - c.mise_au_point_mm)).toBeLessThan(1e-6);
+      const dx = T.image_paraxiale(c.comb, c.champ, c.ecart, c.decentre) - T.image_paraxiale(c.comb, c.champ);
+      expect(Math.abs(1000 * dx - c.deplacement_image_mm)).toBeLessThan(1e-6);
+    }
+  });
+  test('sans déplacement, rien ne change ; l’image de l’étoile est hors de l’axe (f θ)', () => {
+    expect(T.eventail('rc', 10.0, 0.0, 0.0)).toEqual(T.eventail('rc', 10.0));
+    const [x, y] = T.image_etoile('rc', 10.0);
+    expect(Math.abs(x - T.focale('rc') * ((10 / 60) * Math.PI) / 180)).toBeLessThan(0.003);
+    expect(Math.abs(y - T.chaine().y_foyer)).toBeLessThan(0.04); // meilleur plan à 33 mm du plan nominal
+  });
+});
+
 describe('rotation de champ', () => {
   test('identique au bureau', () => {
     for (const r of R.rotation) {

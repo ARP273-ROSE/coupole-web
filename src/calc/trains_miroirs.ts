@@ -207,11 +207,14 @@ export function coniques(comb: string): [number, number | null] {
   return [K1, K2];
 }
 
-export function focale(comb: string): number {
-  return comb === 'newton' ? R1 / 2.0 : chaine().efl;
+/** Focale (m) ; M2 écarté de M1 de `ecart` (m) : focale de la chaîne paraxiale ainsi déréglée. */
+export function focale(comb: string, ecart = 0.0): number {
+  return comb === 'newton' ? R1 / 2.0 : chaine(ecart).efl;
 }
 
-export function intersecte(px: number, py: number, ux: number, uy: number, sommet: number, R: number, K: number): [number, number, number, number] {
+/** Conique d'axe à l'abscisse `decal` (sommet en y = sommet) touchée par le rayon (p, u) : point et direction réfléchie. */
+export function intersecte(px: number, py: number, ux: number, uy: number, sommet: number, R: number, K: number, decal = 0.0): [number, number, number, number] {
+  px = px - decal;
   const w0 = py - sommet;
   const a = ux * ux + (1.0 + K) * uy * uy;
   const b = px * ux - R * uy + (1.0 + K) * w0 * uy;
@@ -239,10 +242,17 @@ export function intersecte(px: number, py: number, ux: number, uy: number, somme
   nx /= nn;
   ny /= nn;
   const s = ux * nx + uy * ny;
-  return [x, sommet + w, ux - 2.0 * s * nx, uy - 2.0 * s * ny];
+  return [x + decal, sommet + w, ux - 2.0 * s * nx, uy - 2.0 * s * ny];
 }
 
-export function tracer(comb: string, p: number, theta: number): [Point[], number] {
+export const ECART_MAX = 0.03; // m : M2 écarté de M1 de ± 30 mm (le VLT avance M2 de 28,2 mm pour son Cassegrain)
+export const DECENTRE_MAX = 0.01; // m : M2 décentré de ± 10 mm dans le plan méridien
+
+/**
+ * Rayon méridien de hauteur p (m), champ θ (rad) : points du trajet et abscisse au plan focal paraxial nominal (le
+ * détecteur, fixe).  M2 écarté de `ecart` (m, le long de l'axe) et décentré de `decentre` (m) ; ignoré pour le Newton.
+ */
+export function tracer(comb: string, p: number, theta: number, ecart = 0.0, decentre = 0.0): [Point[], number] {
   const y0 = DISTANCE_M1_M2 + 1.0;
   const ux = Math.sin(theta),
     uy = -Math.cos(theta);
@@ -253,7 +263,7 @@ export function tracer(comb: string, p: number, theta: number): [Point[], number
   let plan: number;
   if (comb === 'newton') plan = R1 / 2.0;
   else {
-    const [x2, y2, wx, wy] = intersecte(x1, y1, vx, vy, DISTANCE_M1_M2, R2, k2!);
+    const [x2, y2, wx, wy] = intersecte(x1, y1, vx, vy, DISTANCE_M1_M2 + ecart, R2, k2!, decentre);
     pts.push([x2, y2]);
     x1 = x2;
     y1 = y2;
@@ -282,11 +292,21 @@ export interface Eventail {
   image: number;
 }
 
-export function eventail(comb: string, champ_arcmin: number): Eventail {
+/** Abscisse (m) de l'image paraxiale au plan focal nominal : moyenne des rayons à ± 1 mm sur la pupille. */
+export function image_paraxiale(comb: string, champ_arcmin: number, ecart = 0.0, decentre = 0.0): number {
   const th = ((champ_arcmin / 60.0) * Math.PI) / 180.0;
-  const ref = 0.5 * (tracer(comb, 1e-3, th)[1] + tracer(comb, -1e-3, th)[1]);
+  return 0.5 * (tracer(comb, 1e-3, th, ecart, decentre)[1] + tracer(comb, -1e-3, th, ecart, decentre)[1]);
+}
+
+/**
+ * Aberration transverse méridienne au plan focal nominal, puis au meilleur plan (droite des moindres carrés ôtée) ;
+ * `mise_au_point` est comptée vers la lumière qui arrive.
+ */
+export function eventail(comb: string, champ_arcmin: number, ecart = 0.0, decentre = 0.0): Eventail {
+  const th = ((champ_arcmin / 60.0) * Math.PI) / 180.0;
+  const ref = image_paraxiale(comb, champ_arcmin, ecart, decentre);
   const ps = grille_pupille();
-  const eps = ps.map((p) => tracer(comb, p, th)[1] - ref);
+  const eps = ps.map((p) => tracer(comb, p, th, ecart, decentre)[1] - ref);
   const n = ps.length;
   let sp = 0,
     se = 0,
@@ -299,7 +319,7 @@ export function eventail(comb: string, champ_arcmin: number): Eventail {
   const pente = (n * spe - sp * se) / (n * spp - sp * sp);
   const origine = (se - pente * sp) / n;
   const res = ps.map((p, i) => eps[i]! - (origine + pente * p));
-  const f = focale(comb);
+  const f = focale(comb, ecart);
   return {
     p: ps, eps, residus: res,
     etalement: Math.max(...eps) - Math.min(...eps),
@@ -307,6 +327,38 @@ export function eventail(comb: string, champ_arcmin: number): Eventail {
     mise_au_point: -pente * f,
     image: ref,
   };
+}
+
+/**
+ * Image de l'étoile au champ θ (repère déplié) : au meilleur plan de l'éventail (plan nominal décalé de la mise au
+ * point, vers la lumière qui arrive), abscisse moyenne des rayons de l'éventail sur ce plan.  Là convergent les rayons.
+ */
+export function image_etoile(comb: string, champ_arcmin: number, ecart = 0.0, decentre = 0.0, e: Eventail | null = null): [number, number] {
+  const ev = e ?? eventail(comb, champ_arcmin, ecart, decentre);
+  const th = ((champ_arcmin / 60.0) * Math.PI) / 180.0;
+  const xs: number[] = [],
+    ts: number[] = [];
+  let sens = 0.0,
+    plan = 0.0;
+  for (const p of ev.p) {
+    const pts = tracer(comb, p, th, ecart, decentre)[0];
+    const [xa, ya] = pts[pts.length - 2]!,
+      [xb, yb] = pts[pts.length - 1]!;
+    xs.push(xb);
+    ts.push((xb - xa) / (yb - ya));
+    sens = yb > ya ? 1.0 : -1.0;
+    plan = yb;
+  }
+  const dy = -sens * ev.mise_au_point;
+  let somme = 0.0;
+  for (let i = 0; i < xs.length; i++) somme += xs[i]! + dy * ts[i]!;
+  return [somme / xs.length, plan + dy];
+}
+
+/** Déplacement (m, le long de y) du foyer paraxial sur l'axe quand M2 est écarté de `ecart` (0 pour le Newton). */
+export function foyer_deplace(comb: string, ecart = 0.0): number {
+  if (comb === 'newton') return 0.0;
+  return chaine(ecart).y_foyer - chaine().y_foyer;
 }
 
 export function coma_parabole_sec(champ_arcmin: number, f_d: number): number {

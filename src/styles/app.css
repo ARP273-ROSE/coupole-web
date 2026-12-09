@@ -1170,6 +1170,21 @@ select option {
   color: var(--texte);
 }
 
+/* réglage bloqué (choix, saisie, interrupteur) : visiblement inactif, comme les curseurs (.reglage[data-inactif]) */
+select:disabled,
+.saisie input:disabled,
+.interrupteur input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reglage.liste:has(select:disabled) > label,
+.reglage.saisie:has(input:disabled) > label,
+.interrupteur:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .saisie input {
   width: 100%;
   min-height: 40px;

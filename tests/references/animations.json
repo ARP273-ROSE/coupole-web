@@ -54203,20 +54203,28 @@ false
 14.8
 ],
 [
+"ecart",
+12.6
+],
+[
+"decentre",
+5.4
+],
+[
 "latitude",
-37.29
+19.03
 ],
 [
 "declinaison",
-48.1
+-12.8
 ],
 [
 "horaire",
-1.28
+-1.67
 ],
 [
 "pose",
-78.0
+172.0
 ]
 ],
 "en": {
@@ -54271,11 +54279,11 @@ false
 [
 [
 "Position (azimuth from south towards west)",
-"altitude 72.3°, azimuth 133.7°"
+"altitude 49.7°, azimuth −39.7°"
 ],
 [
 "Parallactic angle p",
-"120.6°"
+"−38.3°"
 ],
 [
 "Field rotation rate",
@@ -54283,15 +54291,15 @@ false
 ],
 [
 "Rate right now",
-"19.05″ per second, i.e. 19.05° per hour"
+"−8.19″ per second, i.e. −8.19° per hour"
 ],
 [
 "Rotation during the exposure",
-"24.41° in 78 min"
+"−21.26° in 172 min"
 ],
 [
 "Without derotator: arc of a star at the edge of the field",
-"25.6″ (edge of the published field, 1.0′ from the centre)"
+"22.3″ (edge of the published field, 1.0′ from the centre)"
 ],
 [
 "Earth’s rotation",
@@ -54452,6 +54460,32 @@ false
 "valeur": 10.0
 },
 {
+"aide": "M2 moved away from M1 (+) or towards it (−) along the axis, in mm. The focus moves about 1 + m² ≈ 70 times as much (m = 8.33, magnification of M2): that is how a Cassegrain is focused. At +28.2 mm, the focus reaches the VLT’s Cassegrain focus. The detector stays at the nominal plane: the image spreads there (defocus), and the conic constants, matched for the nominal position, leave some spherical aberration.",
+"cle": "ecart",
+"dec": 1,
+"defaut": 0.0,
+"libelle": "M2 spacing",
+"log": false,
+"maxi": 30.0,
+"mini": -30.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 0.0
+},
+{
+"aide": "M2 shifted sideways, in the plane of the drawing, in mm. The image moves about (m − 1) times as much and turns comet-shaped (coma) even at the centre of the field: that is why M2 is kept centred (collimation).",
+"cle": "decentre",
+"dec": 1,
+"defaut": 0.0,
+"libelle": "M2 decentre",
+"log": false,
+"maxi": 10.0,
+"mini": -10.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 0.0
+},
+{
 "aide": "Paranal by default, −24°37′ (VLT Report 63). Try your own latitude as well.",
 "cle": "latitude",
 "dec": 2,
@@ -54557,11 +54591,11 @@ false
 [
 [
 "Position (azimut compté du sud vers l’ouest)",
-"hauteur 72,3°, azimut 133,7°"
+"hauteur 49,7°, azimut −39,7°"
 ],
 [
 "Angle parallactique p",
-"120,6°"
+"−38,3°"
 ],
 [
 "Vitesse de rotation du champ",
@@ -54569,15 +54603,15 @@ false
 ],
 [
 "Vitesse en ce moment",
-"19,05″ par seconde, soit 19,05° par heure"
+"−8,19″ par seconde, soit −8,19° par heure"
 ],
 [
 "Rotation pendant la pose",
-"24,41° en 78 min"
+"−21,26° en 172 min"
 ],
 [
 "Sans dérotateur : arc d’une étoile au bord du champ",
-"25,6″ (bord du champ publié, à 1,0′ du centre)"
+"22,3″ (bord du champ publié, à 1,0′ du centre)"
 ],
 [
 "Rotation de la Terre",
@@ -54736,6 +54770,32 @@ false
 "type": "curseur",
 "unite": "′",
 "valeur": 10.0
+},
+{
+"aide": "M2 éloigné de M1 (+) ou rapproché (−) le long de l’axe, en mm. Le foyer bouge environ 1 + m² ≈ 70 fois plus (m = 8,33, grandissement de M2) : c’est ainsi qu’on met au point un Cassegrain. À +28,2 mm, le foyer arrive au Cassegrain du VLT. Le détecteur reste au plan nominal : l’image s’y étale (défocalisation), et les coniques, accordées pour la position nominale, laissent un peu d’aberration sphérique.",
+"cle": "ecart",
+"dec": 1,
+"defaut": 0.0,
+"libelle": "Écartement de M2",
+"log": false,
+"maxi": 30.0,
+"mini": -30.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 0.0
+},
+{
+"aide": "M2 déplacé de côté, dans le plan du schéma, en mm. L’image se déplace d’environ (m − 1) fois autant et devient comète (coma) même au centre du champ : c’est pourquoi on règle le centrage de M2 (la collimation).",
+"cle": "decentre",
+"dec": 1,
+"defaut": 0.0,
+"libelle": "Décentrement de M2",
+"log": false,
+"maxi": 10.0,
+"mini": -10.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 0.0
 },
 {
 "aide": "Par défaut Paranal, −24°37′ (VLT Report 63). Essayez aussi la latitude de chez vous.",

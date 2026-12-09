@@ -310,7 +310,7 @@
   "beta": 0.2987535644343577
  },
  "rotation": {
-  "formules_ecart_max": 9.466330862652142e-30,
+  "formules_ecart_max": 6.310887241768095e-30,
   "omega_sec": 15.04106687606545,
   "cas": [
    {
@@ -412,5 +412,77 @@
    "coude_ON": -23.21,
    "coude_OS": -23.27
   }
+ },
+ "m2": {
+  "foyer_deplace_mm": {
+   "0.001": 70.20596067565603,
+   "-0.001": -70.7144821641705,
+   "0.0282": 1803.6754365529273,
+   "-0.03": -2370.839648151171
+  },
+  "un_plus_m2": 70.45929069258835,
+  "cas": [
+   {
+    "comb": "rc",
+    "champ": 10.0,
+    "ecart": 0.001,
+    "decentre": 0.0,
+    "image_mm": 349.17874357604785,
+    "deplacement_image_mm": 0.042999231143105304,
+    "etalement_um": 6713.57154918734,
+    "etalement_net_um": 66.52513860471521,
+    "etalement_net_sec": 0.11475459895736904,
+    "mise_au_point_mm": 101.34135852496065
+   },
+   {
+    "comb": "rc",
+    "champ": 0.0,
+    "ecart": 0.0,
+    "decentre": 0.001,
+    "image_mm": -7.334224313976842,
+    "deplacement_image_mm": -7.334224313976842,
+    "etalement_um": 459.5005384740079,
+    "etalement_net_um": 457.9770060195569,
+    "etalement_net_sec": 0.7871203536196841,
+    "mise_au_point_mm": 0.045964207778798186
+   },
+   {
+    "comb": "rc",
+    "champ": 10.0,
+    "ecart": 0.0,
+    "decentre": -0.01,
+    "image_mm": 422.5031662955515,
+    "deplacement_image_mm": 73.36742195064676,
+    "etalement_um": 6433.268467474112,
+    "etalement_net_um": 4589.255358329315,
+    "etalement_net_sec": 7.8875058202047486,
+    "mise_au_point_mm": 48.941323856824106
+   },
+   {
+    "comb": "cassegrain",
+    "champ": 0.0,
+    "ecart": 0.0282,
+    "decentre": 0.0,
+    "image_mm": 0.0,
+    "deplacement_image_mm": 0.0,
+    "etalement_um": 127924.2204665011,
+    "etalement_net_um": 1742.4595384870993,
+    "etalement_net_sec": 3.3038852519191497,
+    "mise_au_point_mm": 1763.1988110333382
+   },
+   {
+    "comb": "rc",
+    "champ": 7.5,
+    "ecart": 0.01,
+    "decentre": 0.003,
+    "image_mm": 240.14462465378227,
+    "deplacement_image_mm": -21.696491631120736,
+    "etalement_um": 46303.64253145596,
+    "etalement_net_um": 1861.2845690025867,
+    "etalement_net_sec": 3.316069635703428,
+    "mise_au_point_mm": 679.3029920695872
+   }
+  ],
+  "cass_par_m2_mm": 3.6754365529271946
  }
 }

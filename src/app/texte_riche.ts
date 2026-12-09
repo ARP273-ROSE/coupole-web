@@ -64,7 +64,7 @@ const VALEUR_FORMULE = /^[\p{L}\p{N}\s₀-₉⁰-⁹⁻ⁿ½⅓⅔√()[\],.·×
 function estFormule(s: string): boolean {
   if (!VALEUR_FORMULE.test(s) || !/[=∝√]/.test(s)) return false;
   // un nombre suivi d'une unité (« 10,0 pc », « 33 al », « 12 h ») : c'est un résultat, pas une formule
-  if (/\d\s*(?:[A-Za-z]{2,}|[hs]\b|min\b)/.test(s.replace(/log₁₀|log|sin|cos|tan/g, ''))) return false;
+  if (/\d\s*(?:[A-Za-zµμ]{2,}|[hs]\b|min\b)/.test(s.replace(/log₁₀|log|sin|cos|tan/g, ''))) return false;
   if (/[\d⁰-⁹]\s*[A-Za-z]{1,3}(?:\/[A-Za-z]+)?\s*$/.test(s)) return false;
   // pas de mots de plus de trois lettres (sauf fonctions) : sinon c'est une phrase
   return !s.split(/[^\p{L}]+/u).some((w) => w.length > 3 && !['asin', 'acos', 'atan'].includes(w));

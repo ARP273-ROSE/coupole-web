@@ -1112,3 +1112,17 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
 - Vitest 1 607/1 607 (un échec transitoire au premier passage, machine chargée, non reproduit en 3 passages), tsc,
   build, e2e td.spec + bricoler.spec 75 réussis / 6 sautés.
 - Reste avant le tag : rien ; poussé sur main (déploiement Pages), tag et Release à poser.
+
+## 09/12/2026 — Foyers et trains de miroirs : correctifs du retour iPad et M2 réglable (non publié)
+- Jumeau des correctifs de Coupole (même calcul, mêmes textes réexportés) : point « image de l'étoile à θ » là où
+  convergent les rayons (`image_etoile`, il était sur l'axe, 349 mm à côté à 10′), cercle « foyer sur l'axe », tirets
+  « détecteur » ; réglages sans effet masqués (setVisible) au lieu de grisés ; « foyer Nasmyth » gardé dans son cadre
+  (`etiquette_cadre`) ; barres de transmission sur deux rangs quand les noms se chevauchent (iPad) ; `estFormule` :
+  « µm » reconnu comme unité.
+- Réglages « Écartement de M2 » (± 30 mm) et « Décentrement de M2 » (± 10 mm), défaut 0, Cassegrain et RC : tracé
+  exact, détecteur fixe, résidus agrandis × 10ⁿ dans l'éventail, valeur « M2 déplacé » (RC : +1 mm → foyer +70,2 mm ;
+  +28,2 mm → foyer Cassegrain du VLT ; décentrement 1 mm → image −7,33 mm, coma 0,79″).
+- CSS : `select`, saisies et interrupteurs désactivés enfin visibles (opacité, curseur interdit, libellé atténué) ;
+  avant, un choix désactivé paraissait actif.
+- Tests : `foyers.test.ts` (+3 : bureau à 1e-9, SageMath, défaut inchangé), références `foyers_reference.json`
+  (`references_foyers.py`, cas M2), `foyers_sage.json`, `animations.json` (telescopefoci) ; vitest 1 610, tsc, build.
