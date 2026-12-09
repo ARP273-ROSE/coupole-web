@@ -64,9 +64,9 @@ export class Lentilles extends Animation {
 
   private reglagesUtiles(): void {
     const c = this.m() === 'chromatisme';
-    this.lentille.setEnabled(c);
-    for (const w of [this.focale, this.diametre]) w.setEnabled(c);
-    for (const w of [this.diametre_fd, this.rapport, this.pixel, this.seeing, this.lam]) w.setEnabled(!c);
+    this.lentille.setVisible(c);
+    for (const w of [this.focale, this.diametre]) w.setVisible(c);
+    for (const w of [this.diametre_fd, this.rapport, this.pixel, this.seeing, this.lam]) w.setVisible(!c);
   }
 
   // ------------------------------------------------------------ valeurs

@@ -43,12 +43,12 @@ export class Filtres extends Animation {
 
   private etat(): void {
     const s = this.source.currentData();
-    this.t.setEnabled(s === 'corps_noir');
-    this.lc.setEnabled(s === 'gauss');
-    this.largeur.setEnabled(s === 'gauss');
+    this.t.setVisible(s === 'corps_noir');
+    this.lc.setVisible(s === 'gauss');
+    this.largeur.setVisible(s === 'gauss');
     const g = this.cases.gauss!.isChecked();
-    this.fc.setEnabled(g);
-    this.fl.setEnabled(g);
+    this.fc.setVisible(g);
+    this.fl.setVisible(g);
   }
 
   override reglage_change(): void {

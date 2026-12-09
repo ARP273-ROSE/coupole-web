@@ -58,7 +58,11 @@ export class ModuleDistance extends Animation {
       this.d.borner(D_MIN, D_MAX);
     }
     const verrouille = v === 'M' ? this.M : v === 'm' ? this.m : this.d;
-    for (const w of [this.m, this.M, this.d]) w.setEnabled(w !== verrouille);
+    // la grandeur verrouillée reste visible (sa valeur compte) mais bloquée, et son libellé dit pourquoi
+    for (const [w, cle] of [[this.m, 'anim_stellarmag_m'], [this.M, 'anim_stellarmag_M'], [this.d, 'anim_stellarmag_d']] as [Reglage, string][]) {
+      w.setEnabled(w !== verrouille);
+      w.setLibelle(w === verrouille ? tr('anim_stellarmag_verrouillee', { g: tr(cle) }) : tr(cle));
+    }
     this.occupe = false;
   }
 

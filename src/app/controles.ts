@@ -46,10 +46,12 @@ export function vueReglage(r: Reglage): Vue {
   const boite = h('span', { class: 'champ-nombre' }, champ, r.unite ? h('span', { class: 'unite', 'aria-hidden': 'true', text: r.unite }) : null);
   // repères sous la glissière (v₁ et v₂ du canon de Newton) : décoratifs, décrits aussi dans aria-valuetext
   const reperes = h('div', { class: 'reperes', 'aria-hidden': 'true' });
+  const libelle = h('label', { for: id }, ...enrichir(r.texte));
+  let texteLibelle = r.texte;
   const el = h(
     'div',
     { class: 'reglage' },
-    h('div', { class: 'ligne' }, h('label', { for: id }, ...enrichir(r.texte)), boite),
+    h('div', { class: 'ligne' }, libelle, boite),
     curseur,
     reperes,
     r.aide ? h('span', { class: 'visuellement-cache', id: idAide, text: r.aide }) : null,
@@ -80,6 +82,11 @@ export function vueReglage(r: Reglage): Vue {
       reperes.hidden = rep.length === 0;
     }
     if (!saisieEnCours) champ.value = texteNombre(r.valeurChamp(), r.dec);
+    if (r.texte !== texteLibelle) {
+      texteLibelle = r.texte;
+      libelle.replaceChildren(...enrichir(r.texte));
+      champ.setAttribute('aria-label', r.texte + (r.unite ? ` (${r.unite})` : ''));
+    }
     curseur.disabled = !r.actif;
     champ.disabled = !r.actif;
     el.dataset.inactif = String(!r.actif);

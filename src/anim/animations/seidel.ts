@@ -59,6 +59,7 @@ export class Seidel extends Animation {
     this.c_log = this.coche('log', false);
     this.b_foyer = this.bouton('anim_aberrations_meilleur', () => this.meilleur_foyer());
     this.montage.currentIndexChanged.connect(() => this.reglagesUtiles());
+    this.champ.valueChanged.connect(() => this.libellesH0());
     this.reglagesUtiles();
   }
 
@@ -68,10 +69,20 @@ export class Seidel extends Animation {
 
   private reglagesUtiles(): void {
     const t = this.m() === 'telescopes';
-    this.telescope.setEnabled(t);
-    for (const w of [this.w040, this.w131, this.w222, this.w220, this.w311, this.defocus, this.b_foyer]) w.setEnabled(!t);
-    this.champ.setEnabled(!t);
-    for (const w of [this.c_rayons, this.c_log]) w.setEnabled(this.m() === 'point');
+    this.telescope.setVisible(t);
+    for (const w of [this.w040, this.w131, this.w222, this.w220, this.w311, this.defocus, this.b_foyer]) w.setVisible(!t);
+    this.champ.setVisible(!t);
+    for (const w of [this.c_rayons, this.c_log]) w.setVisible(this.m() === 'point');
+    this.libellesH0();
+  }
+
+  /** Image d'un point au centre du champ (H = 0) : les termes en H n'agissent pas ; leur libellé le dit. */
+  private libellesH0(): void {
+    const h0 = this.m() === 'point' && this.champ.value() === 0.0;
+    for (const k of ['w131', 'w222', 'w220', 'w311'] as const) {
+      const t = tr('anim_aberrations_' + k);
+      this[k].setLibelle(h0 ? tr('anim_aberrations_sans_effet_h0', { t }) : t);
+    }
   }
 
   // ------------------------------------------------------------ état

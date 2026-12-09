@@ -50,7 +50,7 @@ export class Chirp extends Animation {
 
   private reglages_utiles(): void {
     const libre = this.systeme.currentData() === 'libre';
-    for (const w of [this.m1, this.m2, this.distance]) w.setEnabled(libre);
+    for (const w of [this.m1, this.m2, this.distance]) w.setVisible(libre);
   }
 
   override reglage_change(): void {

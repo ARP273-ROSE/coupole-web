@@ -66,11 +66,11 @@ export class RayonsX extends Animation {
 
   private reglages_utiles(): void {
     const m = this.m();
-    this.revetement.setEnabled(m !== 'masque');
-    this.energie.setEnabled(m !== 'masque');
-    this.angle.setEnabled(m === 'reflexion');
-    this.telescope.setEnabled(m === 'wolter');
-    for (const w of [this.scene, this.decalage, this.coups]) w.setEnabled(m === 'masque');
+    this.revetement.setVisible(m !== 'masque');
+    this.energie.setVisible(m !== 'masque');
+    this.angle.setVisible(m === 'reflexion');
+    this.telescope.setVisible(m === 'wolter');
+    for (const w of [this.scene, this.decalage, this.coups]) w.setVisible(m === 'masque');
   }
 
   e_ev(): number {

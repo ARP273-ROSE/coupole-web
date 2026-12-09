@@ -50,6 +50,9 @@ export class OrbiteKepler extends Animation {
     this.c_systeme = this.coche('systeme', false);
     this.balayage = this.curseur('balayage', 0.02, 0.5, 0.125, { dec: 3, cle_texte: 'anim_kepler_balayage' });
     this.c_balayer = this.coche('balayer', false);
+    // la durée d'un secteur ne sert que si l'on balaie les aires : masquée sinon
+    this.c_balayer.toggled.connect(() => this.balayage.setVisible(this.c_balayer.isChecked()));
+    this.balayage.setVisible(this.c_balayer.isChecked());
     this.bouton('anim_kepler_effacer', () => this.effacer());
     this.f = 0.0;
     this.aires = [];

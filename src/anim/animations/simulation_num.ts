@@ -96,11 +96,11 @@ export class SimulationNum extends Animation {
 
   private reglages_utiles(): void {
     const o = this.m() === 'orbite';
-    this.systeme.setEnabled(o);
-    this.excentricite.setEnabled(o && this.systeme.currentData() === 'kepler');
-    this.pas_n.setEnabled(o);
-    this.periodes.setEnabled(o);
-    for (const w of [this.schema, this.profil, this.cases, this.courant]) w.setEnabled(!o);
+    this.systeme.setVisible(o);
+    this.excentricite.setVisible(o && this.systeme.currentData() === 'kepler');
+    this.pas_n.setVisible(o);
+    this.periodes.setVisible(o);
+    for (const w of [this.schema, this.profil, this.cases, this.courant]) w.setVisible(!o);
   }
 
   override reglage_change(): void {

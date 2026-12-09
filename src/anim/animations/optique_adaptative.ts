@@ -76,7 +76,7 @@ export class OptiqueAdaptative extends Animation {
   }
 
   private utiles(): void {
-    this.c_tt.setEnabled(this.guide.currentData() === 'laser');
+    this.c_tt.setVisible(this.guide.currentData() === 'laser');
   }
 
   override etat_initial(): void {

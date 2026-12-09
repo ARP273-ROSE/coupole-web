@@ -65,6 +65,9 @@ export class Configurations extends Animation {
     this.p_cible.activated.connect(() => this.prereglage(this.p_cible, this.a_cible));
     this.action = this.choix('action', [['anim_configurationssimulator_continuer', 'continuer'], ['anim_configurationssimulator_arreter', 'arreter'], ['anim_configurationssimulator_pause', 'pause']], 'continuer');
     this.duree_pause = this.curseur('duree_pause', 1.0, 15.0, 5.0, { dec: 0, unite: 's' });
+    // la durée de la pause ne sert qu'à l'action « pause » : masquée sinon
+    this.action.currentIndexChanged.connect(() => this.duree_pause.setVisible(this.action.currentData() === 'pause'));
+    this.duree_pause.setVisible(this.action.currentData() === 'pause');
     this.c_elong = this.coche('elongation', true);
     this.t = 0.0;
   }

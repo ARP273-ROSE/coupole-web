@@ -45,6 +45,11 @@ export class VitessesRadiales extends Animation {
     this.e = this.curseur('e', 0.0, 0.9, 0.0, { dec: 3 });
     this.i = this.curseur('i', 0.0, 90.0, 90.0, { dec: 1, unite: '°' });
     this.w = this.curseur('omega', 0.0, 360.0, 0.0, { dec: 1, unite: '°' });
+    // orbite circulaire : le périastre n'existe pas, ω est sans effet ; le libellé le dit
+    const t_w = this.w.texte;
+    const libelle_w = (): void => this.w.setLibelle(this.e.value() === 0.0 ? tr('anim_c_omega_e0', { t: t_w }) : t_w);
+    this.e.valueChanged.connect(libelle_w);
+    libelle_w();
     this.bruit = this.curseur('bruit', 0.0, 50.0, 3.0, { dec: 1, unite: 'm·s⁻¹' });
     this.n_mesures = this.curseur('mesures', 0.0, 200.0, 40.0, { dec: 0 });
     this.phase = 0.0;

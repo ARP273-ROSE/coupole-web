@@ -67,6 +67,7 @@ export class Interferometrie extends Animation {
     this.blanc_ = null;
     this.t = 0.0;
     this.montage.currentIndexChanged.connect(() => this.reglagesUtiles());
+    this.objet.currentIndexChanged.connect(() => this.reglagesUtiles());
     this.reglagesUtiles();
   }
 
@@ -74,10 +75,13 @@ export class Interferometrie extends Animation {
     return this.montage.currentData() === 'anneaux';
   }
 
-  /** Chaque montage ne montre que ses réglages (la longueur d'onde sert aux deux). */
+  /** Chaque montage ne montre que ses réglages (la longueur d'onde sert aux deux) ; la taille ne sert pas à un point, Δm qu'à un couple. */
   private reglagesUtiles(): void {
     const a = this.anneaux();
-    for (const w of [this.instrument, this.base, this.diametre, this.objet, this.taille, this.dmag, this.c_balayer, this.c_enveloppe]) w.setVisible(!a);
+    const g = this.genre();
+    for (const w of [this.instrument, this.base, this.diametre, this.objet, this.c_balayer, this.c_enveloppe]) w.setVisible(!a);
+    this.taille.setVisible(!a && g !== 'point');
+    this.dmag.setVisible(!a && g === 'couple');
     for (const w of [this.rayon, this.indice, this.cote, this.c_blanche]) w.setVisible(a);
   }
 

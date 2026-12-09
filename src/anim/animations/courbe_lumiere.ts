@@ -37,6 +37,9 @@ export class CourbeLumiere extends Animation {
   override construire(): void {
     this.c_auto = this.coche('auto', false);
     this.pas_mesure = this.curseur('intervalle', 0.05, 2.0, 0.37, { dec: 2, unite: tr('anim_c_jours') });
+    // l'intervalle ne sert qu'aux mesures automatiques : masqué sinon
+    this.c_auto.toggled.connect(() => this.pas_mesure.setVisible(this.c_auto.isChecked()));
+    this.pas_mesure.setVisible(this.c_auto.isChecked());
     this.bruit = this.curseur('bruit', 0.0, 0.05, 0.01, { dec: 3 });
     this.bouton('anim_lightcurve_mesurer', () => this.mesurer());
     this.bouton('anim_lightcurve_effacer', () => this.effacer());

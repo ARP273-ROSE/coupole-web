@@ -297,6 +297,9 @@ export class Synthese extends Animation {
     this.antennes = S.reseau(String(this.reseau_applique));
     this.etat_initial();
     this.montage.currentIndexChanged.connect(() => this.reglagesUtiles());
+    this.ponderation.currentIndexChanged.connect(() => this.reglagesUtiles());
+    this.c_clean.toggled.connect(() => this.reglagesUtiles());
+    this.c_echange.toggled.connect(() => this.reglagesUtiles());
     this.reglagesUtiles();
   }
 
@@ -322,13 +325,19 @@ export class Synthese extends Animation {
     return this.montage.currentData() === 'bricoler';
   }
 
+  /** Chaque montage ne montre que ses réglages ; robuste, itérations et image B seulement quand ils servent. */
   private reglagesUtiles(): void {
     const m = this.montage.currentData();
-    for (const w of [this.reseau, this.lat, this.dec, this.h0, this.h1, this.lam, this.diametre, this.ponderation, this.robuste, this.c_primaire, this.c_clean, this.niter, this.b_ajouter, this.b_retirer])
-      w.setEnabled(m === 'synthese');
-    for (const w of [this.modele, this.champ]) w.setEnabled(m !== 'bricoler');
+    const syn = m === 'synthese',
+      bri = m === 'bricoler';
+    for (const w of [this.reseau, this.lat, this.dec, this.h0, this.h1, this.lam, this.diametre, this.ponderation, this.c_primaire, this.c_clean, this.b_ajouter, this.b_retirer])
+      w.setVisible(syn);
+    this.robuste.setVisible(syn && this.ponderation.currentData() === 'robuste');
+    this.niter.setVisible(syn && this.c_clean.isChecked());
+    for (const w of [this.modele, this.champ]) w.setVisible(!bri);
     for (const w of [this.masque, this.rayon, this.fu, this.fv]) w.setVisible(m === 'fourier');
-    for (const w of [this.forme, this.taille, this.periode, this.angle, this.outil, this.pinceau, this.b_charger, this.b_zero, this.c_echange, this.image_b]) w.setVisible(m === 'bricoler');
+    for (const w of [this.forme, this.taille, this.periode, this.angle, this.outil, this.pinceau, this.b_charger, this.b_zero, this.c_echange]) w.setVisible(bri);
+    this.image_b.setVisible(bri && this.c_echange.isChecked());
   }
 
   override reglage_change(): void {

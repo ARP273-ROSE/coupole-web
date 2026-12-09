@@ -102,6 +102,9 @@ export class LeverHeliaque extends Animation {
     this.jour = this.curseur('jour', 0.0, 364.0, 78.0, { dec: 0, cle_texte: 'anim_c_jour' });
     this.heure = this.curseur('heure', 0.0, 24.0, 5.0, { dec: 2, unite: 'h', cle_texte: 'anim_c_heure' });
     this.c_aube = this.coche('aube', true);
+    // l'heure ne sert que si l'on ne suit pas l'aube : masquée sinon
+    this.c_aube.toggled.connect(() => this.heure.setVisible(!this.c_aube.isChecked()));
+    this.heure.setVisible(!this.c_aube.isChecked());
     this.graphe = null;
   }
 

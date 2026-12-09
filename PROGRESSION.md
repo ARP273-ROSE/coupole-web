@@ -1126,3 +1126,16 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   avant, un choix désactivé paraissait actif.
 - Tests : `foyers.test.ts` (+3 : bureau à 1e-9, SageMath, défaut inchangé), références `foyers_reference.json`
   (`references_foyers.py`, cas M2), `foyers_sage.json`, `animations.json` (telescopefoci) ; vitest 1 610, tsc, build.
+
+## 09/12/2026 — réglages sans effet : masqués, ou signalés quand ils restent pertinents (non publié)
+- Jumeau du bureau (mêmes règles, textes réexportés, `animations.json` régénéré en entier) : `setEnabled` → `setVisible`
+  dans chirp, filtres, explorateur de spectres, interférométrie (taille et Δm selon l'objet), rayons X, microlentille,
+  optique adaptative, lentilles, Seidel, simulation numérique, synthèse d'ouverture ; `setEnabled` ne reste que pour le
+  verrou du module de distance (libellé « … (verrouillée) ») et les boutons du corps noir.
+- `Reglage.setLibelle()` (libellé et `aria-label` mis à jour par la vue) : Seidel « (sans effet à H = 0) », ω « (sans
+  effet si e = 0) ».
+- Masqués selon une case : lever héliaque, Kepler, courbe de lumière, configurations (voir PROGRESSION de Coupole).
+- Vue d'ensemble du Soleil : indication sur la toile (`dessin.indice`) et heure masquée sans étape 3 ou 4 ;
+  Anticythère : l'éclatement bascule en vue de trois quarts.
+- Tests : `reglages_utiles.test.ts` (2) ; vitest 1 612, tsc, build ; balayage Playwright relancé en local sur les
+  19 animations touchées (plus aucun réglage grisé hors verrou).

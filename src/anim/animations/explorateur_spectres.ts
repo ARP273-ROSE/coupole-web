@@ -82,7 +82,7 @@ export class ExplorateurSpectres extends Animation {
 
   private etat(): void {
     const mode = this.mode.currentData();
-    for (const c of Object.values(this.cases)) c.setEnabled(mode !== 'continu');
+    for (const c of Object.values(this.cases)) c.setVisible(mode !== 'continu');
   }
 
   override reglage_change(): void {

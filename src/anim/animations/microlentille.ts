@@ -72,7 +72,7 @@ export class Microlentille extends Animation {
 
   private reglages_utiles(): void {
     const on = this.c_planete.isChecked();
-    for (const w of [this.logq, this.s, this.alpha]) w.setEnabled(on);
+    for (const w of [this.logq, this.s, this.alpha]) w.setVisible(on);
   }
 
   override reglage_change(): void {

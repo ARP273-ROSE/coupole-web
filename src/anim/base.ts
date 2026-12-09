@@ -94,6 +94,13 @@ export class Reglage extends Controle {
   valueChanged = new Signal<[number]>(this);
   private v: number;
 
+  /** Change le libellé affiché (QLabel.setText du bureau). */
+  setLibelle(s: string): void {
+    if (this.texte !== s) {
+      this.texte = s;
+      this.notifierVue();
+    }
+  }
   constructor(
     cle: string,
     groupe: Groupe,
