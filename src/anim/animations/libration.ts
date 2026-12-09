@@ -72,7 +72,9 @@ export class Libration extends Animation {
     const approx = degrees(2.0 * e * Math.sin(this.m()));
     const out: [string, string][] = [
       [tr('anim_libration_v_jour'), tr('anim_libration_jours', { n: nombre(this.jours, 1) })],
-      [tr('anim_libration_v_l'), this.synchrone() ? `${angle(l, 2)} (2e sin M : ${angle(approx, 2)})` : angle(l, 1)],
+      this.synchrone()
+        ? [tr('anim_libration_v_l'), `${angle(l, 2)} (2e sin M : ${angle(approx, 2)})`]
+        : [tr('anim_libration_v_l_sans'), angle(l, 1)],
       [tr('anim_libration_v_b'), angle(b, 2)],
       [tr('anim_libration_v_distance'), `${nombre(lb.distance(this.m(), e), 0)} km`],
       [tr('anim_libration_v_mois'), `${nombre(100.0 * mois, 1)} %`],

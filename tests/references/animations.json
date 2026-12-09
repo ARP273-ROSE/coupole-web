@@ -26861,7 +26861,7 @@ false
 "4.4 days"
 ],
 [
-"Libration in longitude l = ν − M",
+"Libration in longitude, Moon not rotating: l = ν",
 "86.3°"
 ],
 [
@@ -26890,7 +26890,7 @@ false
 "8.9 days"
 ],
 [
-"Libration in longitude l = ν − M",
+"Libration in longitude, Moon not rotating: l = ν",
 "138.7°"
 ],
 [
@@ -27106,7 +27106,7 @@ false
 "4,4 jours"
 ],
 [
-"Libration en longitude l = ν − M",
+"Libration en longitude, Lune sans rotation : l = ν",
 "86,3°"
 ],
 [
@@ -27135,7 +27135,7 @@ false
 "8,9 jours"
 ],
 [
-"Libration en longitude l = ν − M",
+"Libration en longitude, Lune sans rotation : l = ν",
 "138,7°"
 ],
 [
@@ -39282,7 +39282,7 @@ false
 "one turn in 25 772 years (50.29″ per year)"
 ],
 [
-"Shift of the vernal point since 2000",
+"Shift of the vernal point since 2000 (negative: backwards)",
 "−0.36°"
 ],
 [
@@ -39319,7 +39319,7 @@ false
 "one turn in 25 772 years (50.29″ per year)"
 ],
 [
-"Shift of the vernal point since 2000",
+"Shift of the vernal point since 2000 (negative: backwards)",
 "−21.04°"
 ],
 [
@@ -39356,7 +39356,7 @@ false
 "one turn in 25 772 years (50.29″ per year)"
 ],
 [
-"Shift of the vernal point since 2000",
+"Shift of the vernal point since 2000 (negative: backwards)",
 "125.12°"
 ],
 [
@@ -39393,7 +39393,7 @@ false
 "one turn in 25 772 years (50.29″ per year)"
 ],
 [
-"Shift of the vernal point since 2000",
+"Shift of the vernal point since 2000 (negative: backwards)",
 "104.45°"
 ],
 [
@@ -39430,7 +39430,7 @@ false
 "one turn in 25 772 years (50.29″ per year)"
 ],
 [
-"Shift of the vernal point since 2000",
+"Shift of the vernal point since 2000 (negative: backwards)",
 "−0.36°"
 ],
 [
@@ -39513,7 +39513,7 @@ false
 "un tour en 25 772 ans (50,29″ par an)"
 ],
 [
-"Recul du point vernal depuis l’an 2000",
+"Décalage du point vernal depuis l’an 2000 (négatif : recul)",
 "−0,36°"
 ],
 [
@@ -39550,7 +39550,7 @@ false
 "un tour en 25 772 ans (50,29″ par an)"
 ],
 [
-"Recul du point vernal depuis l’an 2000",
+"Décalage du point vernal depuis l’an 2000 (négatif : recul)",
 "−21,04°"
 ],
 [
@@ -39587,7 +39587,7 @@ false
 "un tour en 25 772 ans (50,29″ par an)"
 ],
 [
-"Recul du point vernal depuis l’an 2000",
+"Décalage du point vernal depuis l’an 2000 (négatif : recul)",
 "125,12°"
 ],
 [
@@ -39624,7 +39624,7 @@ false
 "un tour en 25 772 ans (50,29″ par an)"
 ],
 [
-"Recul du point vernal depuis l’an 2000",
+"Décalage du point vernal depuis l’an 2000 (négatif : recul)",
 "104,45°"
 ],
 [
@@ -39661,7 +39661,7 @@ false
 "un tour en 25 772 ans (50,29″ par an)"
 ],
 [
-"Recul du point vernal depuis l’an 2000",
+"Décalage du point vernal depuis l’an 2000 (négatif : recul)",
 "−0,36°"
 ],
 [
