@@ -1144,3 +1144,13 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
 - `b37314b` : précession « Décalage du point vernal … (négatif : recul) » ; libration sans rotation « l = ν ».
   Textes réexportés, `animations.json` régénéré pour precession et libration, `tests/unit/audit_physique.test.ts`.
 - Vitest ciblé (audit_physique + animations : 765) et tsc verts. Détail de l'audit : PROGRESSION de Coupole.
+
+## 10/12/2026 — audit physique : suite donnée aux approximatifs et non sourcés (jumeau de Coupole ba6cabd)
+- Mêmes textes réexportés (`exporter_coupole.py`) et mêmes changements de code : `marechal()` (optique adaptative,
+  « approximation : σ² > 1 rad² »), `f` passé au texte du chirp (dernière orbite stable), `DIAMETRES_REELS` et
+  `exemple_reel()` (cratère : ligne « Cratère réel » quand l'exemple est réglé tel quel), `E_LAPLACE_LAGRANGE`
+  (précession séculaire : « ordre de grandeur » au-delà de e = 0,3), angle de phase des phénomènes mutuels jusqu'à 12°.
+- Sources citées (détail : PROGRESSION de Coupole) : VLT-SPE-ESO-10000-2723 tab. 3 et § 3.3.6, Gemini Newsletter 29
+  p. 12, Hummel et al. 2013, Earth Impact Database, Hildebrand et al. 1991 ; NOTICE complété.
+- `animations.json` régénéré pour les 11 animations touchées, `recherche_cas.json` recopié de Coupole ;
+  `tests/unit/audit_physique.test.ts` (+11). Vitest 1 625/1 625, tsc.
