@@ -34361,6 +34361,706 @@ false
 },
 "lecture_au_depart": false
 },
+"numericalsim": {
+"animee": true,
+"changements": [
+[
+"montage",
+"advection"
+],
+[
+"systeme",
+"oscillateur"
+],
+[
+"excentricite",
+0.52
+],
+[
+"pas",
+76.0
+],
+[
+"periodes",
+5.0
+],
+[
+"schema",
+"ftcs"
+],
+[
+"profil",
+"creneau"
+],
+[
+"cases",
+22.0
+],
+[
+"courant",
+0.33
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"System",
+"Kepler orbit of eccentricity 0.50 (GM = 1, a = 1, energy −1/2)"
+],
+[
+"Time step",
+"h = 0.1571 (40 steps per period); t = 0.00 periods, step 0"
+],
+[
+"Energy drift |ΔE/E|",
+"Euler 0; sympl. Euler 0; leapfrog 0; RK4 0"
+],
+[
+"Distance from the exact solution",
+"Euler 0; sympl. Euler 0; leapfrog 0; RK4 0"
+],
+[
+"Stability of one step",
+"choose the oscillator: one step there is a matrix, whose eigenvalues λ tell everything"
+],
+[
+"Orders and cost",
+"Euler: order 1; symplectic Euler: order 1 (here, after a whole period, the error falls as h²); leapfrog: order 2; RK4: order 4, but 4 force evaluations per step instead of 1; the two symplectic schemes do not drift in energy"
+],
+[
+"Assumptions",
+"reduced units, fixed step, double-precision computation; a scheme is “lost” when its solution diverges"
+]
+]
+],
+[
+"pas",
+[
+[
+"System",
+"Kepler orbit of eccentricity 0.50 (GM = 1, a = 1, energy −1/2)"
+],
+[
+"Time step",
+"h = 0.1571 (40 steps per period); t = 0.45 periods, step 18"
+],
+[
+"Energy drift |ΔE/E|",
+"Euler 1.677; sympl. Euler 0.174; leapfrog 0.070; RK4 2.3 × 10⁻³"
+],
+[
+"Distance from the exact solution",
+"Euler 2.259; sympl. Euler 0.385; leapfrog 0.252; RK4 7.5 × 10⁻³"
+],
+[
+"Stability of one step",
+"choose the oscillator: one step there is a matrix, whose eigenvalues λ tell everything"
+],
+[
+"Orders and cost",
+"Euler: order 1; symplectic Euler: order 1 (here, after a whole period, the error falls as h²); leapfrog: order 2; RK4: order 4, but 4 force evaluations per step instead of 1; the two symplectic schemes do not drift in energy"
+],
+[
+"Assumptions",
+"reduced units, fixed step, double-precision computation; a scheme is “lost” when its solution diverges"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Grid",
+"N = 22 cells, Δx = 0.0455; C = 0.33, so Δt = 0.01500"
+],
+[
+"Scheme",
+"uᵢ ← uᵢ − C (uᵢ₊₁ − uᵢ₋₁)/2: |g|² = 1 + C² sin² θ > 1, unstable for any C"
+],
+[
+"Maximum amplification |g| (von Neumann)",
+"1.0530 > 1: unstable, the short wavelengths grow at every step"
+],
+[
+"Time",
+"t = 0.000 (one turn of the box at t = 1), step 0"
+],
+[
+"Result",
+"rms error 0, maximum 1.000, mass conserved to 100.00 %"
+],
+[
+"Cost",
+"1 474 cell updates for one turn; the same resolution in 3D: of the order of 2.3 × 10⁵"
+],
+[
+"Cost versus resolution (course)",
+"N³ cells × Nₜ steps, Nₜ ∝ N (Courant condition): cost ∝ N⁴; 1 000 times more computing makes the grid only 5.6 times finer in 3D (10.0 in 2D, 31.6 in 1D)"
+],
+[
+"Assumptions",
+"speed c = 1, periodic box of length 1, reduced units"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"Grid",
+"N = 22 cells, Δx = 0.0455; C = 0.33, so Δt = 0.01500"
+],
+[
+"Scheme",
+"uᵢ ← uᵢ − C (uᵢ₊₁ − uᵢ₋₁)/2: |g|² = 1 + C² sin² θ > 1, unstable for any C"
+],
+[
+"Maximum amplification |g| (von Neumann)",
+"1.0530 > 1: unstable, the short wavelengths grow at every step"
+],
+[
+"Time",
+"t = 0.150 (one turn of the box at t = 1), step 10"
+],
+[
+"Result",
+"rms error 0.297, maximum 1.544, mass conserved to 100.00 %"
+],
+[
+"Cost",
+"1 474 cell updates for one turn; the same resolution in 3D: of the order of 2.3 × 10⁵"
+],
+[
+"Cost versus resolution (course)",
+"N³ cells × Nₜ steps, Nₜ ∝ N (Courant condition): cost ∝ N⁴; 1 000 times more computing makes the grid only 5.6 times finer in 3D (10.0 in 2D, 31.6 in 1D)"
+],
+[
+"Assumptions",
+"speed c = 1, periodic box of length 1, reduced units"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"System",
+"Kepler orbit of eccentricity 0.50 (GM = 1, a = 1, energy −1/2)"
+],
+[
+"Time step",
+"h = 0.1571 (40 steps per period); t = 0.00 periods, step 0"
+],
+[
+"Energy drift |ΔE/E|",
+"Euler 0; sympl. Euler 0; leapfrog 0; RK4 0"
+],
+[
+"Distance from the exact solution",
+"Euler 0; sympl. Euler 0; leapfrog 0; RK4 0"
+],
+[
+"Stability of one step",
+"choose the oscillator: one step there is a matrix, whose eigenvalues λ tell everything"
+],
+[
+"Orders and cost",
+"Euler: order 1; symplectic Euler: order 1 (here, after a whole period, the error falls as h²); leapfrog: order 2; RK4: order 4, but 4 force evaluations per step instead of 1; the two symplectic schemes do not drift in energy"
+],
+[
+"Assumptions",
+"reduced units, fixed step, double-precision computation; a scheme is “lost” when its solution diverges"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Animation speed, from 0.1 to 10 times the normal speed (logarithmic scale).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Speed",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "Orbit: four fixed-step integration schemes compared with the exact solution. Advection: a profile carried along a grid, and the Courant condition.",
+"cle": "montage",
+"defaut": "orbite",
+"options": [
+[
+"orbit and time step",
+"orbite"
+],
+[
+"advection on a grid",
+"advection"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Kepler: a planet around a star (GM = 1, semi-major axis 1, period 2π). Oscillator: a spring (ω = 1), for which one computing step is a simple matrix: ideal to see instability.",
+"cle": "systeme",
+"defaut": "kepler",
+"options": [
+[
+"Kepler orbit",
+"kepler"
+],
+[
+"harmonic oscillator",
+"oscillateur"
+]
+],
+"type": "choix"
+},
+{
+"aide": "The more elongated the orbit, the faster the closest approach and the coarser a fixed step there.",
+"cle": "excentricite",
+"dec": 2,
+"defaut": 0.5,
+"libelle": "Eccentricity",
+"log": false,
+"maxi": 0.9,
+"mini": 0.0,
+"type": "curseur",
+"unite": "",
+"valeur": 0.5
+},
+{
+"aide": "Number of computing steps per period: the time step is h = 2π/N.",
+"cle": "pas",
+"dec": 0,
+"defaut": 40.0,
+"libelle": "Steps per period N",
+"log": true,
+"maxi": 500.0,
+"mini": 2.0,
+"type": "curseur",
+"unite": "",
+"valeur": 40.0
+},
+{
+"aide": "Length of the simulation, in periods of the orbit or oscillator.",
+"cle": "periodes",
+"dec": 0,
+"defaut": 3.0,
+"libelle": "Periods computed",
+"log": false,
+"maxi": 10.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "",
+"valeur": 3.0
+},
+{
+"aide": "Upwind: uses the neighbour the wave comes from. Lax-Friedrichs: average of the neighbours. Lax-Wendroff: second order. Centred (FTCS): the most naive, always unstable.",
+"cle": "schema",
+"defaut": "lax_wendroff",
+"options": [
+[
+"upwind",
+"amont"
+],
+[
+"Lax-Friedrichs",
+"lax_friedrichs"
+],
+[
+"Lax-Wendroff",
+"lax_wendroff"
+],
+[
+"centred (FTCS)",
+"ftcs"
+]
+],
+"type": "choix"
+},
+{
+"aide": "What the wave carries: a smooth bump or a square pulse with sharp edges.",
+"cle": "profil",
+"defaut": "creneau",
+"options": [
+[
+"Gaussian bump",
+"gauss"
+],
+[
+"square pulse",
+"creneau"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Number of grid cells: Δx = 1/N.",
+"cle": "cases",
+"dec": 0,
+"defaut": 100.0,
+"libelle": "Cells N",
+"log": true,
+"maxi": 400.0,
+"mini": 20.0,
+"type": "curseur",
+"unite": "",
+"valeur": 100.0
+},
+{
+"aide": "C = c Δt/Δx: how many cells the wave moves per step. Beyond 1, it skips a cell in one step: the scheme blows up.",
+"cle": "courant",
+"dec": 2,
+"defaut": 0.8,
+"libelle": "Courant number C",
+"log": false,
+"maxi": 1.5,
+"mini": 0.1,
+"type": "curseur",
+"unite": "",
+"valeur": 0.8
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"Système",
+"orbite de Kepler d’excentricité 0,50 (GM = 1, a = 1, énergie −1/2)"
+],
+[
+"Pas de temps",
+"h = 0,1571 (40 pas par période) ; t = 0,00 périodes, pas 0"
+],
+[
+"Dérive de l’énergie |ΔE/E|",
+"Euler 0 ; Euler sympl. 0 ; saute-mouton 0 ; RK4 0"
+],
+[
+"Écart à la solution exacte",
+"Euler 0 ; Euler sympl. 0 ; saute-mouton 0 ; RK4 0"
+],
+[
+"Stabilité d’un pas",
+"choisissez l’oscillateur : un pas y est une matrice, dont les valeurs propres λ disent tout"
+],
+[
+"Ordres et coût",
+"Euler : ordre 1 ; Euler symplectique : ordre 1 (ici, après une période entière, l’erreur décroît comme h²) ; saute-mouton : ordre 2 ; RK4 : ordre 4, mais 4 calculs de la force par pas au lieu de 1 ; les deux schémas symplectiques ne dérivent pas en énergie"
+],
+[
+"Hypothèses",
+"unités réduites, pas fixe, calcul en double précision ; un schéma « part » quand la solution diverge"
+]
+]
+],
+[
+"pas",
+[
+[
+"Système",
+"orbite de Kepler d’excentricité 0,50 (GM = 1, a = 1, énergie −1/2)"
+],
+[
+"Pas de temps",
+"h = 0,1571 (40 pas par période) ; t = 0,45 périodes, pas 18"
+],
+[
+"Dérive de l’énergie |ΔE/E|",
+"Euler 1,677 ; Euler sympl. 0,174 ; saute-mouton 0,070 ; RK4 2,3 × 10⁻³"
+],
+[
+"Écart à la solution exacte",
+"Euler 2,259 ; Euler sympl. 0,385 ; saute-mouton 0,252 ; RK4 7,5 × 10⁻³"
+],
+[
+"Stabilité d’un pas",
+"choisissez l’oscillateur : un pas y est une matrice, dont les valeurs propres λ disent tout"
+],
+[
+"Ordres et coût",
+"Euler : ordre 1 ; Euler symplectique : ordre 1 (ici, après une période entière, l’erreur décroît comme h²) ; saute-mouton : ordre 2 ; RK4 : ordre 4, mais 4 calculs de la force par pas au lieu de 1 ; les deux schémas symplectiques ne dérivent pas en énergie"
+],
+[
+"Hypothèses",
+"unités réduites, pas fixe, calcul en double précision ; un schéma « part » quand la solution diverge"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Grille",
+"N = 22 cases, Δx = 0,0455 ; C = 0,33, donc Δt = 0,01500"
+],
+[
+"Schéma",
+"uᵢ ← uᵢ − C (uᵢ₊₁ − uᵢ₋₁)/2 : |g|² = 1 + C² sin² θ > 1, instable pour tout C"
+],
+[
+"Amplification maximale |g| (von Neumann)",
+"1,0530 > 1 : instable, les petites longueurs d’onde grossissent à chaque pas"
+],
+[
+"Temps",
+"t = 0,000 (un tour de la boîte en t = 1), pas 0"
+],
+[
+"Résultat",
+"écart quadratique 0, maximum 1,000, masse conservée à 100,00 %"
+],
+[
+"Coût",
+"1 474 mises à jour de case pour un tour ; la même finesse en 3D : de l’ordre de 2,3 × 10⁵"
+],
+[
+"Coût selon la résolution (cours)",
+"N³ cases × Nₜ pas, Nₜ ∝ N (condition de Courant) : coût ∝ N⁴ ; 1 000 fois plus de calcul ne rend la grille que 5,6 fois plus fine en 3D (10,0 en 2D, 31,6 en 1D)"
+],
+[
+"Hypothèses",
+"vitesse c = 1, boîte périodique de longueur 1, unités réduites"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"Grille",
+"N = 22 cases, Δx = 0,0455 ; C = 0,33, donc Δt = 0,01500"
+],
+[
+"Schéma",
+"uᵢ ← uᵢ − C (uᵢ₊₁ − uᵢ₋₁)/2 : |g|² = 1 + C² sin² θ > 1, instable pour tout C"
+],
+[
+"Amplification maximale |g| (von Neumann)",
+"1,0530 > 1 : instable, les petites longueurs d’onde grossissent à chaque pas"
+],
+[
+"Temps",
+"t = 0,150 (un tour de la boîte en t = 1), pas 10"
+],
+[
+"Résultat",
+"écart quadratique 0,297, maximum 1,544, masse conservée à 100,00 %"
+],
+[
+"Coût",
+"1 474 mises à jour de case pour un tour ; la même finesse en 3D : de l’ordre de 2,3 × 10⁵"
+],
+[
+"Coût selon la résolution (cours)",
+"N³ cases × Nₜ pas, Nₜ ∝ N (condition de Courant) : coût ∝ N⁴ ; 1 000 fois plus de calcul ne rend la grille que 5,6 fois plus fine en 3D (10,0 en 2D, 31,6 en 1D)"
+],
+[
+"Hypothèses",
+"vitesse c = 1, boîte périodique de longueur 1, unités réduites"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Système",
+"orbite de Kepler d’excentricité 0,50 (GM = 1, a = 1, énergie −1/2)"
+],
+[
+"Pas de temps",
+"h = 0,1571 (40 pas par période) ; t = 0,00 périodes, pas 0"
+],
+[
+"Dérive de l’énergie |ΔE/E|",
+"Euler 0 ; Euler sympl. 0 ; saute-mouton 0 ; RK4 0"
+],
+[
+"Écart à la solution exacte",
+"Euler 0 ; Euler sympl. 0 ; saute-mouton 0 ; RK4 0"
+],
+[
+"Stabilité d’un pas",
+"choisissez l’oscillateur : un pas y est une matrice, dont les valeurs propres λ disent tout"
+],
+[
+"Ordres et coût",
+"Euler : ordre 1 ; Euler symplectique : ordre 1 (ici, après une période entière, l’erreur décroît comme h²) ; saute-mouton : ordre 2 ; RK4 : ordre 4, mais 4 calculs de la force par pas au lieu de 1 ; les deux schémas symplectiques ne dérivent pas en énergie"
+],
+[
+"Hypothèses",
+"unités réduites, pas fixe, calcul en double précision ; un schéma « part » quand la solution diverge"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Vitesse de l’animation, de 0,1 à 10 fois la vitesse normale (échelle logarithmique).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Vitesse",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "Orbite : quatre schémas d’intégration à pas fixe comparés à la solution exacte. Advection : un profil transporté sur une grille, et la condition de Courant.",
+"cle": "montage",
+"defaut": "orbite",
+"options": [
+[
+"orbite et pas de temps",
+"orbite"
+],
+[
+"advection sur une grille",
+"advection"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Kepler : une planète autour d’une étoile (GM = 1, demi-grand axe 1, période 2π). Oscillateur : un ressort (ω = 1), dont un pas de calcul est une simple matrice : idéal pour voir l’instabilité.",
+"cle": "systeme",
+"defaut": "kepler",
+"options": [
+[
+"orbite de Kepler",
+"kepler"
+],
+[
+"oscillateur harmonique",
+"oscillateur"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Plus l’orbite est allongée, plus le passage au plus près est rapide et plus un pas fixe y est grossier.",
+"cle": "excentricite",
+"dec": 2,
+"defaut": 0.5,
+"libelle": "Excentricité",
+"log": false,
+"maxi": 0.9,
+"mini": 0.0,
+"type": "curseur",
+"unite": "",
+"valeur": 0.5
+},
+{
+"aide": "Nombre de pas de calcul par période : le pas de temps vaut h = 2π/N.",
+"cle": "pas",
+"dec": 0,
+"defaut": 40.0,
+"libelle": "Pas par période N",
+"log": true,
+"maxi": 500.0,
+"mini": 2.0,
+"type": "curseur",
+"unite": "",
+"valeur": 40.0
+},
+{
+"aide": "Durée de la simulation, en périodes de l’orbite ou de l’oscillateur.",
+"cle": "periodes",
+"dec": 0,
+"defaut": 3.0,
+"libelle": "Périodes calculées",
+"log": false,
+"maxi": 10.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "",
+"valeur": 3.0
+},
+{
+"aide": "Décentré amont : prend le voisin d’où vient l’onde. Lax-Friedrichs : moyenne des voisins. Lax-Wendroff : ordre 2. Centré (FTCS) : le plus naïf, toujours instable.",
+"cle": "schema",
+"defaut": "lax_wendroff",
+"options": [
+[
+"décentré amont",
+"amont"
+],
+[
+"Lax-Friedrichs",
+"lax_friedrichs"
+],
+[
+"Lax-Wendroff",
+"lax_wendroff"
+],
+[
+"centré (FTCS)",
+"ftcs"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Ce que l’onde transporte : une bosse lisse ou un créneau aux bords raides.",
+"cle": "profil",
+"defaut": "creneau",
+"options": [
+[
+"bosse gaussienne",
+"gauss"
+],
+[
+"créneau",
+"creneau"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Nombre de cases de la grille : Δx = 1/N.",
+"cle": "cases",
+"dec": 0,
+"defaut": 100.0,
+"libelle": "Cases N",
+"log": true,
+"maxi": 400.0,
+"mini": 20.0,
+"type": "curseur",
+"unite": "",
+"valeur": 100.0
+},
+{
+"aide": "C = c Δt/Δx : de combien de cases l’onde avance à chaque pas. Au-delà de 1, elle saute une case en un pas : le schéma explose.",
+"cle": "courant",
+"dec": 2,
+"defaut": 0.8,
+"libelle": "Nombre de Courant C",
+"log": false,
+"maxi": 1.5,
+"mini": 0.1,
+"type": "curseur",
+"unite": "",
+"valeur": 0.8
+}
+]
+},
+"lecture_au_depart": true
+},
 "obliquity": {
 "animee": false,
 "changements": [
@@ -55804,6 +56504,494 @@ false
 ]
 },
 "lecture_au_depart": true
+},
+"xraymirrors": {
+"animee": false,
+"changements": [
+[
+"montage",
+"masque"
+],
+[
+"revetement",
+"ir"
+],
+[
+"energie",
+10.22
+],
+[
+"angle",
+18.2
+],
+[
+"telescope",
+"chandra"
+],
+[
+"scene",
+"trois"
+],
+[
+"decalage",
+-26.0
+],
+[
+"coups",
+4405.0
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"Photon",
+"E = 1.00 keV, λ = hc/E = 1.240 nm (comparable to the distance between atoms, 0.1 to 0.3 nm)"
+],
+[
+"Index n = 1 − δ − iβ",
+"gold: δ = 2.11 × 10⁻³, β = 1.03 × 10⁻³ — the index is slightly below 1"
+],
+[
+"Critical angle θc ≈ √(2δ)",
+"223.1′ = 3.72° (with iridium: 237.3′); below it, almost total reflection"
+],
+[
+"Reflectivity at θ",
+"R = 89.1 % at θ = 30.0′ (0.13 θc); after two reflections (Wolter): 79.3 %"
+],
+[
+"Distance between atoms seen at θ",
+"d sin θ = 0.0087 d, i.e. 115 times smaller (course: 0.017 d at 1°)"
+],
+[
+"Constants",
+"Henke scattering factors (CXRO), ρ = 19.32 g·cm⁻³ (gold) and 22.42 g·cm⁻³ (iridium), rₑ (CODATA 2018)"
+],
+[
+"Assumptions",
+"perfectly smooth surface, thick metal, s polarisation (exact Fresnel formula)"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Mask",
+"MURA pattern of order 53 (that of IBIS on INTEGRAL, here along one line): 26 open elements out of 53, replicated"
+],
+[
+"Resolution",
+"arctan(11.2 mm / 3 200 mm) = 12.0′: one element seen from the detector (IBIS: 12′)"
+],
+[
+"Sources (position, photons per element)",
+"−313′: 4 405; −108′: 2 643; 180′: 1 322"
+],
+[
+"Detector",
+"334 519 photons in all, including 2 202 background per pixel: the shadow alone shows nothing"
+],
+[
+"Reconstruction S′ = D ⋆ G",
+"source 1: 4 399 (true: 4 405), noise ± 18.8, signal-to-noise ratio 234.1"
+],
+[
+"Assumptions",
+"one dimension, pixels the size of an element, sources on the grid, uniform background, Poisson noise approximated by a normal law"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Photon",
+"E = 1.00 keV, λ = hc/E = 1.240 nm (comparable to the distance between atoms, 0.1 to 0.3 nm)"
+],
+[
+"Index n = 1 − δ − iβ",
+"gold: δ = 2.11 × 10⁻³, β = 1.03 × 10⁻³ — the index is slightly below 1"
+],
+[
+"Critical angle θc ≈ √(2δ)",
+"223.1′ = 3.72° (with iridium: 237.3′); below it, almost total reflection"
+],
+[
+"Reflectivity at θ",
+"R = 89.1 % at θ = 30.0′ (0.13 θc); after two reflections (Wolter): 79.3 %"
+],
+[
+"Distance between atoms seen at θ",
+"d sin θ = 0.0087 d, i.e. 115 times smaller (course: 0.017 d at 1°)"
+],
+[
+"Constants",
+"Henke scattering factors (CXRO), ρ = 19.32 g·cm⁻³ (gold) and 22.42 g·cm⁻³ (iridium), rₑ (CODATA 2018)"
+],
+[
+"Assumptions",
+"perfectly smooth surface, thick metal, s polarisation (exact Fresnel formula)"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Reflection: an X-ray on a gold or iridium mirror, versus angle and energy. Wolter: the nested mirrors of XMM-Newton and Chandra. Coded mask: how gamma rays are located.",
+"cle": "montage",
+"defaut": "reflexion",
+"options": [
+[
+"grazing reflection",
+"reflexion"
+],
+[
+"Wolter optics",
+"wolter"
+],
+[
+"coded mask (γ)",
+"masque"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Metal deposited on the mirror: gold (XMM-Newton) or iridium (Chandra), heavy and dense, hence rich in electrons.",
+"cle": "revetement",
+"defaut": "au",
+"options": [
+[
+"gold",
+"au"
+],
+[
+"iridium",
+"ir"
+]
+],
+"type": "choix"
+},
+{
+"aide": "X-ray energy, in kiloelectronvolts: 1 keV corresponds to λ = 1.24 nm.",
+"cle": "energie",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Photon energy",
+"log": true,
+"maxi": 12.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "keV",
+"valeur": 1.0
+},
+{
+"aide": "Angle between the ray and the mirror surface, in arcminutes (60′ = 1°).",
+"cle": "angle",
+"dec": 1,
+"defaut": 30.0,
+"libelle": "Grazing angle θ",
+"log": true,
+"maxi": 300.0,
+"mini": 2.0,
+"type": "curseur",
+"unite": "′",
+"valeur": 30.0
+},
+{
+"aide": "XMM-Newton (ESA, 1999): 58 gold shells per module. Chandra (NASA, 1999): 4 pairs of iridium mirrors. Changing telescope restores its real coating.",
+"cle": "telescope",
+"defaut": "xmm",
+"options": [
+[
+"XMM-Newton",
+"xmm"
+],
+[
+"Chandra",
+"chandra"
+]
+],
+"type": "choix"
+},
+{
+"aide": "One, two or three gamma-ray sources in the field of the mask.",
+"cle": "scene",
+"defaut": "deux",
+"options": [
+[
+"one source",
+"une"
+],
+[
+"two sources",
+"deux"
+],
+[
+"three sources",
+"trois"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Offset of the first source, in mask elements: one element seen from the detector spans 12′.",
+"cle": "decalage",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Position of source 1",
+"log": false,
+"maxi": 26.0,
+"mini": -26.0,
+"type": "curseur",
+"unite": "",
+"valeur": 0.0
+},
+{
+"aide": "Photons of source 1 received behind each open element (the background adds half as many per pixel): few photons, much noise.",
+"cle": "coups",
+"dec": 0,
+"defaut": 100.0,
+"libelle": "Photons per element",
+"log": true,
+"maxi": 10000.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "",
+"valeur": 100.0
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"Photon",
+"E = 1,00 keV, λ = hc/E = 1,240 nm (de l’ordre de la distance entre atomes, 0,1 à 0,3 nm)"
+],
+[
+"Indice n = 1 − δ − iβ",
+"or : δ = 2,11 × 10⁻³, β = 1,03 × 10⁻³ — l’indice est un peu inférieur à 1"
+],
+[
+"Angle critique θc ≈ √(2δ)",
+"223,1′ = 3,72° (avec l’iridium : 237,3′) ; au-dessous, réflexion presque totale"
+],
+[
+"Réflectivité sous θ",
+"R = 89,1 % à θ = 30,0′ (0,13 θc) ; après deux réflexions (Wolter) : 79,3 %"
+],
+[
+"Distance entre atomes vue sous θ",
+"d sin θ = 0,0087 d, soit 115 fois plus petite (cours : 0,017 d sous 1°)"
+],
+[
+"Constantes",
+"facteurs de diffusion de Henke (CXRO), ρ = 19,32 g·cm⁻³ (or) et 22,42 g·cm⁻³ (iridium), rₑ (CODATA 2018)"
+],
+[
+"Hypothèses",
+"surface parfaitement lisse, métal épais, polarisation s (formule de Fresnel exacte)"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Masque",
+"motif MURA d’ordre 53 (celui d’IBIS sur INTEGRAL, ici sur une ligne) : 26 éléments ouverts sur 53, répliqué"
+],
+[
+"Résolution",
+"arctan(11,2 mm / 3 200 mm) = 12,0′ : un élément vu du détecteur (IBIS : 12′)"
+],
+[
+"Sources (position, photons par élément)",
+"−313′ : 4 405 ; −108′ : 2 643 ; 180′ : 1 322"
+],
+[
+"Détecteur",
+"334 519 photons en tout, dont 2 202 de fond par pixel : l’ombre seule ne montre rien"
+],
+[
+"Reconstruction S′ = D ⋆ G",
+"source 1 : 4 399 (vrai : 4 405), bruit ± 18,8, rapport signal sur bruit 234,1"
+],
+[
+"Hypothèses",
+"une dimension, pixels de la taille d’un élément, sources sur la grille, fond uniforme, bruit de Poisson approché par une loi normale"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Photon",
+"E = 1,00 keV, λ = hc/E = 1,240 nm (de l’ordre de la distance entre atomes, 0,1 à 0,3 nm)"
+],
+[
+"Indice n = 1 − δ − iβ",
+"or : δ = 2,11 × 10⁻³, β = 1,03 × 10⁻³ — l’indice est un peu inférieur à 1"
+],
+[
+"Angle critique θc ≈ √(2δ)",
+"223,1′ = 3,72° (avec l’iridium : 237,3′) ; au-dessous, réflexion presque totale"
+],
+[
+"Réflectivité sous θ",
+"R = 89,1 % à θ = 30,0′ (0,13 θc) ; après deux réflexions (Wolter) : 79,3 %"
+],
+[
+"Distance entre atomes vue sous θ",
+"d sin θ = 0,0087 d, soit 115 fois plus petite (cours : 0,017 d sous 1°)"
+],
+[
+"Constantes",
+"facteurs de diffusion de Henke (CXRO), ρ = 19,32 g·cm⁻³ (or) et 22,42 g·cm⁻³ (iridium), rₑ (CODATA 2018)"
+],
+[
+"Hypothèses",
+"surface parfaitement lisse, métal épais, polarisation s (formule de Fresnel exacte)"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Réflexion : un rayon X sur un miroir d’or ou d’iridium, selon l’angle et l’énergie. Wolter : les miroirs emboîtés de XMM-Newton et de Chandra. Masque codé : comment on localise les rayons γ.",
+"cle": "montage",
+"defaut": "reflexion",
+"options": [
+[
+"réflexion rasante",
+"reflexion"
+],
+[
+"optique de Wolter",
+"wolter"
+],
+[
+"masque codé (γ)",
+"masque"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Métal déposé sur le miroir : l’or (XMM-Newton) ou l’iridium (Chandra), lourds et denses, donc riches en électrons.",
+"cle": "revetement",
+"defaut": "au",
+"options": [
+[
+"or",
+"au"
+],
+[
+"iridium",
+"ir"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Énergie des rayons X, en kiloélectronvolts : 1 keV correspond à λ = 1,24 nm.",
+"cle": "energie",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Énergie du photon",
+"log": true,
+"maxi": 12.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "keV",
+"valeur": 1.0
+},
+{
+"aide": "Angle entre le rayon et la surface du miroir, en minutes d’arc (60′ = 1°).",
+"cle": "angle",
+"dec": 1,
+"defaut": 30.0,
+"libelle": "Angle rasant θ",
+"log": true,
+"maxi": 300.0,
+"mini": 2.0,
+"type": "curseur",
+"unite": "′",
+"valeur": 30.0
+},
+{
+"aide": "XMM-Newton (ESA, 1999) : 58 coquilles d’or par module. Chandra (NASA, 1999) : 4 paires de miroirs en iridium. Changer de télescope remet son vrai revêtement.",
+"cle": "telescope",
+"defaut": "xmm",
+"options": [
+[
+"XMM-Newton",
+"xmm"
+],
+[
+"Chandra",
+"chandra"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Une, deux ou trois sources γ dans le champ du masque.",
+"cle": "scene",
+"defaut": "deux",
+"options": [
+[
+"une source",
+"une"
+],
+[
+"deux sources",
+"deux"
+],
+[
+"trois sources",
+"trois"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Décalage de la première source, en éléments du masque : un élément vu du détecteur fait 12′.",
+"cle": "decalage",
+"dec": 0,
+"defaut": 0.0,
+"libelle": "Position de la source 1",
+"log": false,
+"maxi": 26.0,
+"mini": -26.0,
+"type": "curseur",
+"unite": "",
+"valeur": 0.0
+},
+{
+"aide": "Photons de la source 1 reçus derrière chaque élément ouvert (le fond en ajoute moitié autant par pixel) : peu de photons, beaucoup de bruit.",
+"cle": "coups",
+"dec": 0,
+"defaut": 100.0,
+"libelle": "Photons par élément",
+"log": true,
+"maxi": 10000.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "",
+"valeur": 100.0
+}
+]
+},
+"lecture_au_depart": false
 },
 "zodiac": {
 "animee": true,

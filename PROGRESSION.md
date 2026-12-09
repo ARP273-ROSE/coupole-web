@@ -1042,3 +1042,18 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   fiches réimportées.
 - Performance (Node, seul) : courbe complète ≤ 24 ms (grande caustique), OGLE 10 ms, contours 0,2 ms ; images de 17 à
   24 ms (médiane) en Chromium sans accélération.
+
+## 09/12/2026 — « Télescopes X : l'incidence rasante » (`xraymirrors`) et « Simulation numérique : pas de temps et stabilité » (`numericalsim`), 126 animations, non publié
+- Jumelles des nouvelles animations de Coupole : `src/calc/rayons_x.ts` (Fresnel en complexes à la main, Wolter tracé
+  exactement, jeu de XMM-Newton par la sécante, masque MURA, bruit par le générateur Park-Miller de `pupille.ts`),
+  `src/calc/simulation_num.ts` (quatre schémas, advection en boucle simple : 4 000 pas × 400 cases en 6-14 ms),
+  `src/anim/animations/rayons_x.ts` et `simulation_num.ts` (légendes empilées, une ligne par courbe, pour tenir sur
+  téléphone), textes « Ce qu'il faut voir » dans `src/i18n/a_voir_suite.ts`, textes et catalogue réexportés ;
+  `exporter_coupole.py` recopie `henke_au_ir.json` (facteurs de Henke, CXRO) dans `src/donnees/genere/`.
+- Tests : `tests/unit/rayons_x.test.ts` (7) et `simulation_num.test.ts` (5) contre les références du bureau
+  (`outils/references_rayons_x.py`) et SageMath, durées comprises ; schémas instables comparés à l'échelle de leur
+  maximum (un ulp d'écart sur exp() au départ y grandit plus vite que la solution) ; `references_animations.py /src
+  xraymirrors numericalsim` ; comptes 126 ; `recherche_cas.json` régénéré.
+- `importer_contenu.py` : `xraymirrors` (Télescopes), `numericalsim` (Renaissance) ; fiches réimportées.
+- Vitest 1 560 réussis, tsc sans erreur, `npm run build` (morceaux : rayons_x 39 Ko, simulation_num 13 Ko).
+

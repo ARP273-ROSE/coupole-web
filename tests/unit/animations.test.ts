@@ -99,8 +99,8 @@ const FORMATS: [string, number, number][] = [
 ];
 
 describe('catalogue', () => {
-  it('124 animations (92 de ClassAction, la machine d’Anticythère, Orion en 3D, Gravité et orbites, L’atmosphère terrestre, le canon de Newton et vingt-sept animations tirées des cours), toutes dans les références de Coupole', () => {
-    expect(ENTREES.length).toBe(124);
+  it('126 animations (92 de ClassAction, la machine d’Anticythère, Orion en 3D, Gravité et orbites, L’atmosphère terrestre, le canon de Newton et vingt-neuf animations tirées des cours), toutes dans les références de Coupole', () => {
+    expect(ENTREES.length).toBe(126);
     for (const e of ENTREES) expect(R[e.id], e.id).toBeDefined();
   });
 });

@@ -4,6 +4,13 @@
 
 ## Non publié
 
+- **Télescopes X : l'incidence rasante** (Télescopes) et **Simulation numérique : pas de temps et stabilité**
+  (Renaissance), 126 animations, jumelles des nouvelles animations `xraymirrors` et `numericalsim` de Coupole (mêmes
+  valeurs ; cours « Ondes et instruments », séance 7). Rayons X : indice de l'or et de l'iridium (facteurs de Henke,
+  CXRO), réflectivité de Fresnel, angle critique θc ≈ √(2δ) ; optique de Wolter de XMM-Newton et de Chandra, surface
+  efficace selon l'énergie face aux valeurs publiées ; masque codé d'IBIS. Simulation : Euler, Euler symplectique,
+  saute-mouton et RK4 sur une orbite ou un oscillateur (dérive de l'énergie, erreur selon le pas, stabilité) ;
+  advection sur une grille et condition de Courant ; coût en N⁴.
 - **Microlentille gravitationnelle** (Planètes extrasolaires) et **Ondes gravitationnelles : le chirp** (Évolution
   stellaire, Étoiles doubles), 124 animations, jumelles des nouvelles animations `microlensing` et `gwchirp` de
   Coupole (mêmes valeurs ; cours « Ondes et instruments », séance 7). Lentille ponctuelle : deux images, anneau
@@ -644,6 +651,12 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## Unreleased
 
+- **X-ray Telescopes: Grazing Incidence** (Telescopes) and **Numerical Simulation: Time Step and Stability**
+  (Renaissance), 126 animations, twins of Coupole's new `xraymirrors` and `numericalsim` animations (same values;
+  “Waves and instruments” course, session 7). X-rays: index of gold and iridium (Henke factors, CXRO), Fresnel
+  reflectivity, critical angle θc ≈ √(2δ); Wolter optics of XMM-Newton and Chandra, effective area versus energy
+  against the published values; IBIS coded mask. Simulation: Euler, symplectic Euler, leapfrog and RK4 on an orbit or
+  an oscillator (energy drift, error versus step, stability); advection on a grid and the Courant condition; N⁴ cost.
 - **Gravitational Microlensing** (Extrasolar Planets) and **Gravitational Waves: the Chirp** (Stellar Evolution,
   Binary Stars), 124 animations, twins of Coupole's new `microlensing` and `gwchirp` animations (same values; “Waves
   and instruments” course, session 7). Point lens: two images, Einstein ring, Paczyński curve versus u₀ and tE, θE

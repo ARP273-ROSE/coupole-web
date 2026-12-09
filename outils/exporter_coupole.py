@@ -56,6 +56,9 @@ def main(coupole: Path) -> None:
     # transmission de l'atmosphère (animation « L'atmosphère terrestre », 0.6.2) : modèle de ciel de l'ESO
     ecrire(ICI / 'src' / 'donnees' / 'genere' / 'atmosphere_eso.json',
            json.loads((anim / 'donnees' / 'atmosphere_eso.json').read_text(encoding='utf-8')))
+    # facteurs de diffusion de Henke (CXRO) de l'or et de l'iridium : « Télescopes X : l'incidence rasante »
+    ecrire(ICI / 'src' / 'donnees' / 'genere' / 'henke_au_ir.json',
+           json.loads((anim / 'donnees' / 'henke_au_ir.json').read_text(encoding='utf-8')))
     # textes des « Calculateurs de TD » (0.6.2) : mêmes clés que Coupole ; la ligne de commande reste au bureau
     from coupole.modules.td.textes import TEXTES as TD
     for lg in ('fr', 'en'):

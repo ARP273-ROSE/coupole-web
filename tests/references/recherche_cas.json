@@ -1886,8 +1886,8 @@
   ]
  },
  "reel": {
-  "documents": 854,
-  "vocabulaire": 6044,
+  "documents": 856,
+  "vocabulaire": 6115,
   "requetes": [
    [
     "seasons",
@@ -6143,8 +6143,8 @@
       ]
      },
      {
-      "g": "question",
-      "id": "ca_telescopes_hubbletelescope",
+      "g": "animation",
+      "id": "xraymirrors",
       "n": 1,
       "score": 10,
       "mots": [
@@ -6225,8 +6225,8 @@
       ]
      },
      {
-      "g": "question",
-      "id": "ca_telescopes_hubbletelescope",
+      "g": "animation",
+      "id": "xraymirrors",
       "n": 1,
       "score": 10,
       "mots": [
@@ -6843,6 +6843,15 @@
       "mots": [
        "optique"
       ]
+     },
+     {
+      "g": "animation",
+      "id": "xraymirrors",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "optique"
+      ]
      }
     ]
    ],
@@ -6893,6 +6902,15 @@
      {
       "g": "animation",
       "id": "aperturesynthesis",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "optics"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "xraymirrors",
       "n": 1,
       "score": 10,
       "mots": [
@@ -7951,6 +7969,888 @@
     ]
    ],
    [
+    "rayons X",
+    [
+     {
+      "g": "question",
+      "id": "ca_coordsmotion_sunrays",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "rayons"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "sunsrays",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "rayons"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_milkyway_massformula",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "rayon"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_schwarzschildradius",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "rayon"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_wdmassradius",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "rayon"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "stellarevolution_schwarzschild",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "rayon"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarprops2_stellarparams",
+      "n": 1,
+      "score": 30,
+      "mots": [
+       "rayon"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "stellarprops2_hr_diagram2",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "rayon"
+      ]
+     }
+    ]
+   ],
+   [
+    "X-ray telescope",
+    [
+     {
+      "g": "animation",
+      "id": "xraymirrors",
+      "n": 2,
+      "score": 62,
+      "mots": [
+       "ray",
+       "rayons",
+       "rays",
+       "telescopes"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "telescopefoci",
+      "n": 2,
+      "score": 41,
+      "mots": [
+       "ray",
+       "rayons",
+       "rays",
+       "telescope",
+       "telescopefoci",
+       "telescopes"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "earthatmosphere",
+      "n": 2,
+      "score": 30,
+      "mots": [
+       "rayons",
+       "rays",
+       "telescopes"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 2,
+      "score": 30,
+      "mots": [
+       "raies",
+       "rayons",
+       "rays",
+       "telescopes"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "spectrograph",
+      "n": 2,
+      "score": 30,
+      "mots": [
+       "raies",
+       "telescopes"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "resolution",
+      "n": 2,
+      "score": 28,
+      "mots": [
+       "rayleigh",
+       "rayon",
+       "telescopes"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "telescope10",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "telescope",
+       "telescope10",
+       "telescopes"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_binaryvariablestars_hrtelescope",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "telescope"
+      ]
+     }
+    ]
+   ],
+   [
+    "incidence rasante",
+    [
+     {
+      "g": "animation",
+      "id": "xraymirrors",
+      "n": 2,
+      "score": 68,
+      "mots": [
+       "incidence",
+       "rasant",
+       "rasante"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_reflection",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "incidence"
+      ]
+     }
+    ]
+   ],
+   [
+    "grazing incidence",
+    [
+     {
+      "g": "animation",
+      "id": "xraymirrors",
+      "n": 2,
+      "score": 68,
+      "mots": [
+       "grazing",
+       "incidence"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_reflection",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "incidence"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "spectrograph",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "grating"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_dischargetubespectrum",
+      "n": 1,
+      "score": 7,
+      "mots": [
+       "gratings"
+      ]
+     }
+    ]
+   ],
+   [
+    "Wolter",
+    [
+     {
+      "g": "animation",
+      "id": "xraymirrors",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "wolter"
+      ]
+     }
+    ]
+   ],
+   [
+    "masque codé",
+    [
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_turnoffpoints",
+      "n": 2,
+      "score": 29,
+      "mots": [
+       "coude",
+       "marques"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "xraymirrors",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "code",
+       "coded",
+       "masque"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "buckets",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "ccd"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_binaryvariablestars_ccdcounts",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "ccd"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_corestages1",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "core"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_corestages2",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "core"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_ccdresponsefunction",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "ccd"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "nodes",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "nodes"
+      ]
+     }
+    ]
+   ],
+   [
+    "coded mask",
+    [
+     {
+      "g": "animation",
+      "id": "xraymirrors",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "coded",
+       "mask"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_masstransfer",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "mass",
+       "masse"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "intro_density",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "mass",
+       "masse"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_binaryvariablestars_massLuminosityRelation",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "mass",
+       "masse"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_intro_commondensities",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "masse",
+       "masses"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_ismstarform_formationmasses",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "masses"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_highmasstrack",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "mass"
+      ]
+     },
+     {
+      "g": "table",
+      "id": "densities",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "masse",
+       "masses"
+      ]
+     }
+    ]
+   ],
+   [
+    "simulation numérique",
+    [
+     {
+      "g": "animation",
+      "id": "numericalsim",
+      "n": 2,
+      "score": 67,
+      "mots": [
+       "numerique",
+       "simulation"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "tidesim",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "simulation"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "buckets",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulator"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "daylightsimulator",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulation",
+       "simulator"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lightcurve",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulator"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lightdetector",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulator"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "obliquity",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulator"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "seasonsim",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulator"
+      ]
+     }
+    ]
+   ],
+   [
+    "numerical simulation",
+    [
+     {
+      "g": "animation",
+      "id": "numericalsim",
+      "n": 2,
+      "score": 68,
+      "mots": [
+       "numerical",
+       "numericalsim",
+       "simulation"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "tidesim",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "simulation"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "buckets",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulator"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "daylightsimulator",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulation",
+       "simulator"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lightcurve",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulator"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lightdetector",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulator"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "obliquity",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulator"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "seasonsim",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "simulator"
+      ]
+     }
+    ]
+   ],
+   [
+    "pas de temps",
+    [
+     {
+      "g": "animation",
+      "id": "numericalsim",
+      "n": 1,
+      "score": 36,
+      "mots": [
+       "temps"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "siderealSolarTime",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "temps"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_200level_lstatnoon",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "temps"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_binaryvariablestars_magnitudevstime",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "temps"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_intro_lookbacktime",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "temps"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_intro_lttime",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "temps"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_solar_densitychange",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "temps"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lookbacktimesim",
+      "n": 1,
+      "score": 30,
+      "mots": [
+       "temps"
+      ]
+     }
+    ]
+   ],
+   [
+    "time step",
+    [
+     {
+      "g": "animation",
+      "id": "numericalsim",
+      "n": 2,
+      "score": 68,
+      "mots": [
+       "step",
+       "time"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_coulomb",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "step",
+       "times"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "gravityorbits",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "step",
+       "tire"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_extrasolarplanets_transittimes",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "time",
+       "times"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lookbacktimesim",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "time"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_binaryvariablestars_magnitudevstime",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "time"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_intro_lookbacktime",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "time"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_intro_lttime",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "time"
+      ]
+     }
+    ]
+   ],
+   [
+    "leapfrog",
+    [
+     {
+      "g": "animation",
+      "id": "numericalsim",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "leapfrog"
+      ]
+     }
+    ]
+   ],
+   [
+    "Runge-Kutta",
+    [
+     {
+      "g": "animation",
+      "id": "numericalsim",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "kutta",
+       "runge"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_coordsmotion_decranges",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "ranges"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_ringoccultation",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "ring",
+       "rings"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarprops2_propertyranges",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "range",
+       "ranges"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "latsim",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "ranges"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_jovianplanets_saturnringgaps",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "ring"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "coordsmotion_slide6",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "ranges"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "jovianplanets_geantes",
+      "n": 1,
+      "score": 14,
+      "mots": [
+       "rings"
+      ]
+     }
+    ]
+   ],
+   [
+    "condition de Courant",
+    [
+     {
+      "g": "animation",
+      "id": "numericalsim",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "condition",
+       "courant"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_intro_commondensities",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "courantes"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "sunsolarenergy_ht_conduction",
+      "n": 1,
+      "score": 17,
+      "mots": [
+       "conduction"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_dischargetubespectrum",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "courante"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_renaissance_rain",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "courant"
+      ]
+     }
+    ]
+   ],
+   [
+    "CFL",
+    []
+   ],
+   [
     "réseau de diffraction",
     [
      {
@@ -8052,6 +8952,15 @@
       "score": 31,
       "mots": [
        "diffraction"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "xraymirrors",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "grazing"
       ]
      },
      {
@@ -12310,14 +13219,15 @@
       ]
      },
      {
-      "g": "question",
-      "id": "ca_renaissance_asteroid",
+      "g": "animation",
+      "id": "numericalsim",
       "n": 2,
       "score": 36,
       "mots": [
        "orbit",
        "orbite",
-       "simulations"
+       "orbites",
+       "simulation"
       ]
      }
     ]

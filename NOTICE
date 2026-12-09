@@ -518,3 +518,33 @@ citées (vérifiées par SageMath : outils/verif_anim/chirp_verif.sage de Coupol
   - GM☉ (UAI 2015 B3), parsec (UAI 2015 B2).
 Hypothèses (affichées) / assumptions (shown): orbite circulaire, ni spins ni termes post-newtoniens, arrêt à la
 dernière orbite stable (la fusion n'est pas calculée), amplitude d'une source vue de face. Détail : NOTICE de Coupole.
+
+Télescopes X : l'incidence rasante / X-ray Telescopes: Grazing Incidence (src/calc/rayons_x.ts,
+src/anim/animations/rayons_x.ts, src/donnees/genere/henke_au_ir.json)
+----------------------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres / twin of Coupole's own animation. Données
+et valeurs citées (vérifiées par SageMath : outils/verif_anim/rayons_x_verif.sage de Coupole) / data and quoted values:
+  - facteurs de diffusion f₁, f₂ de l'or et de l'iridium : Henke, Gullikson et Davis, ADNDT 54, 181 (1993), tables
+    du CXRO (henke.lbl.gov/optical_constants) ; masses volumiques du calculateur du CXRO ; rₑ (CODATA 2018) ;
+  - XMM-Newton : ESA, « The Telescopes of XMM-Newton » (58 coquilles d'or, focale 7 500 mm, rayons 153-350 mm,
+    longueur 600 mm, épaisseurs 0,47-1,07 mm, surfaces visées 1 900 / 1 500 / 900 / 350 cm²) ;
+  - Chandra : CXC, Proposers' Observatory Guide, tableau 4.1 (iridium, diamètres 1,23 / 0,99 / 0,87 / 0,65 m, 84 cm,
+    focale 10,070 m, 1 145 cm², 800 / 400 / 100 cm² à 0,25 / 5 / 8 keV) ;
+  - masque codé : Goldwurm et al., A&A 411, L223 (2003) — MURA 53 × 53, 11,2 mm, 3 200 mm, 12′.
+Hypothèses (affichées) / assumptions (shown): surfaces lisses, polarisation s, Wolter I à angles égaux, épaisseur des
+coquilles de XMM-Newton linéaire en rayon et jeu constant ajusté, source sur l'axe, supports ignorés (le modèle
+dépasse les valeurs publiées de 10 à 20 %) ; masque sur une ligne, bruit de Poisson approché par une loi normale.
+Détail : NOTICE de Coupole.
+
+Simulation numérique : pas de temps et stabilité / Numerical Simulation: Time Step and Stability
+(src/calc/simulation_num.ts, src/anim/animations/simulation_num.ts)
+----------------------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres / twin of Coupole's own animation. Méthodes
+citées (vérifiées par SageMath : outils/verif_anim/simulation_num_verif.sage de Coupole) / quoted methods:
+  - cours S07 (schémas explicites, pas limité par la traversée d'une maille ; encadré après le transparent M13 :
+    coût ∝ N⁴, 1 000 fois plus de calcul pour une grille 5,6 fois plus fine) ; les schémas eux-mêmes ne sont pas
+    nommés dans le chapitre ;
+  - stabilité de l'oscillateur : Hairer, Lubich et Wanner, Acta Numerica 12, 399 (2003) ; condition de Courant :
+    Courant, Friedrichs et Lewy, Math. Ann. 100, 32 (1928).
+Hypothèses (affichées) / assumptions (shown): unités réduites, pas fixe, double précision, boîte périodique.
+Détail : NOTICE de Coupole.

@@ -32,9 +32,9 @@ ICI = Path(__file__).resolve().parent.parent
 SORTIE = ICI / 'public' / 'contenu'
 # Animations propres à Coupole ajoutées aux modules de ClassAction (l'original ne les connaît pas) : module → ids
 ANIMATIONS_AJOUTEES = {'renaissance': ['gravityorbits', 'newtoncannon', 'orbitalelements', 'hohmann', 'kozai',
-                                       'lagrange', 'gravityassist', 'resonances', 'roche'],
+                                       'lagrange', 'gravityassist', 'resonances', 'roche', 'numericalsim'],
                        'telescopes': ['resolution', 'interferometry', 'aperturesynthesis', 'jwstmirrors', 'seeing',
-                                      'telescopefoci', 'adaptiveoptics', 'lenses', 'spectrograph'],
+                                      'telescopefoci', 'adaptiveoptics', 'lenses', 'spectrograph', 'xraymirrors'],
                        'solarsystemdebris': ['meteorradiant', 'occultation', 'aediagram', 'impactcrater',
                                              'secularprecession', 'meteoroidtrails'],
                        'lunarcycles': ['libration'], 'coordsmotion': ['precession'], 'solar': ['mutualevents'],
