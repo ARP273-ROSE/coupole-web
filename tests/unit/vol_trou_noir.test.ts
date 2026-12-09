@@ -5,7 +5,8 @@ import donneesJson from '../../src/donnees/genere/trou_noir.json';
 import { grandeurs } from '../../src/relativite/equations';
 import { VOL_OCTETS, VOL_SHA256 } from '../../src/relativite/genere/vol';
 import { cameraFilm, rattacherFilms, type Donnees } from '../../src/relativite/visite';
-import { decade, EN_VOL, instancier, pousseeDeDepart, rythme, rythmeDeDepart, tendance } from '../../src/relativite/vol';
+import { orbitesRemarquables, pasRond } from '../../src/app/vue_dessus';
+import { decade, EN_VOL, IMPOSSIBLE, instancier, pousseeDeDepart, pousseeSurPlace, rythme, rythmeDeDepart, tendance, Trace } from '../../src/relativite/vol';
 
 const fichier = readFileSync('public/trou-noir/vol.wasm');
 const octets = (): ArrayBuffer => fichier.buffer.slice(fichier.byteOffset, fichier.byteOffset + fichier.byteLength) as ArrayBuffer;
@@ -20,7 +21,7 @@ describe('vol piloté : le module', () => {
     expect(createHash('sha256').update(fichier).digest('hex')).toBe(VOL_SHA256);
     const module = new WebAssembly.Module(octets());
     expect(WebAssembly.Module.imports(module)).toEqual([]);
-    expect(WebAssembly.Module.exports(module).map((e) => e.name).sort()).toEqual(['arreter', 'avancer', 'demarrer', 'disposition', 'memory', 'nombre_valeurs', 'valeur']);
+    expect(WebAssembly.Module.exports(module).map((e) => e.name).sort()).toEqual(['arreter', 'avancer', 'demarrer', 'disposition', 'memory', 'nombre_valeurs', 'orbite', 'sur_place', 'valeur']);
   });
 
   it('un module altéré, tronqué ou d’une autre empreinte est refusé avant toute exécution', async () => {
@@ -110,13 +111,26 @@ describe('vol piloté : la physique', () => {
 });
 
 describe('vol piloté : réglages de départ', () => {
-  it('poussée de départ : l’ordre de grandeur du sur-place, au moins 0,1 g', () => {
+  it('poussée de départ : un dixième du sur-place, arrondi, au moins 0,01 g', () => {
     expect(decade(1640)).toBe(1000);
     expect(decade(0.04)).toBe(0.1);
-    // Sagittarius A*, r = 30 : sur-place 1/(r²√(1 − 2/r)) = 1,15·10⁻³ c⁴/GM, soit environ 1 600 g
-    expect(pousseeDeDepart(1 / (900 * Math.sqrt(1 - 2 / 30)), orbite)).toBe(1000);
+    // Sagittarius A*, r = 30 : sur-place 1/(r²√(1 − 2/r)) = 1,15·10⁻³ c⁴/GM, soit environ 1 660 g
+    const sp = 1 / (900 * Math.sqrt(1 - 2 / 30));
+    expect(pousseeSurPlace(sp, orbite)).toBeCloseTo(1661, 0);
+    expect(pousseeDeDepart(sp, orbite)).toBe(100);
     expect(pousseeDeDepart(Number.NaN, orbite)).toBe(1);
-    expect(pousseeDeDepart(1e-12, orbite)).toBe(0.1);
+    expect(pousseeDeDepart(1e-12, orbite)).toBe(0.01);
+  });
+
+  it('à la poussée de départ, dix secondes de poussée de côté ne suffisent pas à s’échapper', async () => {
+    const vol = await instancier(octets());
+    vol.demarrer(orbite, cameraFilm(orbite, 0));
+    const e0 = vol.etat();
+    const a = (pousseeDeDepart(e0.surPlace, orbite) * 9.80665) / orbite.acceleration_ms2;
+    const pas = rythmeDeDepart(e0.r) / 60;
+    for (let i = 0; i < 600; i++) vol.avancer(pas, a, { versAstre: 0, cote: 1 });
+    expect(vol.etat().energie).toBeLessThan(1);
+    vol.arreter();
   });
 
   it('rythme : une orbite en quarante secondes, ralenti près de l’horizon d’un trou noir seulement', () => {
@@ -127,5 +141,65 @@ describe('vol piloté : réglages de départ', () => {
     const etoile = donnees.scenes.find((s) => s.surface > 0)!;
     expect(rythme(25, 1.2 * etoile.horizon, etoile)).toBe(25);
     expect([tendance(-0.2), tendance(1e-5), tendance(0.3)]).toEqual([-1, 0, 1]);
+  });
+});
+
+describe('vol piloté : aides au pilotage', () => {
+  it('« Se mettre en orbite ici » depuis une chute : le rayon ne bouge plus, la correction est comptée', async () => {
+    const vol = await instancier(octets());
+    const chute = donnees.scenes.find((s) => !s.boucle && s.surface === 0)!;
+    vol.demarrer(chute, cameraFilm(chute, 0.1));
+    const r = vol.etat().r;
+    expect(vol.orbite()).toBe(true);
+    expect(vol.etat().rapidite).toBeGreaterThan(0.1);
+    expect(vol.etat().energie).toBeLessThan(1);
+    for (let i = 0; i < 200; i++) vol.avancer(1, 0, { versAstre: 0, cote: 0 });
+    expect(vol.etat().r).toBeCloseTo(r, 4);
+    // horloges : en orbite circulaire, une seconde de bord vaut 1/√(1 − 3/r) secondes lointaines
+    expect(vol.etat().taux).toBeCloseTo(Math.sqrt(1 - 3 / r), 4);
+    expect(vol.etat().tLoin).toBeGreaterThan(vol.etat().tau);
+    vol.arreter();
+  });
+
+  it('« Rester sur place » : position figée, moteurs opposés au terme de courbure ; impossible sous l’horizon', async () => {
+    const vol = await instancier(octets());
+    vol.demarrer(orbite, cameraFilm(orbite, 0));
+    expect(vol.surPlace(5)).toBe(EN_VOL);
+    const p = vol.etat().position;
+    expect(vol.surPlace(50)).toBe(EN_VOL);
+    expect(vol.etat().position).toEqual(p);
+    const q = grandeurs(orbite, vol.image(), vol.moteurs());
+    for (let k = 0; k < 4; k++) expect(q.moteurs[k]! + q.courbure[k]!).toBeCloseTo(0, 12);
+    expect(vol.etat().taux).toBeCloseTo(Math.sqrt(1 - 2 / vol.etat().r), 9);
+    // Cygnus X-1 (a = 0,998) : la scène d'observateurs immobiles se reprend immobile, hors de l'ergosphère
+    const cygnus = donnees.scenes.find((s) => s.moteurs)!;
+    vol.demarrer(cygnus, cameraFilm(cygnus, 0.3));
+    expect(vol.surPlace(1)).toBe(EN_VOL);
+    expect(vol.orbite()).toBe(false);      // hors du plan équatorial
+    const chute = donnees.scenes.find((s) => !s.boucle && s.surface === 0)!;
+    vol.demarrer(chute, cameraFilm(chute, 0.99));
+    let sort = EN_VOL as number;
+    for (let i = 0; i < 4000 && vol.etat().r > 1.9; i++) sort = vol.avancer(0.05, 0, { versAstre: 0, cote: 0 });
+    expect(sort).toBe(EN_VOL);
+    expect(vol.surPlace(1)).toBe(IMPOSSIBLE);
+    expect(vol.orbite()).toBe(false);
+    expect(vol.etat().tLoin).toBe(Number.POSITIVE_INFINITY);
+    vol.arreter();
+  });
+
+  it('vue de dessus : trace économe, orbites remarquables exactes, pas d’échelle rond', () => {
+    const t = new Trace();
+    t.ajouter(30, 0, 30);
+    t.ajouter(30.1, 0, 30);       // moins d'un centième de r : ignoré
+    t.ajouter(30, 1, 30);
+    t.ajouter(Number.NaN, 0, 30);
+    expect(t.points).toEqual([30, 0, 30, 1]);
+    expect(t.portee()).toBeCloseTo(Math.hypot(30, 1), 12);
+    for (let i = 0; i < 4000; i++) t.ajouter(i, 0, 1);
+    expect(t.points.length).toBeLessThanOrEqual(6000);
+    expect(orbitesRemarquables(0)).toEqual({ photons: 3, isco: 6 });
+    const cygnus = donnees.scenes.find((s) => s.rotation > 0)!;
+    expect(orbitesRemarquables(cygnus.rotation).isco).toBeCloseTo(cygnus.disque_interne, 9);
+    expect([pasRond(0.9), pasRond(2.6), pasRond(4), pasRond(80)]).toEqual([1, 2, 5, 100]);
   });
 });

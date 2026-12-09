@@ -11,15 +11,17 @@ import { VOL_OCTETS, VOL_SHA256 } from './genere/vol';
 import { VALEURS_PAR_IMAGE, type Scene } from './visite';
 
 /** Disposition des valeurs attendue du module (crates/ergosphere-web d'Ergosphère). */
-const DISPOSITION = 1;
-const NOMBRE_VALEURS = 38;
-const EXPORTS = ['arreter', 'avancer', 'demarrer', 'disposition', 'memory', 'nombre_valeurs', 'valeur'];
+const DISPOSITION = 2;
+const NOMBRE_VALEURS = 40;
+const EXPORTS = ['arreter', 'avancer', 'demarrer', 'disposition', 'memory', 'nombre_valeurs', 'orbite', 'sur_place', 'valeur'];
 /** Pesanteur terrestre normale (m/s²). */
 export const G0 = 9.80665;
 
 /** Ce qu'il est advenu du vaisseau : 0 en vol, 1 écrasé sur la surface, 2 arrivé à la singularité. */
 export type Sort = 0 | 1 | 2;
 export const EN_VOL = 0;
+/** Réponse de `surPlace` là où nul ne peut rester immobile (sous l'horizon, dans l'ergosphère). */
+export const IMPOSSIBLE = 3;
 
 /** Poussée demandée dans le repère de bord : vers l'astre (+1) ou à l'opposé (−1), vers la droite (+1) ou la gauche. */
 export interface Manche {
@@ -40,6 +42,16 @@ export interface EtatVol {
   surPlace: number;
   horizon: number;
   sort: Sort;
+  /** position (x, y, z) de Kerr-Schild */
+  position: number[];
+  /** énergie par unité de masse vue de l'infini, E = −u_t : 1 ou plus, le vaisseau peut partir à l'infini */
+  energie: number;
+  /** rapidité dépensée depuis le départ (unités de c) */
+  rapidite: number;
+  /** temps écoulé sur l'horloge lointaine depuis le départ (GM/c³) ; infini sous l'horizon */
+  tLoin: number;
+  /** temps de bord par seconde lointaine (dτ/dt) ; 0 sous l'horizon */
+  taux: number;
 }
 
 export interface Vol {
@@ -47,6 +59,10 @@ export interface Vol {
   demarrer(scene: Scene, image: readonly number[]): boolean;
   /** Avance de `duree` (temps de bord, GM/c³) sous la poussée `acceleration` (c⁴/GM) ; le vaisseau reste face à l'astre. */
   avancer(duree: number, acceleration: number, manche: Manche): Sort;
+  /** Met le vaisseau sur l'orbite circulaire qui passe par sa position ; faux si aucune n'y existe. */
+  orbite(): boolean;
+  /** Reste immobile pendant `duree` (moteurs réglés pour compenser la gravitation) ; IMPOSSIBLE sous l'horizon ou dans l'ergosphère. */
+  surPlace(duree: number): Sort | typeof IMPOSSIBLE;
   /**
    * L'état courant, dans la disposition d'une image de film (25 valeurs).  `courbure` faux : les deux invariants de
    * courbure (coûteux, utiles au seul panneau des équations) ne sont pas calculés et valent NaN.
@@ -63,6 +79,8 @@ export interface Vol {
 interface ExportsVol {
   demarrer(a: number, surface: number, x: number, y: number, z: number, vx: number, vy: number, vz: number): number;
   avancer(duree: number, acceleration: number, dx: number, dy: number, dz: number, assiste: number): number;
+  orbite(): number;
+  sur_place(duree: number): number;
   valeur(i: number): number;
   disposition(): number;
   nombre_valeurs(): number;
@@ -100,6 +118,11 @@ export async function instancier(octets: ArrayBuffer, empreinte = VOL_SHA256, ta
       const [c, v] = [Math.sign(manche.cote) || 0, Math.sign(manche.versAstre) || 0];
       return e.avancer(d, c === 0 && v === 0 ? 0 : a, c, 0, v, 1) as Sort;
     },
+    orbite: () => e.orbite() === 1,
+    surPlace(duree) {
+      const r = e.sur_place(Number.isFinite(duree) ? Math.min(Math.max(duree, 0), 1e4) : 0);
+      return (r === 1 || r === 2 || r === IMPOSSIBLE ? r : EN_VOL) as Sort | typeof IMPOSSIBLE;
+    },
     image(courbure = true) {
       const r = new Array<number>(VALEURS_PAR_IMAGE);
       for (let k = 0; k < VALEURS_PAR_IMAGE; k++) r[k] = courbure || k < 23 ? e.valeur(k) : Number.NaN;
@@ -112,6 +135,8 @@ export async function instancier(octets: ArrayBuffer, empreinte = VOL_SHA256, ta
         r: e.valeur(25), tau: e.valeur(26), vitesseRadiale: e.valeur(34),
         moteurs: [e.valeur(28), e.valeur(29), e.valeur(30), e.valeur(31)],
         surPlace: e.valeur(32), horizon: e.valeur(37), sort: e.valeur(36) as Sort,
+        position: [e.valeur(0), e.valeur(1), e.valeur(2)], energie: -e.valeur(3), rapidite: e.valeur(35),
+        tLoin: e.valeur(38), taux: e.valeur(39),
       };
     },
     arreter: () => e.arreter(),
@@ -131,11 +156,18 @@ export function decade(v: number): number {
 }
 
 /**
- * Poussée de départ, en g : l'ordre de grandeur de ce qu'il faut pour rester sur place là où l'on est (au moins
- * 0,1 g), comme dans Ergosphère.  Avec moins, les moteurs ne se verraient pas ; avec beaucoup plus, on part d'un bond.
+ * Poussée de départ, en g : un dixième de ce qu'il faut pour rester sur place là où l'on est, arrondi à la puissance
+ * de dix (au moins 0,01 g).  Avec le rythme du temps (une orbite en quarante secondes), une seconde de poussée change
+ * alors la vitesse d'environ 1,6 % de la vitesse d'orbite : on voit l'effet, on garde la main.  À pleine poussée de
+ * sur-place, une seconde en changeait 16 % et trois secondes suffisaient à être éjecté.
  */
 export function pousseeDeDepart(surPlace: number, scene: Scene): number {
-  return Number.isFinite(surPlace) ? Math.max(decade((surPlace * scene.acceleration_ms2) / G0), 0.1) : 1;
+  return Number.isFinite(surPlace) ? Math.max(decade((0.1 * surPlace * scene.acceleration_ms2) / G0), 0.01) : 1;
+}
+
+/** Poussée qu'il faudrait pour rester sur place, en g (NaN là où c'est impossible). */
+export function pousseeSurPlace(surPlace: number, scene: Scene): number {
+  return (surPlace * scene.acceleration_ms2) / G0;
 }
 
 /**
@@ -156,4 +188,25 @@ export function rythmeDeDepart(r: number): number {
 /** −1 : on s'approche, +1 : on s'éloigne, 0 : distance stable (moins d'un millième de la vitesse de la lumière). */
 export function tendance(vitesseRadiale: number): -1 | 0 | 1 {
   return Math.abs(vitesseRadiale) < 1e-3 ? 0 : vitesseRadiale < 0 ? -1 : 1;
+}
+
+/** Trace de la trajectoire vue de dessus (x, y), un point chaque fois que le vaisseau a bougé d'un centième de r. */
+export class Trace {
+  readonly points: number[] = [];
+  ajouter(x: number, y: number, r: number): void {
+    const n = this.points.length;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    if (n >= 2 && Math.hypot(x - this.points[n - 2]!, y - this.points[n - 1]!) <= 0.01 * Math.max(r, 1)) return;
+    this.points.push(x, y);
+    if (this.points.length > 6000) this.points.splice(0, 2000);
+  }
+  vider(): void {
+    this.points.length = 0;
+  }
+  /** Distance au centre du point le plus éloigné. */
+  portee(): number {
+    let m = 0;
+    for (let k = 0; k < this.points.length; k += 2) m = Math.max(m, Math.hypot(this.points[k]!, this.points[k + 1]!));
+    return m;
+  }
 }

@@ -1,7 +1,9 @@
-/** Textes de la page « Autour d'un trou noir » (visite guidée reprise d'Ergosphère) : [français, anglais]. */
+/**
+ * Textes de la page « Autour d'un trou noir » (visite guidée reprise d'Ergosphère) : [français, anglais].  Chargés avec
+ * la page seulement (src/app/page_trou_noir.ts) ; le titre et la carte de la bibliothèque, affichés sur l'accueil, sont
+ * dans UI_TROU_NOIR_ACCUEIL.
+ */
 export const UI_TROU_NOIR: Record<string, [string, string]> = {
-  tn_titre: ['Autour d’un trou noir', 'Around a black hole'],
-  tn_carte: ['Visite guidée en images calculées : ombre, mirage gravitationnel, disque d’accrétion, étoile à neutrons.', 'A guided tour in computed pictures: shadow, gravitational lensing, accretion disc, neutron star.'],
   tn_intro: [
     'Dix étapes commentées : le vaisseau vole tout seul, vous regardez où vous voulez, et vous pouvez prendre les commandes à tout moment. Chaque image est calculée à l’instant : pour chaque pixel, la carte graphique remonte le trajet d’un rayon de lumière dans l’espace-temps courbe de l’astre. Rien n’est une image enregistrée.',
     'Ten captioned steps: the ship flies itself, you look wherever you like, and you can take the controls at any time. Every picture is computed on the spot: for each pixel, the graphics card traces a light ray back through the curved space-time of the body. Nothing is a recorded picture.',
@@ -27,7 +29,7 @@ export const UI_TROU_NOIR: Record<string, [string, string]> = {
   tn_piloter: ['Prendre les commandes', 'Take the controls'],
   tn_visiter: ['Reprendre la visite', 'Back to the tour'],
   tn_pilote_indisponible: ['Pilotage indisponible dans ce navigateur', 'Piloting unavailable in this browser'],
-  tn_pilote_aide: ['Vous pilotez. Le nez du vaisseau reste pointé vers l’astre : ↑ pousse vers lui, ↓ à l’opposé, ← → de côté (flèches du clavier ou boutons sous l’image, à tenir enfoncés). Sans poussée, le vaisseau est en chute libre : il suit sa géodésique. Ouvrez « Les équations, en direct » pour voir la colonne des moteurs réagir.', 'You are flying. The ship’s nose stays pointed at the body: ↑ thrusts towards it, ↓ away from it, ← → sideways (keyboard arrows or the buttons under the picture, held down). Without thrust the ship is in free fall: it follows its geodesic. Open “The equations, live” to watch the engines column respond.'],
+  tn_pilote_aide: ['Vous pilotez. Le nez du vaisseau reste pointé vers l’astre : ↑ pousse vers lui, ↓ à l’opposé, ← → de côté (flèches du clavier ou boutons sous l’image, à tenir enfoncés). Sans poussée, le vaisseau est en chute libre : il suit sa géodésique. Poussez par petites touches : une seconde suffit à voir l’orbite changer sur la vue de dessus. Perdu ? « Se mettre en orbite ici » ou « Rester sur place ». Ouvrez « Les équations, en direct » pour voir la colonne des moteurs réagir.', 'You are flying. The ship’s nose stays pointed at the body: ↑ thrusts towards it, ↓ away from it, ← → sideways (keyboard arrows or the buttons under the picture, held down). Without thrust the ship is in free fall: it follows its geodesic. Thrust in short bursts: one second is enough to see the orbit change in the top view. Lost? “Go into orbit here” or “Hover here”. Open “The equations, live” to watch the engines column respond.'],
   tn_pilote_manche: ['Poussée des moteurs', 'Engine thrust'],
   tn_pilote_vers: ['Pousser vers l’astre', 'Thrust towards the body'],
   tn_pilote_oppose: ['Pousser à l’opposé de l’astre', 'Thrust away from the body'],
@@ -46,7 +48,30 @@ export const UI_TROU_NOIR: Record<string, [string, string]> = {
   tn_pilote_moteur_oppose: ['moteurs : poussée à l’opposé de l’astre', 'engines: thrust away from the body'],
   tn_pilote_moteur_cote: ['moteurs : poussée de côté', 'engines: sideways thrust'],
   tn_pilote_sous_horizon: ['sous l’horizon : aucune poussée ne permet de ressortir', 'below the horizon: no thrust can bring you back out'],
-  tn_pilote_mesures: ['r = {r} GM/c² ({distance} du centre) · poussée réglée : {g} g · à bord : {duree}', 'r = {r} GM/c² ({distance} from the centre) · thrust setting: {g} g · on board: {duree}'],
+  tn_pilote_horloges: ['Horloges : à bord {bord} · au loin {loin} · ici, une seconde de bord vaut {k} s lointaines', 'Clocks: on board {bord} · far away {loin} · here, one second on board is {k} far-away seconds'],
+  tn_pilote_horloges_horizon: ['Horloges : à bord {bord} · au loin, plus d’heure : vu de loin, le vaisseau ne franchit jamais l’horizon', 'Clocks: on board {bord} · far away, no time left: seen from afar, the ship never crosses the horizon'],
+  tn_pilote_trajet: ['r = {r} GM/c² ({distance} du centre)', 'r = {r} GM/c² ({distance} from the centre)'],
+  tn_pilote_liee: ['énergie E = {e} < 1 : orbite liée, vous restez autour de l’astre', 'energy E = {e} < 1: bound orbit, you stay around the body'],
+  tn_pilote_fuite: ['énergie E = {e} ≥ 1 : trajectoire de fuite, sans freiner vous partez à l’infini', 'energy E = {e} ≥ 1: escape path, without braking you leave for good'],
+  tn_pilote_piege: ['sous l’horizon : toutes les trajectoires mènent au centre', 'below the horizon: every path leads to the centre'],
+  tn_pilote_poussee: ['Poussée réglée : {g} g', 'Thrust setting: {g} g'],
+  tn_pilote_poussee_sur_place: ['(rester sur place ici en demande {g} g)', '(hovering here takes {g} g)'],
+  tn_pilote_puissance: ['{m}·10^{e}', '{m}·10^{e}'],
+  tn_pilote_depense: ['propulsion dépensée : {v} c', 'propulsion spent: {v} c'],
+  tn_pilote_orbite: ['Se mettre en orbite ici', 'Go into orbit here'],
+  tn_pilote_sur_place: ['Rester sur place', 'Hover here'],
+  tn_pilote_orbite_faite: ['Vitesse corrigée d’un coup : vous êtes sur l’orbite circulaire qui passe ici. Moteurs coupés, vous y restez. La correction est comptée dans la propulsion dépensée.', 'Speed corrected at once: you are on the circular orbit through this point. Engines off, you stay on it. The correction is counted in the propulsion spent.'],
+  tn_pilote_orbite_impossible: ['Pas d’orbite circulaire ici : en deçà de l’orbite de la lumière (r = 3 sans rotation), même la lumière ne peut pas tourner en rond.', 'No circular orbit here: inside the photon orbit (r = 3 without spin), not even light can go round.'],
+  tn_pilote_orbite_plan: ['Autour d’un trou noir en rotation, une orbite circulaire n’existe que dans le plan équatorial : vous n’y êtes pas. « Rester sur place » reste possible.', 'Around a spinning black hole, a circular orbit only exists in the equatorial plane: you are not in it. “Hover here” is still possible.'],
+  tn_pilote_sur_place_impossible: ['Impossible de rester sur place ici : sous l’horizon, ou dans l’ergosphère d’un trou noir en rotation, l’espace entraîne tout.', 'Hovering is impossible here: below the horizon, or in the ergosphere of a spinning black hole, space drags everything along.'],
+  tn_pilote_immobile: ['Immobile', 'Hovering'],
+  tn_pilote_moteur_tenue: ['moteurs : ils compensent exactement la gravitation', 'engines: exactly cancelling gravity'],
+  tn_dessus_titre: ['Trajectoire vue de dessus', 'Trajectory seen from above'],
+  tn_dessus_isco: ['dernière orbite stable', 'last stable orbit'],
+  tn_dessus_photons: ['orbite de la lumière', 'photon orbit'],
+  tn_dessus_ergo: ['ergosphère', 'ergosphere'],
+  tn_dessus_horizon: ['horizon', 'horizon'],
+  tn_dessus_surface: ['surface de l’étoile', 'surface of the star'],
   tn_pilote_jours: ['{v} jours', '{v} days'],
   tn_pilote_fin_surface: ['Le vaisseau s’est écrasé sur la surface. Recommencez, ou reprenez la visite.', 'The ship crashed on the surface. Restart, or go back to the tour.'],
   tn_pilote_fin_singularite: ['Le vaisseau a atteint la singularité : le calcul s’arrête là, comme l’espace-temps. Recommencez, ou reprenez la visite.', 'The ship reached the singularity: the computation stops there, as spacetime does. Restart, or go back to the tour.'],

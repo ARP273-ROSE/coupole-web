@@ -99,12 +99,19 @@ test('Autour d’un trou noir : prendre les commandes (cœur d’Ergosphère en 
   await expect(piloter).toHaveText(/Reprendre la visite|Back to the tour/);
   await expect(page.locator('.tn-compteur')).toBeHidden();
   const etat = page.locator('.tn-pilote-etat');
-  const rayon = async (): Promise<number> => Number(/r = ([\d.,\s]+) GM/.exec((await page.locator('.tn-pilote-mesures').textContent()) ?? '')?.[1]?.replace(/\s/g, '').replace(',', '.'));
+  const rayon = async (): Promise<number> => Number(/r = ([\d.,\s]+) GM/.exec((await page.locator('.tn-trajet').textContent()) ?? '')?.[1]?.replace(/\s/g, '').replace(',', '.'));
   await expect(etat).toHaveText(/moteurs coupés|engines off/);
   const r0 = await rayon();
   expect(r0).toBeGreaterThan(29);
   expect(r0).toBeLessThan(31);
-  await expect(page.locator('.tn-pilote-mesures')).toHaveText(/(1[\s ]?000|1,000) g/);
+  // poussée douce au départ (un dixième du sur-place), horloges, énergie, vue de dessus
+  await expect(page.locator('.tn-propulsion')).toHaveText(/(Poussée réglée|Thrust setting) ?: ?100 g/);
+  await expect(page.locator('.tn-horloges')).toHaveText(/(à bord|on board).+(au loin|far away)/);
+  await expect(page.locator('.tn-trajet')).toHaveText(/E = 0[.,]98\d\d < 1/);
+  const dessus = page.locator('canvas.tn-dessus');
+  await expect(dessus).toBeVisible();
+  const vue1 = await dessus.screenshot();
+  expect(vue1.length).toBeGreaterThan(3000);
   // les équations : moteurs coupés, la colonne des moteurs est nulle
   await page.locator('.tn-equations > summary').click();
   const moteurs = page.locator('.eq-moteur');
@@ -121,7 +128,7 @@ test('Autour d’un trou noir : prendre les commandes (cœur d’Ergosphère en 
   }
   await expect(etat).toHaveText(/poussée vers l’astre|thrust towards the body/);
   await expect.poll(async () => (await moteurs.allTextContents()).some((t) => !/^\+0[.,]0000$/.test(t)), { timeout: 15_000 }).toBe(true);
-  await expect.poll(rayon, { timeout: 60_000 }).toBeLessThan(r0 - 1);
+  await expect.poll(rayon, { timeout: 90_000 }).toBeLessThan(r0 - 1);
   await expect(etat).toHaveText(/Vous vous approchez|You are getting closer/);
   await page.locator('.page-trou-noir').screenshot({ path: `test-results/captures/trou-noir-pilote-${info.project.name}.png` });
   if (clavier) await page.keyboard.up('ArrowUp');
@@ -130,8 +137,23 @@ test('Autour d’un trou noir : prendre les commandes (cœur d’Ergosphère en 
   // la norme de la quadrivitesse reste −1 sous la poussée
   await expect(page.locator('.eq-carte').nth(1).locator('.eq-valeur').last()).toHaveText(/^−1[.,]0000$/);
   // régler la poussée, recommencer, puis rendre la main à la visite
+  // la trace s'est allongée sur la vue de dessus
+  expect((await dessus.screenshot()).equals(vue1)).toBe(false);
   await page.getByRole('button', { name: /^(Poussée × 10|Thrust × 10)$/ }).click();
-  await expect(page.locator('.tn-pilote-mesures')).toHaveText(/(10[\s ]?000|10,000) g/);
+  await expect(page.locator('.tn-propulsion')).toHaveText(/(Poussée réglée|Thrust setting) ?: ?(1[\s ]?000|1,000) g/);
+  // rester sur place : position figée, état « Immobile » ; une flèche reprend la main
+  const surPlace = page.locator('.tn-sur-place');
+  await surPlace.click();
+  await expect(surPlace).toHaveAttribute('aria-pressed', 'true');
+  await expect(etat).toHaveText(/^(Immobile|Hovering)/);
+  const r1 = await rayon();
+  await page.waitForTimeout(1500);
+  expect(await rayon()).toBeCloseTo(r1, 2);
+  // se mettre en orbite : le rayon ne bouge plus moteurs coupés, et un avis explique ce qui s'est passé
+  await page.locator('.tn-orbite').click();
+  await expect(surPlace).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.tn-pilote-avis')).toHaveText(/orbite circulaire|circular orbit/);
+  await expect(etat).toHaveText(/Distance stable|Steady distance/);
   await page.getByRole('button', { name: /^(Recommencer|Restart)$/ }).click();
   await expect.poll(rayon).toBeGreaterThan(29);
   await piloter.click();

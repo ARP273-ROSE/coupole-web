@@ -4,13 +4,17 @@
  * Le nuanceur, les scènes et les étoiles viennent d'Ergosphère (outils/exporter_ergosphere.py) ; la logique est dans
  * src/relativite/visite.ts.  Propre à Coupole Web : l'appli de bureau n'a pas d'équivalent.
  */
-import { langue, tr } from '../i18n/i18n';
+import { ajouterBilingue, langue, tr } from '../i18n/i18n';
+import { UI_TROU_NOIR } from '../i18n/ui_trou_noir';
 import { NUANCEUR } from '../relativite/genere/nuanceur';
 import * as V from '../relativite/visite';
 import * as P from '../relativite/vol';
 import { h, icone } from './dom';
 import type { Page } from './page_apropos';
 import { panneauEquations } from './panneau_equations';
+import { dessinerDessus } from './vue_dessus';
+
+ajouterBilingue(UI_TROU_NOIR);      // les textes de la page arrivent avec elle, pas sur l'accueil
 
 const SOMMETS = `#version 300 es
 in vec2 a_pos;
@@ -154,10 +158,19 @@ export function pageTrouNoir(): Page {
   const bTempsMoins = h('button', { type: 'button', class: 'bouton' }, tr('tn_pilote_temps_moins'));
   const bTempsPlus = h('button', { type: 'button', class: 'bouton' }, tr('tn_pilote_temps_plus'));
   const bRecommencer = h('button', { type: 'button', class: 'bouton' }, tr('tn_pilote_recommencer'));
+  const bOrbite = h('button', { type: 'button', class: 'bouton tn-orbite' }, tr('tn_pilote_orbite'));
+  const bSurPlace = h('button', { type: 'button', class: 'bouton tn-sur-place', 'aria-pressed': 'false' }, tr('tn_pilote_sur_place'));
   const etatPilote = h('p', { class: 'tn-pilote-etat' });
-  const mesuresPilote = h('p', { class: 'tn-pilote-mesures' });
-  const poste = h('div', { class: 'tn-pilote', hidden: true }, etatPilote, mesuresPilote,
-    h('div', { class: 'tn-pilote-commandes' }, manche, h('div', { class: 'tn-pilote-reglages' }, bPousseeMoins, bPousseePlus, bTempsMoins, bTempsPlus, bRecommencer)));
+  const horloges = h('p', { class: 'tn-pilote-ligne tn-horloges' });
+  const trajet = h('p', { class: 'tn-pilote-ligne tn-trajet' });
+  const propulsion = h('p', { class: 'tn-pilote-ligne tn-propulsion' });
+  const avis = h('p', { class: 'tn-pilote-avis', role: 'status' });
+  const dessus = h('canvas', { class: 'tn-dessus', role: 'img', width: '320', height: '320' });
+  const poste = h('div', { class: 'tn-pilote', hidden: true },
+    h('div', { class: 'tn-pilote-texte' }, etatPilote, horloges, trajet, propulsion, avis,
+      h('div', { class: 'tn-pilote-commandes' }, manche,
+        h('div', { class: 'tn-pilote-reglages' }, bOrbite, bSurPlace, bPousseeMoins, bPousseePlus, bTempsMoins, bTempsPlus, bRecommencer))),
+    dessus);
   const equations = panneauEquations();
   const tiroir = h('details', { class: 'tn-equations' }, h('summary', { text: tr('tn_eq_ouvrir') }), h('p', { class: 'eq-intro', text: tr('tn_eq_intro') }), equations.el);
   const etat = h('p', { class: 'chargement', role: 'status', text: tr('web_chargement') });
@@ -190,10 +203,15 @@ export function pageTrouNoir(): Page {
   let pilote = false;
   let depart: { scene: V.Scene; image: number[] } | null = null;      // là où l'on a pris les commandes (Recommencer)
   let pousseeG = 1;                  // poussée réglée, en g
+  let tenue = false;                 // « Rester sur place » : moteurs réglés pour compenser la gravitation
+  let rapidite0 = 0;                 // rapidité au départ (le compteur de propulsion part de zéro)
+  let avisJusqua = 0;                // instant (ms) où l'avis s'efface
+  const trace = new P.Trace();
   let rythmeBase = 1;                // temps de bord par seconde réelle (GM/c³ par s), hors ralenti près de l'horizon
   let rythmeDepart = 1;
   let sortVol: P.Sort = P.EN_VOL;
   let majPilote = 0;
+  let majTexte = 0;
   const touches = new Set<string>();
 
   const afficher = (): void => {
@@ -227,22 +245,55 @@ export function pageTrouNoir(): Page {
   const dureeLisible = (s: number): string =>
     s < 1e-3 ? nombre(s * 1e6, 0) + ' µs' : s < 1 ? nombre(s * 1e3, 1) + ' ms' : s < 120 ? nombre(s, 1) + ' s'
       : s < 7200 ? nombre(s / 60, 1) + ' min' : s < 172800 ? nombre(s / 3600, 1) + ' h' : tr('tn_pilote_jours', { v: nombre(s / 86400, 1) });
+  const manche_ = (): P.Manche => ({ versAstre: +touches.has('ArrowUp') - +touches.has('ArrowDown'), cote: +touches.has('ArrowRight') - +touches.has('ArrowLeft') });
+  const signaler = (cle: string): void => {
+    avis.textContent = tr(cle);
+    avisJusqua = performance.now() + 6000;
+  };
+  const gLisible = (g: number): string =>
+    g >= 1e5 ? tr('tn_pilote_puissance', { m: nombre(g / 10 ** Math.floor(Math.log10(g)), 1), e: String(Math.floor(Math.log10(g))) }) : nombre(g, g < 1 ? 2 : 0);
   const afficherPilote = (): void => {
     if (!vol || !depart) return;
     const e = vol.etat();
-    const m = { versAstre: +touches.has('ArrowUp') - +touches.has('ArrowDown'), cote: +touches.has('ArrowRight') - +touches.has('ArrowLeft') };
+    const scene = depart.scene;
+    const m = manche_();
     const t = P.tendance(e.vitesseRadiale);
-    const moteur = sortVol !== P.EN_VOL || pause || (m.versAstre === 0 && m.cote === 0) ? 'coupe' : m.versAstre > 0 ? 'vers' : m.versAstre < 0 ? 'oppose' : 'cote';
-    const sousHorizon = depart.scene.surface === 0 && e.r < e.horizon;
-    etatPilote.textContent = tr('tn_pilote_' + (t < 0 ? 'approche' : t > 0 ? 'eloigne' : 'stable')) + ' · ' + tr('tn_pilote_moteur_' + moteur)
-      + (sousHorizon ? ' · ' + tr('tn_pilote_sous_horizon') : '');
-    const km = (e.r * depart.scene.longueur_m) / 1000;
-    mesuresPilote.textContent = tr('tn_pilote_mesures', {
-      r: nombre(e.r, 2),
-      distance: km >= 1e5 ? tr('tn_eq_mkm', { v: nombre(km / 1e6, 2) }) : tr('tn_eq_km', { v: nombre(km, 1) }),
-      g: pousseeG >= 1e5 ? pousseeG.toExponential(0).replace('e+', '·10^') : nombre(pousseeG, pousseeG < 1 ? 2 : 0),
-      duree: dureeLisible(e.tau * depart.scene.temps_s),
-    });
+    const moteur = sortVol !== P.EN_VOL || pause ? 'coupe' : tenue ? 'tenue' : m.versAstre === 0 && m.cote === 0 ? 'coupe' : m.versAstre > 0 ? 'vers' : m.versAstre < 0 ? 'oppose' : 'cote';
+    const sousHorizon = scene.surface === 0 && e.r < e.horizon;
+    etatPilote.textContent = (tenue && sortVol === P.EN_VOL ? tr('tn_pilote_immobile') : tr('tn_pilote_' + (t < 0 ? 'approche' : t > 0 ? 'eloigne' : 'stable')))
+      + ' · ' + tr('tn_pilote_moteur_' + moteur) + (sousHorizon ? ' · ' + tr('tn_pilote_sous_horizon') : '');
+    // horloges : la sienne, et celle d'un observateur resté très loin
+    const bord = dureeLisible(e.tau * scene.temps_s);
+    horloges.textContent = Number.isFinite(e.tLoin) && e.taux > 0
+      ? tr('tn_pilote_horloges', { bord, loin: dureeLisible(e.tLoin * scene.temps_s), k: nombre(1 / e.taux, 3) })
+      : tr('tn_pilote_horloges_horizon', { bord });
+    const km = (e.r * scene.longueur_m) / 1000;
+    const distance = km >= 1e5 ? tr('tn_eq_mkm', { v: nombre(km / 1e6, 2) }) : tr('tn_eq_km', { v: nombre(km, 1) });
+    trajet.textContent = tr('tn_pilote_trajet', { r: nombre(e.r, 2), distance })
+      + ' · ' + tr(sousHorizon ? 'tn_pilote_piege' : e.energie < 1 ? 'tn_pilote_liee' : 'tn_pilote_fuite', { e: nombre(e.energie, 4) });
+    const surPlace = P.pousseeSurPlace(e.surPlace, scene);
+    propulsion.textContent = tr('tn_pilote_poussee', { g: gLisible(pousseeG) })
+      + (Number.isFinite(surPlace) ? ' ' + tr('tn_pilote_poussee_sur_place', { g: gLisible(surPlace) }) : '')
+      + ' · ' + tr('tn_pilote_depense', { v: nombre(Math.tanh(e.rapidite - rapidite0), 3) });
+    if (avisJusqua && performance.now() > avisJusqua) {
+      avis.textContent = '';
+      avisJusqua = 0;
+    }
+    bSurPlace.setAttribute('aria-pressed', String(tenue));
+    dessus.setAttribute('aria-label', tr('tn_dessus_titre') + ' : ' + trajet.textContent);
+  };
+  /** Dessine la vue de dessus à la taille affichée (pixels de l'écran). */
+  const dessinerTrajet = (ici: readonly number[]): void => {
+    if (!depart) return;
+    const rapport = Math.min(window.devicePixelRatio || 1, 2);
+    const cote = Math.max(Math.round(dessus.clientWidth * rapport), 160);
+    if (dessus.width !== cote || dessus.height !== cote) {
+      dessus.width = cote;
+      dessus.height = cote;
+    }
+    const ctx = dessus.getContext('2d');
+    if (!ctx) return;
+    dessinerDessus(ctx, cote, cote, { scene: depart.scene, trace: trace.points, ici: [ici[0]!, ici[1]!], portee: trace.portee(), police: getComputedStyle(dessus).fontFamily });
   };
   const lancerVol = (): boolean => {
     if (!vol || !depart || !vol.demarrer(depart.scene, depart.image)) return false;
@@ -250,6 +301,13 @@ export function pageTrouNoir(): Page {
     pousseeG = P.pousseeDeDepart(e.surPlace, depart.scene);
     rythmeBase = rythmeDepart = P.rythmeDeDepart(e.r);
     sortVol = P.EN_VOL;
+    // une scène d'observateurs immobiles (moteurs allumés) se reprend immobile : sans cela, on tomberait aussitôt
+    tenue = depart.scene.moteurs && Number.isFinite(e.surPlace);
+    rapidite0 = e.rapidite;
+    trace.vider();
+    trace.ajouter(e.position[0]!, e.position[1]!, e.r);
+    avis.textContent = '';
+    avisJusqua = 0;
     touches.clear();
     return true;
   };
@@ -302,6 +360,21 @@ export function pageTrouNoir(): Page {
       action();
       afficherPilote();
     });
+  regler(bOrbite, () => {
+    if (!vol || sortVol !== P.EN_VOL) return;
+    if (vol.orbite()) {
+      tenue = false;
+      signaler('tn_pilote_orbite_faite');
+    } else signaler(depart && depart.scene.rotation > 0 ? 'tn_pilote_orbite_plan' : 'tn_pilote_orbite_impossible');
+  });
+  regler(bSurPlace, () => {
+    if (!vol || sortVol !== P.EN_VOL) return;
+    tenue = !tenue;
+    if (tenue && !Number.isFinite(vol.etat().surPlace)) {
+      tenue = false;
+      signaler('tn_pilote_sur_place_impossible');
+    }
+  });
   regler(bPousseeMoins, () => (pousseeG = Math.max(pousseeG / 10, 0.01)));
   regler(bPousseePlus, () => (pousseeG = Math.min(pousseeG * 10, 1e14)));
   regler(bTempsMoins, () => (rythmeBase = Math.max(rythmeBase / Math.sqrt(10), rythmeDepart / 1000)));
@@ -422,22 +495,35 @@ export function pageTrouNoir(): Page {
       scene = depart.scene;
       try {
         if (!pause && sortVol === P.EN_VOL) {
-          const m = { versAstre: +touches.has('ArrowUp') - +touches.has('ArrowDown'), cote: +touches.has('ArrowRight') - +touches.has('ArrowLeft') };
-          sortVol = vol.avancer(dt * P.rythme(rythmeBase, vol.rayon(), scene), (pousseeG * P.G0) / scene.acceleration_ms2, m);
+          const m = manche_();
+          const duree = dt * P.rythme(rythmeBase, vol.rayon(), scene);
+          if (tenue && (m.versAstre || m.cote)) tenue = false;      // une poussée reprend la main
+          if (tenue) {
+            const reponse = vol.surPlace(duree);
+            if (reponse === P.IMPOSSIBLE) {
+              tenue = false;
+              signaler('tn_pilote_sur_place_impossible');
+            } else sortVol = reponse;
+          } else sortVol = vol.avancer(duree, (pousseeG * P.G0) / scene.acceleration_ms2, m);
           if (sortVol !== P.EN_VOL) afficher();
         }
         // les invariants de courbure ne sont calculés qu'à l'instant où le panneau des équations les lit
         const lire = tiroir.open && t - majEquations > 250;
         cam = vol.image(lire);
         if (lire) moteurs = vol.moteurs();
+        trace.ajouter(cam[0]!, cam[1]!, Math.hypot(cam[0]!, cam[1]!, cam[2]!));
       } catch (erreur) {
         indisponible(erreur);
         afficher();
         return;
       }
-      if (t - majPilote > 250) {
+      if (t - majPilote > 100) {
         majPilote = t;
-        afficherPilote();
+        dessinerTrajet(cam);
+        if (t - majTexte > 250) {
+          majTexte = t;
+          afficherPilote();
+        }
       }
     } else ({ scene, image: cam } = filmCourant(donnees));
     rendu.dessiner(V.regarder(cam, lacet, tangage), scene, V.reglages(donnees, V.ETAPES[etape]!), l, hh);

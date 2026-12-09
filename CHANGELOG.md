@@ -2,6 +2,17 @@
 
 *Français, puis [English](#english).*
 
+## Non publié
+
+- **Autour d’un trou noir, vol piloté : on comprend où l’on va.** Vue de dessus de la trajectoire à côté des
+  commandes (horizon, orbite de la lumière, dernière orbite stable, ergosphère, échelle) ; deux horloges, à bord et
+  au loin, avec le rapport entre elles (plus d’heure lointaine sous l’horizon) ; énergie E : orbite liée ou trajectoire
+  de fuite ; propulsion dépensée. Poussée de départ dix fois plus douce (un dixième du sur-place) : on n’est plus
+  éjecté en trois secondes. Deux aides : **Se mettre en orbite ici** (impulsion vers l’orbite circulaire, comptée) et
+  **Rester sur place** (moteurs qui compensent exactement la gravitation ; impossible sous l’horizon ou dans
+  l’ergosphère). Les observateurs immobiles de Cygnus X-1 se reprennent immobiles. Les textes de la page ne sont plus
+  chargés sur l’accueil (première page 134 Ko).
+
 ## 0.14.0 — 2026-12-09 — Dix animations des cours d’optique et d’instruments (126 animations), Gaia DR4
 
 - **Télescopes X : l'incidence rasante** (Télescopes) et **Simulation numérique : pas de temps et stabilité**
@@ -648,6 +659,16 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 ---
 
 ## English
+
+## Unreleased
+
+- **Around a black hole, piloted flight: you can see where you are going.** Top view of the trajectory beside the
+  controls (horizon, photon orbit, last stable orbit, ergosphere, scale); two clocks, on board and far away, with their
+  ratio (no far-away time below the horizon); energy E: bound orbit or escape path; propulsion spent. Starting thrust
+  ten times gentler (a tenth of hovering): no more ejection within three seconds. Two aids: **Go into orbit here**
+  (impulse to the circular orbit, counted) and **Hover here** (engines exactly cancelling gravity; impossible below the
+  horizon or in the ergosphere). Cygnus X-1's static observers start hovering. The page's texts are no longer loaded
+  on the home page (first page 134 KB).
 
 ## 0.14.0 — 2026-12-09 — Ten animations from the optics and instruments lectures (126 animations), Gaia DR4
 

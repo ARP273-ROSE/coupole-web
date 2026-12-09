@@ -2829,15 +2829,53 @@ math {
 .tn-pilote[hidden] {
   display: none;
 }
+.tn-pilote:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
+  gap: 1rem;
+  align-items: start;
+}
+.tn-dessus {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  font-family: inherit;
+}
+.tn-pilote-ligne {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.tn-horloges {
+  font-weight: 600;
+}
+.tn-propulsion {
+  color: var(--texte-2);
+}
+.tn-pilote-avis {
+  min-height: 1.4em;
+  margin: 0.4rem 0 0.6rem;
+  font-size: 0.9rem;
+  color: var(--accent-fonce);
+}
+.tn-sur-place[aria-pressed='true'] {
+  border-color: var(--accent-fonce);
+  color: var(--accent-fonce);
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .tn-pilote:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+  .tn-dessus {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
 .tn-pilote-etat {
   margin: 0;
   font-weight: 600;
-}
-.tn-pilote-mesures {
-  margin: 0.2rem 0 0.7rem;
-  font-size: 0.9rem;
-  color: var(--texte-2);
-  font-variant-numeric: tabular-nums;
 }
 .tn-pilote-commandes {
   display: flex;
