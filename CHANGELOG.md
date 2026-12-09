@@ -4,6 +4,18 @@
 
 ## Non publié
 
+- **Pluies de météores : le planificateur d'une nuit d'observation**, jumeau de Coupole (`td_relief.ts`,
+  `td_meteores.ts`). Relief de l'horizon du lieu calculé depuis le modèle de terrain Copernicus 90 m d'Open-Meteo
+  (16 requêtes espacées, environ 2 min, sans bloquer la page, annulables), gardé dans le navigateur et resservi hors
+  ligne, ou saisi à la main ; le radiant ne compte qu'au-dessus du relief, la Lune se lève et se couche derrière lui ;
+  crépuscules civil, nautique et astronomique ; « Où regarder » bloc par bloc (champ fixe en α, δ et en az/h, à
+  30-40° du radiant, sans aligner les radiants voisins ni viser les lueurs données) ; tableau heure par heure (champs
+  de magnitude limite de l'IMO) en CSV et en page imprimable ; magnitude limite par comptage d'étoiles (tables de
+  l'IMO) ; onglet « Séance IMO » (repères gardés sur l'appareil, intervalles, ZHR, CSV pour le formulaire) ; lieux
+  gardés. Sur téléphone, les grands tableaux défilent dans leur cadre et la page ne déborde plus. Essais : références
+  SageMath et Skyfield (`tests/references/td_meteores_planif_sage.json`), `tests/unit/td_meteores_planif.test.ts`,
+  parcours complet dans `tests/e2e/td.spec.ts` (hors ligne compris).
+
 - **Autour d’un trou noir, vol piloté : on comprend où l’on va.** Vue de dessus de la trajectoire à côté des
   commandes (horizon, orbite de la lumière, dernière orbite stable, ergosphère, échelle) ; deux horloges, à bord et
   au loin, avec le rapport entre elles (plus d’heure lointaine sous l’horizon) ; énergie E : orbite liée ou trajectoire
@@ -672,6 +684,15 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 ## English
 
 ## Unreleased
+
+- **Meteor showers: the observing-night planner**, twin of Coupole (`td_relief.ts`, `td_meteores.ts`). Terrain
+  horizon of the place from Open-Meteo's Copernicus 90 m terrain model (16 spaced requests, about 2 min, never
+  blocking the page, cancellable), kept in the browser and served again offline, or typed in; the radiant only counts
+  above the terrain, the Moon rises and sets behind it; civil, nautical and astronomical twilights; “Where to look”
+  block by block (field fixed in α, δ and in az/alt, 30-40° from the radiant, without lining up neighbouring radiants
+  nor aiming at given light domes); hour-by-hour table (IMO limiting-magnitude fields) as CSV and printable page;
+  limiting magnitude by star count (IMO tables); “IMO session” tab (marks kept on the device, intervals, ZHR, CSV for
+  the form); saved places. On phones, large tables scroll inside their frame and the page no longer overflows.
 
 - **Around a black hole, piloted flight: you can see where you are going.** Top view of the trajectory beside the
   controls (horizon, photon orbit, last stable orbit, ergosphere, scale); two clocks, on board and far away, with their

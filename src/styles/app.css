@@ -2576,6 +2576,28 @@ math {
 }
 
 
+/* Planificateur de nuit (météores) : les grands tableaux défilent dans leur cadre, jamais la page (téléphone) */
+.td-resultats .panneau-onglet > div > *,
+.td-resultats .td-detail {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.td-detail .pl-defile {
+  max-height: none;
+}
+
+.mt-tableau th,
+.mt-tableau td {
+  padding: 4px 6px;
+}
+
+@media (max-width: 600px) {
+  .mt-tableau {
+    font-size: 0.8rem;
+  }
+}
+
 /* Planificateur de parallaxe (#/td/planif) */
 .pl-defile {
   max-height: 340px;

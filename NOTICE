@@ -198,6 +198,14 @@ approach and formulas only, no text or image of the subject is reused.
     réanalyse ERA5 « Generated using Copernicus Climate Change Service information » (Hersbach et al., DOI
     10.24381/cds.adbb2d47) ; usage gratuit non commercial ; réponses enregistrées pour les tests
     (tests/references/td_meteo_reponses.json, mêmes licences) ;
+  - planificateur d'une nuit de météores (src/calc/td_meteores.ts, td_relief.ts) : champs et tables de magnitude
+    limite de l'International Meteor Organization (« Determination of the limiting magnitude »,
+    https://www.imo.net/files/visual/LM_Tables.pdf, tableaux 1 et 2 recopiés en entier, via Coupole :
+    src/donnees/genere/lm_imo.json), coins placés d'après le Yale Bright Star Catalogue (CDS V/50) ; règles
+    d'observation et d'intervalles : guide d'observation visuelle de l'IMO ; calendrier IMO 2026 et 2027 ; relief de
+    l'horizon : Open-Meteo, API elevation (CC BY 4.0), modèle Copernicus DEM GLO-90 (© DLR e.V. 2010-2014 et © Airbus
+    Defence and Space GmbH 2014-2018, licence COPERNICUS, Union européenne et ESA), profil gardé dans le navigateur ;
+    profil enregistré pour les essais : tests/references/relief_chamonix.json (mêmes licences) ;
   - références des essais : SageMath, skyfield (MIT) et JPL DE440 (domaine public), via Coupole.
 
 Animations d'après ClassAction / Animations after ClassAction

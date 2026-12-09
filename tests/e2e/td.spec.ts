@@ -247,6 +247,96 @@ test.describe('Pluies de météores', () => {
   });
 });
 
+test.describe('Planificateur de nuit des météores', () => {
+  test.use({ serviceWorkers: 'block' });
+  test('relief gardé (hors ligne), où regarder, heure par heure, LM par comptage, séance IMO, lieux', async ({ page, context }, info) => {
+    test.setTimeout(120_000);
+    const erreurs: string[] = [];
+    page.on('pageerror', (e) => erreurs.push(String(e)));
+    page.on('console', (m) => {
+      if (m.type() === 'error' && !/Refused to apply a stylesheet/i.test(m.text())) erreurs.push(m.text());
+    });
+    const rel = JSON.parse(readFileSync(new URL('../references/relief_chamonix.json', import.meta.url), 'utf-8')) as { lat: number; lon: number; z0: number; z: number[] };
+    const { depuisMnt, cleLieu } = await import('../../src/calc/td_relief');
+    const H = depuisMnt(rel.z0, rel.z, '2026-12-09T10:07Z');
+    await page.goto('./#/');
+    await page.evaluate(([cle, v]) => {
+      localStorage.clear();
+      localStorage.setItem(cle!, v!);
+      localStorage.setItem('coupole-web:installation', JSON.stringify({ visites: 0, utilise: 0, plusTard: 0, jamais: true }));
+    }, ['coupole-relief-v1:' + cleLieu(rel.lat, rel.lon), JSON.stringify(H)]);
+    await page.goto('./#/td/meteores');
+    const remplir = async (id: string, v: string): Promise<void> => {
+      await page.locator(id).fill(v);
+      await page.locator(id).dispatchEvent('change');
+    };
+    await remplir('#mt-nom', 'Chamonix');
+    await remplir('#mt-alt', String(rel.z0));
+    await remplir('#mt-lueurs', '200-260');
+    await remplir('#mt-p', `${rel.lat.toFixed(4)} N, ${rel.lon.toFixed(4)} E`);
+    await expect(page.locator('.td-formulaire')).toContainText(/Copernicus/);
+    await page.locator('#mt-relief').check();
+    await page.locator('#onglet-mt-nuit').click();
+    await page.locator('#mt-meteo').uncheck();
+    await page.locator('#mt-nuit').fill('2026-12-13');
+    await page.locator('#mt-pluie').selectOption('GEM');
+    await page.getByRole('button', { name: /^(Calculer|Compute)$/ }).click();
+    const d = page.locator('#panneau-mt-nuit .td-detail');
+    await expect(d).toContainText(/Où regarder|Where to look/);
+    await expect(d).toContainText(/α ≈ \d+°, δ ≈ [+−]\d+°/);
+    await expect(d).toContainText(/Heure par heure|Hour by hour/);
+    await expect(d).toContainText(/sort du relief|clears the terrain/);
+    await expect(d).toContainText(/derrière le relief|behind the terrain/);
+    await expect(d).toContainText(/−18°/);
+    // téléphone : les tableaux défilent dans leur cadre, la page ne déborde pas
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    let t = page.waitForEvent('download');
+    await page.getByRole('button', { name: /^(Tableau horaire \(CSV\)|Hourly table \(CSV\))$/ }).click();
+    expect((await t).suggestedFilename()).toBe('meteores_nuit_2026-12-13.csv');
+    t = page.waitForEvent('download');
+    await page.getByRole('button', { name: /^(Page imprimable|Printable page)$/ }).click();
+    expect((await t).suggestedFilename()).toBe('meteores_nuit_2026-12-13.html');
+    if (info.project.name.startsWith('chromium')) await page.screenshot({ path: info.outputPath('meteores_planif_nuit.png'), fullPage: true });
+    // lieu gardé, puis hors ligne sans profil : message clair, rien ne bloque
+    await page.getByRole('button', { name: /^(Garder ce lieu|Save this place)$/ }).click();
+    await expect(page.locator('#mt-lieux option')).toContainText(['—', 'Chamonix']);
+    await context.setOffline(true);
+    await remplir('#mt-p', '48.8366 N, 2.3360 E');
+    await page.getByRole('button', { name: /^(Profil du terrain|Terrain profile)$/ }).click();
+    await expect(page.locator('.td-formulaire')).toContainText(/Hors ligne|Offline/);
+    await page.locator('#mt-lieux').selectOption({ label: 'Chamonix' });
+    await expect(page.locator('#mt-p')).toHaveValue(/45\.9237/);
+    await expect(page.locator('.td-formulaire')).toContainText(/Copernicus/);
+    await context.setOffline(false);
+    // magnitude limite par comptage d'étoiles
+    await page.locator('#onglet-mt-reduction').click();
+    await page.locator('#mt-lmc').fill('2:12 17:9 18:15');
+    await page.getByRole('button', { name: /^(Convertir en LM|Convert to LM)$/ }).click();
+    await expect(page.locator('#mt-lm')).toHaveValue('6.07');
+    await expect(page.locator('#panneau-mt-reduction')).toContainText(/écartée|discarded/);
+    // séance IMO
+    await page.locator('#onglet-mt-seance').click();
+    for (const [hh, c, m, lm] of [['01:00', '', '', '6.1'], ['01:15', 'GEM:21 SPO:4', 'GEM 1:3 2:5.5 3:7.5 4:5', ''], ['01:30', 'GEM:18 SPO:3', '', '6.0']]) {
+      await page.locator('#mt-s_heure').fill(hh!);
+      await page.locator('#mt-s_lm').fill(lm!);
+      await page.locator('#mt-s_comptes').fill(c!);
+      await page.locator('#mt-s_mags').fill(m!);
+      await page.getByRole('button', { name: /^(Ajouter le repère|Add the mark)$/ }).click();
+    }
+    await page.getByRole('button', { name: /^(Intervalles et ZHR|Intervals and ZHR)$/ }).click();
+    await expect(page.locator('#panneau-mt-seance .td-detail tbody tr')).toHaveCount(2);
+    if (info.project.name.startsWith('chromium')) await page.screenshot({ path: info.outputPath('meteores_seance.png'), fullPage: true });
+    t = page.waitForEvent('download');
+    await page.getByRole('button', { name: /^(Pour le formulaire \(CSV\)|For the form \(CSV\))$/ }).click();
+    expect((await t).suggestedFilename()).toBe('seance_imo.csv');
+    // gardée sur l'appareil
+    await page.reload();
+    await page.locator('#onglet-mt-seance').click();
+    await expect(page.locator('#panneau-mt-seance tbody tr')).toHaveCount(3);
+    expect(erreurs).toEqual([]);
+  });
+});
+
 test.describe('Choisir un lieu', () => {
   test.use({ serviceWorkers: 'block' });
   test('carte et adresse : Nominatim et Open-Meteo simulés, clic sur la carte, champs remplis', async ({ page }, info) => {

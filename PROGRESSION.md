@@ -1078,3 +1078,16 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   `recherche_cas.json` régénéré.
 - `importer_contenu.py` : `aberrations` (Télescopes) ; fiches réimportées.
 - Vitest 1 578 réussis, tsc sans erreur, `npm run build` (morceau seidel 17 Ko).
+
+## 09/12/2026 — Pluies de météores : planificateur d'une nuit d'observation (non publié)
+- Jumeau du bureau : `src/calc/td_relief.ts` (profil asynchrone, annulable, gardé dans `localStorage`
+  `coupole-relief-v1:<lat>_<lon>`, `rl_err_hors_ligne` sans réseau ni profil), `td_meteores.ts` (crépuscules, Lune
+  et relief, `champsNuit`, `tableauHoraire`, `csvHoraire`, LM IMO, `seanceImo`, `texteImo`) ; données
+  `src/donnees/genere/lm_imo.json` et textes réexportés depuis Coupole.
+- Page : relief, lueurs, lieux gardés, « Où regarder », heure par heure (CSV, page imprimable), LM par comptage,
+  onglet « Séance IMO » (repères gardés sur l'appareil). Téléphone : les tableaux larges dilataient la grille (min-width
+  auto) et la page débordait de 30 px : `min-width: 0` sur les enfants des panneaux, tableaux défilant dans leur cadre,
+  légende du graphique sur deux lignes ; vérifié par e2e (`scrollWidth ≤ innerWidth`).
+- Tests : `tests/unit/td_meteores_planif.test.ts` (références SageMath et bureau, réseau simulé, < 100 ms),
+  e2e « Planificateur de nuit des météores » (profil en cache puis hors ligne, exports, LM, séance, lieux) sur
+  Chromium, Firefox, WebKit × téléphone, tablette, bureau : 18/18 avec l'ancien test météores.

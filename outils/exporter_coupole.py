@@ -70,6 +70,9 @@ def main(coupole: Path) -> None:
     # pluies de météores (0.11.0) : calendrier IMO 2027 et pentes de Jenniskens, le même fichier que Coupole
     ecrire(ICI / 'src' / 'donnees' / 'genere' / 'meteores_imo.json',
            json.loads((coupole / 'coupole' / 'modules' / 'td' / 'donnees' / 'meteores_imo.json').read_text(encoding='utf-8')))
+    # planificateur de nuit (12/2026) : champs et tables de magnitude limite de l'IMO, étoiles de repère
+    ecrire(ICI / 'src' / 'donnees' / 'genere' / 'lm_imo.json',
+           json.loads((coupole / 'coupole' / 'modules' / 'td' / 'donnees' / 'lm_imo.json').read_text(encoding='utf-8')))
 
     # ------------------------------------------------------------ catalogue
     ecrire(ICI / 'src' / 'donnees' / 'genere' / 'catalogue.json', {

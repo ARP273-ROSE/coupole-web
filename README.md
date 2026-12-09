@@ -31,7 +31,9 @@ soirées de Lune visibles des deux à la fois et les classe (formule du sujet ju
 repère), avec le ciel des deux lieux, un export CSV et un agenda .ics pour son binôme, et (0.11.0) la météo des
 deux lieux à l'heure de chaque créneau (Open-Meteo : prévision, probabilité d'ensemble, puis statistique de dix ans) ; depuis 0.11.0, *Pluies de
 météores* (TP du cours) : calendrier de l'IMO, nuit d'observation à son lieu (radiant, Lune, taux attendu, champ à
-viser), meilleures nuits d'une campagne et calcul du ZHR de ses comptages.
+viser), meilleures nuits d'une campagne et calcul du ZHR de ses comptages ; planificateur de nuit (non publié) : relief
+de l'horizon gardé hors ligne, crépuscules, où regarder en α/δ, heure par heure, magnitude limite par comptage
+d'étoiles, séance IMO pour le formulaire, lieux gardés.
 
 Les animations d’astronomie de [Coupole](https://github.com/ARP273-ROSE/coupole), dans le navigateur : sphère
 céleste, repères, mouvements du Soleil, saisons, phases et éclipses de la Lune, orbites de Kepler et de Ptolémée,
@@ -143,7 +145,8 @@ both at once and ranks them (where the practical's formula holds, clock accuracy
 skies, a CSV export and an .ics calendar for one's partner, and (0.11.0) the weather at both places at each slot's
 time (Open-Meteo: forecast, ensemble probability, then ten-year statistics); since 0.11.0, *Meteor showers* (course practical): IMO
 calendar, observing night at one's place (radiant, Moon, expected rate, field to aim at), best nights of a campaign
-and ZHR of one's counts.
+and ZHR of one's counts; night planner (unreleased): terrain horizon kept offline, twilights, where to look in
+α/δ, hour by hour, limiting magnitude by star count, IMO session for the form, saved places.
 
 The astronomy animations of [Coupole](https://github.com/ARP273-ROSE/coupole), in the browser: celestial sphere,
 coordinate systems, motions of the Sun, seasons, lunar phases and eclipses, Kepler’s and Ptolemy’s orbits, stellar
