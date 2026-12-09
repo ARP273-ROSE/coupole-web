@@ -2,49 +2,46 @@
 
 *Français, puis [English](#english).*
 
-## Non publié
-
-- **Synthèse d'ouverture : troisième montage « bricoler »**, jumeau de Coupole (`src/calc/bricolage.ts`) : on dessine
-  au doigt ou à la souris dans l'image ou dans le module de sa transformée de Fourier (dessiner, gommer, rayon
-  réglable), l'autre panneau se refait en direct (symétrie hermitienne gardée : l'image reste réelle) ; phase ; formes
-  toutes faites (fente, double fente, réseau, disque, anneau, hexagones du JWST, point, sinusoïde d'orientation et de
-  période réglables…) ; image PNG ou JPEG chargée (elle reste sur l'appareil), remise à zéro ; échange module/phase
-  avec une image B. Idée du site « 2D FFT » de monman53, cité en cours (l'idée seulement). Au doigt, la page ne
-  défile pas pendant le dessin ; FFT une fois par image affichée (requestAnimationFrame), moins de 100 ms par
-  opération. Essais : `tests/unit/bricolage.test.ts` (références du bureau et SageMath, durées),
-  `tests/e2e/bricoler.spec.ts` (dessin au doigt, page sans débordement sur téléphone, image chargée).
-
-- **Pluies de météores : le planificateur d'une nuit d'observation**, jumeau de Coupole (`td_relief.ts`,
-  `td_meteores.ts`). Relief de l'horizon du lieu calculé depuis le modèle de terrain Copernicus 90 m d'Open-Meteo
-  (16 requêtes espacées, environ 2 min, sans bloquer la page, annulables), gardé dans le navigateur et resservi hors
-  ligne, ou saisi à la main ; le radiant ne compte qu'au-dessus du relief, la Lune se lève et se couche derrière lui ;
-  crépuscules civil, nautique et astronomique ; « Où regarder » bloc par bloc (champ fixe en α, δ et en az/h, à
-  30-40° du radiant, sans aligner les radiants voisins ni viser les lueurs données) ; tableau heure par heure (champs
-  de magnitude limite de l'IMO) en CSV et en page imprimable ; magnitude limite par comptage d'étoiles (tables de
-  l'IMO) ; onglet « Séance IMO » (repères gardés sur l'appareil, intervalles, ZHR, CSV pour le formulaire) ; lieux
-  gardés. Sur téléphone, les grands tableaux défilent dans leur cadre et la page ne déborde plus. Essais : références
-  SageMath et Skyfield (`tests/references/td_meteores_planif_sage.json`), `tests/unit/td_meteores_planif.test.ts`,
-  parcours complet dans `tests/e2e/td.spec.ts` (hors ligne compris).
-
-- **Autour d’un trou noir, vol piloté : on comprend où l’on va.** Vue de dessus de la trajectoire à côté des
-  commandes (horizon, orbite de la lumière, dernière orbite stable, ergosphère, échelle) ; deux horloges, à bord et
-  au loin, avec le rapport entre elles (plus d’heure lointaine sous l’horizon) ; énergie E : orbite liée ou trajectoire
-  de fuite ; propulsion dépensée. Poussée de départ dix fois plus douce (un dixième du sur-place) : on n’est plus
-  éjecté en trois secondes. Deux aides : **Se mettre en orbite ici** (impulsion vers l’orbite circulaire, comptée) et
-  **Rester sur place** (moteurs qui compensent exactement la gravitation ; impossible sous l’horizon ou dans
-  l’ergosphère). Les observateurs immobiles de Cygnus X-1 se reprennent immobiles. Les textes de la page ne sont plus
-  chargés sur l’accueil (première page 134 Ko).
-- **Autour d’un trou noir sur une machine lente** : la page attend que la carte graphique ait fini une image avant
-  d’en commander une autre, et règle la finesse sur les images réellement finies. Sans carte graphique, les images
-  s’empilaient et le navigateur se figeait (vu en intégration continue, sur tablette Chromium).
-- Essais : le contrôle des titres de panneaux sur téléphone tolère les titres à compteur (seeing, optique adaptative).
+## 0.15.0 — 2026-12-09 — Planificateur de nuit des météores, aberrations optiques (127 animations), optique de Fourier à bricoler
 
 - **Les aberrations optiques (Seidel)** (Télescopes), 127 animations, jumelle de la nouvelle animation `aberrations`
   de Coupole (mêmes valeurs ; cours « Ondes et instruments », séance 6, transparents II.38-II.45) : sphérique, coma,
   astigmatisme, courbure de champ et distorsion (W₀₄₀ ρ⁴ … W₃₁₁ H³ ρ cos θ) en λ, avec leurs lois en ouverture et en
   champ ; image d'un point (front d'onde, tache de diffraction par FFT, rayons), rapport de Strehl selon la
-  défocalisation et meilleur foyer ; grille vue à travers l'instrument, surfaces focales, distorsion ; ce que
-  corrigent le Cassegrain, le Ritchey-Chrétien et l'anastigmat à trois miroirs du JWST.
+  défocalisation et meilleur foyer ; grille vue à travers l'instrument, surfaces focales ; ce que corrigent le
+  Cassegrain, le Ritchey-Chrétien et l'anastigmat à trois miroirs du JWST.
+- **Pluies de météores : le planificateur d'une nuit d'observation**, jumeau de Coupole (`td_relief.ts`,
+  `td_meteores.ts`). Relief de l'horizon du lieu : le radiant ne compte qu'au-dessus de lui, la Lune se lève et se
+  couche derrière lui ; profil lu en quelques secondes (environ 2 s) dans les « Terrain Tiles » publiques d'AWS
+  (Mapzen/Tilezen, format Terrarium, une dizaine de tuiles quatre à la fois, décodage vérifié à l'octet près dans
+  Chromium, WebKit et Firefox), repli sur le MNT Copernicus 90 m d'Open-Meteo (environ 2 min), source affichée,
+  annulable, gardé dans le navigateur et resservi hors ligne, ou hauteurs saisies à la main. À Chamonix, les tuiles
+  s'écartent de 0,5° en moyenne de l'horizon d'Open-Meteo, 2,6° au plus. Crépuscules civil, nautique et
+  astronomique ; « Où regarder » bloc par bloc (champ fixe en α, δ et en az/h, à 30-40° du radiant, sans viser les
+  lueurs données) ; tableau heure par heure (champs de magnitude limite de l'IMO) en CSV et en page imprimable ;
+  magnitude limite par comptage d'étoiles (tables de l'IMO) ; onglet « Séance IMO » (repères gardés sur l'appareil,
+  intervalles, ZHR, CSV pour le formulaire) ; lieux gardés. Dates de la nuit et de la campagne au calendrier (un clic
+  dans le champ l'ouvre). Sur téléphone, les grands tableaux défilent dans leur cadre. Attribution des Terrain Tiles
+  dans `NOTICE` ; `elevation-tiles-prod.s3.amazonaws.com` ajouté à la politique de sécurité (connect-src).
+- **Synthèse d'ouverture : troisième montage « bricoler »**, jumeau de Coupole (`src/calc/bricolage.ts`) : on dessine
+  au doigt ou à la souris dans l'image ou dans le module de sa transformée de Fourier, l'autre panneau se refait en
+  direct (symétrie hermitienne gardée : l'image reste réelle) ; phase ; formes toutes faites (fente, double fente,
+  réseau, disque, anneau, hexagones du JWST, sinusoïde…) ; image PNG ou JPEG chargée (elle reste sur l'appareil) ;
+  échange module/phase avec une image B. Idée du site « 2D FFT » de monman53, cité en cours. Au doigt, la page ne
+  défile pas pendant le dessin ; moins de 100 ms par opération.
+- **Autour d’un trou noir, vol piloté : on comprend où l’on va.** Vue de dessus de la trajectoire à côté des
+  commandes (horizon, orbite de la lumière, dernière orbite stable, ergosphère, échelle) ; deux horloges, à bord et
+  au loin, avec leur rapport ; énergie E : orbite liée ou trajectoire de fuite ; propulsion dépensée. Poussée de
+  départ dix fois plus douce. Deux aides : **Se mettre en orbite ici** et **Rester sur place** (impossible sous
+  l’horizon ou dans l’ergosphère). Les textes de la page ne sont plus chargés sur l’accueil (première page 134 Ko).
+- **Autour d’un trou noir sur une machine lente** : la page attend que la carte graphique ait fini une image avant
+  d’en commander une autre et règle la finesse sur les images réellement finies (sans carte graphique, le navigateur
+  se figeait).
+- Essais : `tests/unit/td_relief_tuiles.test.ts` (géométrie, décodage, relief plan exact, repli, annulation, parité
+  avec Coupole sur une tuile synthétique : `tests/references/relief_tuiles_parite.json`),
+  `tests/unit/td_meteores_planif.test.ts` (références SageMath et Skyfield), `tests/unit/bricolage.test.ts` ;
+  `tests/e2e/td.spec.ts` (parcours complet du planificateur, hors ligne compris) et `tests/e2e/bricoler.spec.ts`
+  (dessin au doigt, page sans débordement sur téléphone) ; titres de panneaux à compteur tolérés sur téléphone.
 
 ## 0.14.0 — 2026-12-09 — Dix animations des cours d’optique et d’instruments (126 animations), Gaia DR4
 
@@ -693,43 +690,43 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## English
 
-## Unreleased
-
-- **Aperture synthesis: third “tinker” set-up**, twin of Coupole (`src/calc/bricolage.ts`): draw with a finger or the
-  mouse in the image or in the modulus of its Fourier transform (draw, erase, adjustable radius), the other panel is
-  rebuilt live (Hermitian symmetry kept: the image stays real); phase; ready-made shapes (slit, double slit, grating,
-  disc, ring, JWST hexagons, point, sinusoid with adjustable orientation and period…); loaded PNG or JPEG image (it
-  stays on the device), clear; modulus/phase swap with an image B. Idea of the “2D FFT” site by monman53, cited in
-  class (the idea only). With a finger, the page does not scroll while drawing; FFT once per displayed frame
-  (requestAnimationFrame), under 100 ms per operation. Tests: `tests/unit/bricolage.test.ts` (desktop and SageMath
-  references, durations), `tests/e2e/bricoler.spec.ts` (finger drawing, no page overflow on phones, loaded image).
-
-- **Meteor showers: the observing-night planner**, twin of Coupole (`td_relief.ts`, `td_meteores.ts`). Terrain
-  horizon of the place from Open-Meteo's Copernicus 90 m terrain model (16 spaced requests, about 2 min, never
-  blocking the page, cancellable), kept in the browser and served again offline, or typed in; the radiant only counts
-  above the terrain, the Moon rises and sets behind it; civil, nautical and astronomical twilights; “Where to look”
-  block by block (field fixed in α, δ and in az/alt, 30-40° from the radiant, without lining up neighbouring radiants
-  nor aiming at given light domes); hour-by-hour table (IMO limiting-magnitude fields) as CSV and printable page;
-  limiting magnitude by star count (IMO tables); “IMO session” tab (marks kept on the device, intervals, ZHR, CSV for
-  the form); saved places. On phones, large tables scroll inside their frame and the page no longer overflows.
-
-- **Around a black hole, piloted flight: you can see where you are going.** Top view of the trajectory beside the
-  controls (horizon, photon orbit, last stable orbit, ergosphere, scale); two clocks, on board and far away, with their
-  ratio (no far-away time below the horizon); energy E: bound orbit or escape path; propulsion spent. Starting thrust
-  ten times gentler (a tenth of hovering): no more ejection within three seconds. Two aids: **Go into orbit here**
-  (impulse to the circular orbit, counted) and **Hover here** (engines exactly cancelling gravity; impossible below the
-  horizon or in the ergosphere). Cygnus X-1's static observers start hovering. The page's texts are no longer loaded
-  on the home page (first page 134 KB).
-- **Around a black hole on a slow machine**: the page waits for the graphics card to finish a frame before ordering the
-  next, and sets the resolution from frames actually finished. Without a graphics card, frames piled up and the browser
-  froze (seen in continuous integration, Chromium tablet).
-- Tests: the phone panel-title check accepts titles with a running counter (seeing, adaptive optics).
+## 0.15.0 — 2026-12-09 — Meteor night planner, optical aberrations (127 animations), Fourier optics to tinker with
 
 - **Optical Aberrations (Seidel)** (Telescopes), 127 animations, twin of Coupole’s new `aberrations` animation (same
   values; “Waves and instruments” course, session 6, slides II.38-II.45): spherical, coma, astigmatism, field curvature
   and distortion (W₀₄₀ ρ⁴ … W₃₁₁ H³ ρ cos θ) in λ, with their laws in aperture and field; image of a point (wavefront,
   diffraction spot by FFT, rays), Strehl ratio versus defocus and best focus; grid seen through the instrument, focal
-  surfaces, distortion; what the Cassegrain, the Ritchey-Chrétien and JWST’s three-mirror anastigmat correct.
+  surfaces; what the Cassegrain, the Ritchey-Chrétien and JWST’s three-mirror anastigmat correct.
+- **Meteor showers: the observing-night planner**, twin of Coupole (`td_relief.ts`, `td_meteores.ts`). Terrain horizon
+  of the place: the radiant only counts above it, the Moon rises and sets behind it; profile read in a few seconds
+  (about 2 s) from the public AWS Terrain Tiles (Mapzen/Tilezen, Terrarium format, about ten tiles four at a time,
+  decoding checked byte for byte in Chromium, WebKit and Firefox), falling back to Open-Meteo's Copernicus 90 m DEM
+  (about 2 min), source shown, cancellable, kept in the browser and served again offline, or heights typed in. At
+  Chamonix the tiles differ from Open-Meteo's horizon by 0.5° on average, 2.6° at most. Civil, nautical and
+  astronomical twilights; “Where to look” block by block (field fixed in α, δ and in az/alt, 30-40° from the radiant,
+  away from given light domes); hour-by-hour table (IMO limiting-magnitude fields) as CSV and printable page; limiting
+  magnitude by star count (IMO tables); “IMO session” tab (marks kept on the device, intervals, ZHR, CSV for the form);
+  saved places. Dates of the night and of the campaign picked from a calendar (a click in the field opens it). On
+  phones, large tables scroll inside their frame. Terrain Tiles attribution in `NOTICE`;
+  `elevation-tiles-prod.s3.amazonaws.com` added to the security policy (connect-src).
+- **Aperture synthesis: third “tinker” set-up**, twin of Coupole (`src/calc/bricolage.ts`): draw with a finger or the
+  mouse in the image or in the modulus of its Fourier transform, the other panel is rebuilt live (Hermitian symmetry
+  kept: the image stays real); phase; ready-made shapes (slit, double slit, grating, disc, ring, JWST hexagons,
+  sinusoid…); loaded PNG or JPEG image (it stays on the device); modulus/phase swap with an image B. Idea of the “2D
+  FFT” site by monman53, cited in class. With a finger, the page does not scroll while drawing; under 100 ms per
+  operation.
+- **Around a black hole, piloted flight: you can see where you are going.** Top view of the trajectory beside the
+  controls (horizon, photon orbit, last stable orbit, ergosphere, scale); two clocks, on board and far away, with their
+  ratio; energy E: bound orbit or escape path; propulsion spent. Starting thrust ten times gentler. Two aids: **Go into
+  orbit here** and **Hover here** (impossible below the horizon or in the ergosphere). The page's texts are no longer
+  loaded on the home page (first page 134 KB).
+- **Around a black hole on a slow machine**: the page waits for the graphics card to finish a frame before ordering the
+  next and sets the resolution from frames actually finished (without a graphics card, the browser froze).
+- Tests: `tests/unit/td_relief_tuiles.test.ts` (geometry, decoding, exact flat terrain, fallback, cancellation, parity
+  with Coupole on a synthetic tile: `tests/references/relief_tuiles_parite.json`),
+  `tests/unit/td_meteores_planif.test.ts` (SageMath and Skyfield references), `tests/unit/bricolage.test.ts`;
+  `tests/e2e/td.spec.ts` (full planner run, offline included) and `tests/e2e/bricoler.spec.ts` (finger drawing, no
+  page overflow on phones); panel titles with a counter accepted on phones.
 
 ## 0.14.0 — 2026-12-09 — Ten animations from the optics and instruments lectures (126 animations), Gaia DR4
 

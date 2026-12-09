@@ -1101,3 +1101,14 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
 - Tests : `tests/unit/bricolage.test.ts` (références `outils/references_bricolage.py` et SageMath, une FFT par
   lecture, durées < 100 ms), `tests/e2e/bricoler.spec.ts` (dessin au doigt sans défilement, page sans débordement sur
   téléphone, Parseval, image réelle ; image chargée sur Chromium).
+
+## 09/12/2026 — 0.15.0 préparée
+- Textes du relief communs avec Coupole (`rl_mnt_aide`, `rl_en_cours_tuiles`, `rl_bascule`, `rl_obtenu_tuiles`,
+  réexportés) ; clés `web_rl_*` supprimées de `ui_classe.ts`. Commentaires de `td_relief.ts` : écart mesuré à
+  Chamonix 0,5° / 2,6°.
+- Parité avec le bureau : `tests/references/relief_tuiles_parite.json` (tuile synthétique en entiers, exportée par
+  `outils/exporter_coupole.py`) ; écart 6e-10 m (altitudes), 8e-11° (horizon).
+- NOTICE : attribution des Terrain Tiles (joerd, mot pour mot) ; CHANGELOG 0.15.0 FR/EN ; package.json 0.15.0 ; README.
+- Vitest 1 607/1 607 (un échec transitoire au premier passage, machine chargée, non reproduit en 3 passages), tsc,
+  build, e2e td.spec + bricoler.spec 75 réussis / 6 sautés.
+- Reste avant le tag : rien ; poussé sur main (déploiement Pages), tag et Release à poser.

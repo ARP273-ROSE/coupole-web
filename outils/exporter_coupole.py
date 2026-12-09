@@ -105,6 +105,8 @@ def main(coupole: Path) -> None:
     ecrire(refs / 'typographie_reference.json', json.loads((coupole / 'tests' / 'typographie_reference.json').read_text('utf-8')))
     ecrire(refs / 'orion3d_reference.json', json.loads((coupole / 'tests' / 'orion3d_reference.json').read_text('utf-8')))
     ecrire(refs / 'nebuleuses_orion.json', json.loads((coupole / 'tests' / 'nebuleuses_orion_reference.json').read_text('utf-8')))
+    # relief par tuiles de terrain : tuile synthétique et résultats du bureau (outils/verif_meteores/relief_tuiles_parite.py)
+    ecrire(refs / 'relief_tuiles_parite.json', json.loads((coupole / 'tests' / 'relief_tuiles_parite.json').read_text('utf-8')))
     ecrire(g / 'etoiles.json', {'proches': donnees_etoiles.PROCHES, 'brillantes': donnees_etoiles.BRILLANTES,
                                 'communes': donnees_etoiles.COMMUNES})
     # géométrie réelle des éclipses de la table (DE440, outils/verif_anim/geometrie_eclipses.py de Coupole)

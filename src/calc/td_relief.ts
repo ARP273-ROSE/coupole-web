@@ -1,7 +1,8 @@
 /**
  * Horizon de relief d'un lieu (planificateur « Pluies de météores ») — jumeau de `coupole/modules/td/relief.py` de
- * Coupole : 72 azimuts × 21 distances (0,2 à 25 km), altitudes du MNT Copernicus GLO-90 par l'API « elevation »
- * d'Open-Meteo (100 points par requête, le lieu d'abord), puis pour chaque azimut
+ * Coupole : 72 azimuts × 21 distances (0,2 à 25 km), altitudes des « Terrain Tiles » d'AWS (quelques secondes, plus
+ * bas), en repli du MNT Copernicus GLO-90 par l'API « elevation » d'Open-Meteo (100 points par requête, le lieu
+ * d'abord), puis pour chaque azimut
  *
  *   horizon(az) = max_d atan((z(d) − z0 − 1,5 m − 0,87 · d² / 2R) / d)      (courbure, réfraction terrestre k = 0,13)
  *
@@ -212,8 +213,9 @@ export async function telecharger(lat: number, lon: number, lire: Lire = lireRes
  * y prennent 2 min ou plus.  Le web lit d'abord les « Terrain Tiles » publiques d'AWS (Open Data, format Terrarium :
  * altitude = R·256 + V + B/256 − 32 768 m), niveau 10 (pixel ≈ 150 m · cos φ, environ 106 m à 46° N), interpolées
  * bilinéairement aux mêmes 1 513 points ; le calcul de l'horizon (depuisAltitudes) est inchangé.  Comparé au MNT d'Open-Meteo
- * sur un lieu de vallée alpine : écart moyen 0,7° sur l'horizon, jusqu'à 4-5° quand le relief le plus haut est le point à
- * 200 m (pente toute proche, sous la résolution des deux MNT).  Repli : Open-Meteo, comme Coupole bureau.
+ * à Chamonix : écart moyen 0,5° sur l'horizon, 2,6° au plus (pentes toutes proches, sous la résolution des deux MNT).
+ * Repli : Open-Meteo.  Jumeau : telecharger_tuiles de relief.py (Coupole), mêmes opérations dans le même ordre ; parité
+ * vérifiée sur une tuile synthétique (tests/references/relief_tuiles_parite.json).
  */
 export const URL_TUILE = 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
 export const ZOOM_TUILES = 10;

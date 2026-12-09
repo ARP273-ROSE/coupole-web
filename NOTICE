@@ -208,9 +208,35 @@ approach and formulas only, no text or image of the subject is reused.
     https://www.imo.net/files/visual/LM_Tables.pdf, tableaux 1 et 2 recopiés en entier, via Coupole :
     src/donnees/genere/lm_imo.json), coins placés d'après le Yale Bright Star Catalogue (CDS V/50) ; règles
     d'observation et d'intervalles : guide d'observation visuelle de l'IMO ; calendrier IMO 2026 et 2027 ; relief de
-    l'horizon : Open-Meteo, API elevation (CC BY 4.0), modèle Copernicus DEM GLO-90 (© DLR e.V. 2010-2014 et © Airbus
-    Defence and Space GmbH 2014-2018, licence COPERNICUS, Union européenne et ESA), profil gardé dans le navigateur ;
-    profil enregistré pour les essais : tests/references/relief_chamonix.json (mêmes licences) ;
+    l'horizon (profil gardé dans le navigateur) : d'abord les « Terrain Tiles » (voir ci-dessous), en repli
+    Open-Meteo, API elevation (CC BY 4.0), modèle Copernicus DEM GLO-90 (© DLR e.V. 2010-2014 et © Airbus Defence and
+    Space GmbH 2014-2018, licence COPERNICUS, Union européenne et ESA) ; profil enregistré pour les essais :
+    tests/references/relief_chamonix.json (mêmes licences) ;
+  - relief de l'horizon, source principale / terrain horizon, main source (src/calc/td_relief.ts) : « Terrain Tiles »
+    de Mapzen/Tilezen (projet joerd, https://github.com/tilezen/joerd), servies par AWS Open Data (Registry of Open
+    Data on AWS, https://registry.opendata.aws/terrain-tiles/), format Terrarium, niveau 10 (pixel ≈ 150 m · cos φ),
+    lues en quelques secondes ; comparées au MNT Copernicus GLO-90 d'Open-Meteo à Chamonix, horizon à 0,5° près en
+    moyenne, 2,6° au plus (pentes toutes proches). Attribution exigée par la documentation du projet
+    (https://github.com/tilezen/joerd/blob/master/docs/attribution.md), reproduite telle quelle / required
+    attribution, verbatim :
+      * ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and
+        funded under National Science Foundation awards 1043681, 1559691, and 1542736;
+      * Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017;
+      * Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM)
+        Österreich;
+      * Canada terrain data contains information licensed under the Open Government
+        Licence – Canada;
+      * Europe terrain data produced using Copernicus data and information funded by the
+        European Union - EU-DEM layers;
+      * Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+      * Mexico terrain data source: INEGI, Continental relief, 2016;
+      * New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New
+        Zealand and the New Zealand Government (All rights reserved);
+      * Norway terrain data © Kartverket;
+      * United Kingdom terrain data © Environment Agency copyright and/or database right
+        2015. All rights reserved;
+      * United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data
+        courtesy of the U.S. Geological Survey.
   - références des essais : SageMath, skyfield (MIT) et JPL DE440 (domaine public), via Coupole.
 
 Animations d'après ClassAction / Animations after ClassAction

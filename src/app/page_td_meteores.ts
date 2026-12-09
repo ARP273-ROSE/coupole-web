@@ -194,7 +194,7 @@ export function pageMeteores(): Page {
   // relief
   const caseRelief = h('input', { type: 'checkbox', id: 'mt-relief', title: tr('rl_case_aide') });
   caseRelief.checked = memo.relief === '1';
-  const bRelief = h('button', { type: 'button', class: 'bouton', text: tr('rl_mnt'), title: tr('web_rl_mnt_aide') });
+  const bRelief = h('button', { type: 'button', class: 'bouton', text: tr('rl_mnt'), title: tr('rl_mnt_aide') });
   const lRelief = h('p', { class: 'td-etat', role: 'status', 'aria-live': 'polite' });
   let hMnt: RL.Horizon | null = null;
   let reliefCharge: { annule: boolean } | null = null;
@@ -251,7 +251,7 @@ export function pageMeteores(): Page {
       }
     } else if (hMnt) {
       const [hm, az] = RL.maximum(hMnt);
-      txt = tr(hMnt.fournisseur === 'tuiles' ? 'web_rl_obtenu_tuiles' : 'rl_obtenu', { quand: tr(duCache ? 'rl_du_cache' : 'rl_telecharge', { date: dateCourte(hMnt.obtenu) }), h: nombre(hm, 0), az: nombre(az, 0) });
+      txt = tr(hMnt.fournisseur === 'tuiles' ? 'rl_obtenu_tuiles' : 'rl_obtenu', { quand: tr(duCache ? 'rl_du_cache' : 'rl_telecharge', { date: dateCourte(hMnt.obtenu) }), h: nombre(hm, 0), az: nombre(az, 0) });
     } else if (caseRelief.checked) txt = tr('rl_absent');
     lRelief.textContent = txt;
   }
@@ -292,7 +292,7 @@ export function pageMeteores(): Page {
     }
     const signal = { annule: false };
     reliefCharge = signal;
-    let cle = 'web_rl_en_cours';
+    let cle = 'rl_en_cours_tuiles';
     bRelief.textContent = tr('web_annuler');
     lRelief.textContent = tr(cle, { k: 0, n: '…' });
     try {
@@ -300,7 +300,7 @@ export function pageMeteores(): Page {
         if (!signal.annule) lRelief.textContent = tr(cle, { k: Math.min(cle === 'rl_en_cours' ? k + 1 : k, nn), n: nn });
       }, signal, undefined, undefined, undefined, () => {
         cle = 'rl_en_cours';
-        if (!signal.annule) lRelief.textContent = tr('web_rl_bascule');
+        if (!signal.annule) lRelief.textContent = tr('rl_bascule');
       });
       const ici = site(false);
       if (!ici || RL.cleLieu(ici.lat, ici.lon) !== RL.cleLieu(s.lat, s.lon)) reliefDuLieu();

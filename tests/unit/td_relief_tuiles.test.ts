@@ -1,10 +1,12 @@
 /**
  * Relief du web par les tuiles de terrain (AWS Terrain Tiles, format Terrarium) : géométrie des tuiles, décodage,
- * interpolation bilinéaire (exacte sur un relief plan), téléchargement simulé et repli sur Open-Meteo.
+ * interpolation bilinéaire (exacte sur un relief plan), téléchargement simulé et repli sur Open-Meteo ; parité avec
+ * Coupole bureau (relief.py) sur une tuile synthétique en entiers (tests/references/relief_tuiles_parite.json).
  */
 import { describe, expect, test } from 'vitest';
 import * as R from '../../src/calc/td_relief';
 import REL from '../references/relief_chamonix.json';
+import PAR from '../references/relief_tuiles_parite.json';
 
 const T = R.TAILLE_TUILE;
 /** Tuile synthétique : altitude = a + b·X + c·Y (X, Y pixels monde au niveau 10, au centre du pixel), encodée en Terrarium. */
@@ -87,5 +89,35 @@ describe('tuiles de terrain', () => {
   test('annulation', async () => {
     await expect(R.telechargerTuiles(REL.lat, REL.lon, async () => new Uint8ClampedArray(4 * T * T), undefined, { annule: true }))
       .rejects.toThrow('rl_err_annule');
+  });
+  test('parité avec Coupole bureau (tuile synthétique en entiers)', async () => {
+    const [cx, cy] = PAR.sommet;
+    // même tuile que tuile_synthetique() de outils/verif_meteores/relief_tuiles_parite.py (Coupole), en RGBA
+    const synth = (x: number, y: number): Uint8ClampedArray => {
+      const d = new Uint8ClampedArray(4 * T * T);
+      for (let j = 0; j < T; j++) {
+        for (let i = 0; i < T; i++) {
+          const gx = x * T + i;
+          const gy = y * T + j;
+          const a = 256 * 1000 + 256 * 18 * Math.max(0, 160 - Math.abs(gx - cx) - Math.abs(gy - cy)) + ((7 * gx + 13 * gy) % 256) + 64 * ((gx * gy) % 41);
+          const v = a + 256 * 32768;
+          const k = 4 * (j * T + i);
+          d[k] = v >> 16; d[k + 1] = (v >> 8) & 255; d[k + 2] = v & 255; d[k + 3] = 255;
+        }
+      }
+      return d;
+    };
+    const [lat, lon] = PAR.lieu as [number, number];
+    const pts: [number, number][] = [[lat, lon], ...R.points(lat, lon).map((p) => [p[2], p[3]] as [number, number])];
+    expect(R.tuilesNecessaires(pts)).toEqual(PAR.tuiles);
+    const H = await R.telechargerTuiles(lat, lon, async (url) => synth(...lireUrl(url)));
+    const ecarts = { z: Math.abs(H.z0! - PAR.z0), h: 0 };
+    const tuiles = new Map(PAR.tuiles.map(([x, y]) => [`${x}/${y}`, synth(x!, y!)] as const));
+    R.altitudesTuiles(pts.slice(1), tuiles).forEach((z, k) => { ecarts.z = Math.max(ecarts.z, Math.abs(z - PAR.z[k]!)); });
+    H.h.forEach((x, k) => { ecarts.h = Math.max(ecarts.h, Math.abs(x - PAR.h[k]!)); });
+    // mesuré : 6e-10 m et 8e-11° au plus (dernier bit de Math.sin et Math.log contre la libm de Python)
+    expect(ecarts.z).toBeLessThan(1e-8);
+    expect(ecarts.h).toBeLessThan(1e-9);
+    expect(H.d_sommet).toEqual(PAR.d);
   });
 });
