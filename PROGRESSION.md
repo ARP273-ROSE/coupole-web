@@ -1139,3 +1139,8 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   Anticythère : l'éclatement bascule en vue de trois quarts.
 - Tests : `reglages_utiles.test.ts` (2) ; vitest 1 612, tsc, build ; balayage Playwright relancé en local sur les
   19 animations touchées (plus aucun réglage grisé hors verrou).
+
+## 09/12/2026 — audit physique : deux libellés corrigés (jumeau de Coupole 4cb539b)
+- `b37314b` : précession « Décalage du point vernal … (négatif : recul) » ; libration sans rotation « l = ν ».
+  Textes réexportés, `animations.json` régénéré pour precession et libration, `tests/unit/audit_physique.test.ts`.
+- Vitest ciblé (audit_physique + animations : 765) et tsc verts. Détail de l'audit : PROGRESSION de Coupole.
