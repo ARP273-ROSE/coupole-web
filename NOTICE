@@ -462,3 +462,29 @@ SageMath : outils/verif_anim/optique_adaptative_verif.sage de Coupole) / quoted 
     réglage) ; communiqué eso1613 (2016) : quatre lasers de 22 W.
 Hypothèses (affichées) / assumptions (shown): une couche figée à h, analyseur sans bruit ni repliement, miroir idéal
 jusqu'à 1/(2d), retard 1/f, étoile laser au-dessus du centre de la pupille. Détail et limites : NOTICE de Coupole.
+
+Lentilles, chromatisme et rapport f/D / Lenses, Chromatism and Focal Ratio (src/calc/lentilles.ts, src/anim/animations/lentilles.ts)
+------------------------------------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres / twin of Coupole's own animation. Valeurs
+citées (vérifiées par SageMath : outils/verif_anim/lentilles_verif.sage de Coupole) / quoted values:
+  - SCHOTT AG, catalogue des verres optiques (schott_2017-01-20b.agf) : coefficients de Sellmeier, n(d) et ν(d) de
+    N-BK7 (1,5168 ; 64,17) et F2 (1,62004 ; 36,37) ; raies g, F, e, d, C ;
+  - échelle 206 265″/f et l'exemple 250 mm à f/8, pixels de 3,76 µm (cours « Ondes et instruments », II.37 et II.51) ;
+  - largeur à mi-hauteur d'Airy 1,029 λ/D (Sage).
+Hypothèses (affichées) / assumptions (shown): lentilles minces accolées, rayons paraxiaux ; étoile gaussienne centrée
+sur un pixel, seeing et diffraction ajoutés en quadrature ; 2 à 3 pixels par largeur (convention). Détail : NOTICE de
+Coupole.
+
+Spectrographe et résolution spectrale / Spectrograph and Spectral Resolution (src/calc/spectrographe.ts, src/anim/animations/spectrographe.ts)
+-------------------------------------------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres / twin of Coupole's own animation. Valeurs
+citées (vérifiées par SageMath : outils/verif_anim/spectrographe_verif.sage de Coupole) / quoted values:
+  - NIST Atomic Spectra Database (air) : Na I D2 588,995095 et D1 589,592424 nm ; Hg I 576,9610 et 579,0670 nm ;
+    Hα 656,279 nm ; [N II] 654,805 et 658,345 nm (rapport 2,963 tiré des probabilités de transition) ; [O II]
+    372,6032 et 372,8815 nm ;
+  - cours : équation des réseaux, R = m N, 1 200 traits/mm sur 5 cm (séance 5) ; deux raies à 0,32 nm (II.54) ;
+    SOPHIE 75 000 (II.56), NARVAL 65 000 (II.57), FLAMES-GIRAFFE ≈ 13 000 (II.69), MUSE (II.67) ;
+  - sinus intégral : série, puis fraction continue (Press et al., « Numerical Recipes », Cambridge University Press).
+Hypothèses (affichées) / assumptions (shown): raies infiniment fines, optiques parfaites, image de la fente
+rectangulaire ; rapports [N II]/Hα = 1/3, [O II] 1,5 et Hg 0,9 choisis ; « résolues » sous le creux 8/π². Détail :
+NOTICE de Coupole.

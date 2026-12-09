@@ -24383,6 +24383,560 @@ true
 },
 "lecture_au_depart": false
 },
+"lenses": {
+"animee": false,
+"changements": [
+[
+"montage",
+"fd"
+],
+[
+"lentille",
+"doublet"
+],
+[
+"focale",
+1079.0
+],
+[
+"diametre",
+211.0
+],
+[
+"diametre_fd",
+5304.0
+],
+[
+"rapport",
+5.8
+],
+[
+"pixel",
+17.26
+],
+[
+"seeing",
+2.58
+],
+[
+"lambda",
+581.0
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"Lens",
+"thin single lens in N-BK7, a low-dispersion crown glass"
+],
+[
+"Indices n(F), n(d), n(C) (Sellmeier, SCHOTT)",
+"1.52238; 1.51680; 1.51432"
+],
+[
+"Abbe number ν = (n(d) − 1)/(n(F) − n(C))",
+"64.17 (catalogue: ν = 64.17, n(d) = 1.5168)"
+],
+[
+"Foci g, F, d, C",
+"981.23; 989.33; 1 000.00; 1 004.82 mm"
+],
+[
+"Distance between red and blue foci",
+"f(C) − f(F) = 15.49 mm, close to f/ν = 15.6 mm"
+],
+[
+"Secondary spectrum",
+"not applicable: nothing is corrected"
+],
+[
+"Blue or red blur at the yellow focus",
+"1 079 µm, i.e. 222.56″"
+],
+[
+"Airy spot 2.44 λ/D (d line)",
+"2.96″ at f/10.0; the coloured blur is 75.3 times larger"
+],
+[
+"What about mirrors?",
+"a mirror has no chromatism; its aberrations (coma, spherical) are in “Telescope foci and mirror trains”"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Focal length f = N D",
+"30 763 mm at f/5.8"
+],
+[
+"Plate scale 206 265″/f",
+"6.70″ per mm"
+],
+[
+"Sampling 206 265 p/f",
+"0.116″ per pixel"
+],
+[
+"Star width (half maximum)",
+"2.58″ (seeing and Airy 0.023″ added in quadrature)"
+],
+[
+"Diffraction λ/D; Nyquist λ/(2D)",
+"0.023″; 0.011″ per pixel would do without turbulence"
+],
+[
+"Pixels across the star width",
+"22.3: oversampled (more than 3), the flux is spread over too many pixels"
+],
+[
+"Extended object: (D/f)², signal per pixel, exposure",
+"0.0297; × 40.09 per pixel; exposure × 0.02 (relative to the start)"
+],
+[
+"Star: flux ∝ D², central pixel share, peak",
+"× 450.12; 0.2%; peak × 41.93 (relative to the start)"
+],
+[
+"Assumptions",
+"Gaussian star centred on a pixel; start: 250 mm, f/8, 3.76 µm, same seeing and λ"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Lens",
+"thin single lens in N-BK7, a low-dispersion crown glass"
+],
+[
+"Indices n(F), n(d), n(C) (Sellmeier, SCHOTT)",
+"1.52238; 1.51680; 1.51432"
+],
+[
+"Abbe number ν = (n(d) − 1)/(n(F) − n(C))",
+"64.17 (catalogue: ν = 64.17, n(d) = 1.5168)"
+],
+[
+"Foci g, F, d, C",
+"981.23; 989.33; 1 000.00; 1 004.82 mm"
+],
+[
+"Distance between red and blue foci",
+"f(C) − f(F) = 15.49 mm, close to f/ν = 15.6 mm"
+],
+[
+"Secondary spectrum",
+"not applicable: nothing is corrected"
+],
+[
+"Blue or red blur at the yellow focus",
+"1 079 µm, i.e. 222.56″"
+],
+[
+"Airy spot 2.44 λ/D (d line)",
+"2.96″ at f/10.0; the coloured blur is 75.3 times larger"
+],
+[
+"What about mirrors?",
+"a mirror has no chromatism; its aberrations (coma, spherical) are in “Telescope foci and mirror trains”"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Chromatism: a single lens does not focus all colours at the same point; the achromatic doublet corrects almost everything. Focal ratio: what the focal length changes for a nebula, for a star and for the sampling by the sensor’s pixels.",
+"cle": "montage",
+"defaut": "chromatisme",
+"options": [
+[
+"chromatism of a lens",
+"chromatisme"
+],
+[
+"focal ratio and sampling",
+"fd"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Single lens in N-BK7 crown glass or F2 flint glass (Sellmeier indices from the SCHOTT catalogue), or cemented N-BK7 + F2 achromatic doublet, computed so that the F (486 nm, blue) and C (656 nm, red) lines share the same focus.",
+"cle": "lentille",
+"defaut": "nbk7",
+"options": [
+[
+"single N-BK7 lens (crown)",
+"nbk7"
+],
+[
+"single F2 lens (flint)",
+"f2"
+],
+[
+"N-BK7 + F2 achromatic doublet",
+"doublet"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Focal length of the lens at the helium d line (587.6 nm, yellow); the other colours have their own focus.",
+"cle": "focale",
+"dec": 0,
+"defaut": 1000.0,
+"libelle": "Focal length f (d line)",
+"log": false,
+"maxi": 3000.0,
+"mini": 200.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 1000.0
+},
+{
+"aide": "Diameter of the lens: it sets the size of the coloured blur spots (D |Δf|/f) and of the Airy spot (2.44 λ/D).",
+"cle": "diametre",
+"dec": 0,
+"defaut": 100.0,
+"libelle": "Diameter D",
+"log": false,
+"maxi": 300.0,
+"mini": 20.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 100.0
+},
+{
+"aide": "Diameter of the instrument, from 5 cm to 10 m: it sets the flux of a star (∝ D²) and the diffraction λ/D.",
+"cle": "diametre_fd",
+"dec": 0,
+"defaut": 250.0,
+"libelle": "Diameter D",
+"log": true,
+"maxi": 10000.0,
+"mini": 50.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 250.0
+},
+{
+"aide": "Ratio of focal length to diameter (f-number). By default f/8 with 250 mm and 3.76 µm pixels, the course example (slide II.37).",
+"cle": "rapport",
+"dec": 1,
+"defaut": 8.0,
+"libelle": "Focal ratio f/D",
+"log": true,
+"maxi": 30.0,
+"mini": 1.5,
+"type": "curseur",
+"unite": "",
+"valeur": 8.0
+},
+{
+"aide": "Side of one sensor pixel, in micrometres.",
+"cle": "pixel",
+"dec": 2,
+"defaut": 3.76,
+"libelle": "Pixel size p",
+"log": false,
+"maxi": 25.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "µm",
+"valeur": 3.76
+},
+{
+"aide": "Full width at half maximum of a star image due to turbulence (2.5″ in the course example; see “Seeing versus diffraction”).",
+"cle": "seeing",
+"dec": 2,
+"defaut": 2.5,
+"libelle": "Seeing",
+"log": false,
+"maxi": 5.0,
+"mini": 0.2,
+"type": "curseur",
+"unite": "″",
+"valeur": 2.5
+},
+{
+"aide": "Observing wavelength, for the diffraction λ/D.",
+"cle": "lambda",
+"dec": 0,
+"defaut": 550.0,
+"libelle": "Wavelength λ",
+"log": false,
+"maxi": 2200.0,
+"mini": 350.0,
+"type": "curseur",
+"unite": "nm",
+"valeur": 550.0
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"Lentille",
+"lentille mince simple en N-BK7, verre crown peu dispersif"
+],
+[
+"Indices n(F), n(d), n(C) (Sellmeier, SCHOTT)",
+"1,52238 ; 1,51680 ; 1,51432"
+],
+[
+"Constringence ν = (n(d) − 1)/(n(F) − n(C))",
+"64,17 (catalogue : ν = 64,17, n(d) = 1,5168)"
+],
+[
+"Foyers g, F, d, C",
+"981,23 ; 989,33 ; 1 000,00 ; 1 004,82 mm"
+],
+[
+"Écart des foyers du rouge et du bleu",
+"f(C) − f(F) = 15,49 mm, presque f/ν = 15,6 mm"
+],
+[
+"Spectre secondaire",
+"sans objet : rien n’est corrigé"
+],
+[
+"Tache du bleu ou du rouge au foyer jaune",
+"1 079 µm, soit 222,56″"
+],
+[
+"Tache d’Airy 2,44 λ/D (raie d)",
+"2,96″ à f/10,0 ; la tache colorée fait 75,3 fois plus"
+],
+[
+"Et les miroirs ?",
+"un miroir n’a pas de chromatisme ; ses aberrations (coma, sphérique) sont dans « Foyers et trains de miroirs »"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Focale f = N D",
+"30 763 mm à f/5,8"
+],
+[
+"Échelle 206 265″/f",
+"6,70″ par mm"
+],
+[
+"Échantillonnage 206 265 p/f",
+"0,116″ par pixel"
+],
+[
+"Largeur de l’étoile (mi-hauteur)",
+"2,58″ (seeing et Airy 0,023″ ajoutés en quadrature)"
+],
+[
+"Diffraction λ/D ; Nyquist λ/(2D)",
+"0,023″ ; 0,011″ par pixel suffiraient sans turbulence"
+],
+[
+"Pixels sur la largeur de l’étoile",
+"22,3 : suréchantillonné (plus de 3), le flux s’étale sur trop de pixels"
+],
+[
+"Objet étendu : (D/f)², signal par pixel, pose",
+"0,0297 ; × 40,09 par pixel ; pose × 0,02 (par rapport au départ)"
+],
+[
+"Étoile : flux ∝ D², part du pixel central, pic",
+"× 450,12 ; 0,2 % ; pic × 41,93 (par rapport au départ)"
+],
+[
+"Hypothèses",
+"étoile gaussienne centrée sur un pixel ; départ : 250 mm, f/8, 3,76 µm, mêmes seeing et λ"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Lentille",
+"lentille mince simple en N-BK7, verre crown peu dispersif"
+],
+[
+"Indices n(F), n(d), n(C) (Sellmeier, SCHOTT)",
+"1,52238 ; 1,51680 ; 1,51432"
+],
+[
+"Constringence ν = (n(d) − 1)/(n(F) − n(C))",
+"64,17 (catalogue : ν = 64,17, n(d) = 1,5168)"
+],
+[
+"Foyers g, F, d, C",
+"981,23 ; 989,33 ; 1 000,00 ; 1 004,82 mm"
+],
+[
+"Écart des foyers du rouge et du bleu",
+"f(C) − f(F) = 15,49 mm, presque f/ν = 15,6 mm"
+],
+[
+"Spectre secondaire",
+"sans objet : rien n’est corrigé"
+],
+[
+"Tache du bleu ou du rouge au foyer jaune",
+"1 079 µm, soit 222,56″"
+],
+[
+"Tache d’Airy 2,44 λ/D (raie d)",
+"2,96″ à f/10,0 ; la tache colorée fait 75,3 fois plus"
+],
+[
+"Et les miroirs ?",
+"un miroir n’a pas de chromatisme ; ses aberrations (coma, sphérique) sont dans « Foyers et trains de miroirs »"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Chromatisme : une lentille simple ne focalise pas toutes les couleurs au même point ; le doublet achromatique corrige presque tout. Rapport f/D : ce que la focale change pour une nébuleuse, pour une étoile et pour l’échantillonnage par les pixels du capteur.",
+"cle": "montage",
+"defaut": "chromatisme",
+"options": [
+[
+"chromatisme d’une lentille",
+"chromatisme"
+],
+[
+"rapport f/D et échantillonnage",
+"fd"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Lentille simple en verre crown N-BK7 ou en verre flint F2 (indices de Sellmeier du catalogue SCHOTT), ou doublet achromatique accolé N-BK7 + F2, calculé pour que les raies F (486 nm, bleu) et C (656 nm, rouge) aient le même foyer.",
+"cle": "lentille",
+"defaut": "nbk7",
+"options": [
+[
+"lentille simple N-BK7 (crown)",
+"nbk7"
+],
+[
+"lentille simple F2 (flint)",
+"f2"
+],
+[
+"doublet achromatique N-BK7 + F2",
+"doublet"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Focale de la lentille à la raie d de l’hélium (587,6 nm, jaune) ; les autres couleurs ont leur propre foyer.",
+"cle": "focale",
+"dec": 0,
+"defaut": 1000.0,
+"libelle": "Focale f (raie d)",
+"log": false,
+"maxi": 3000.0,
+"mini": 200.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 1000.0
+},
+{
+"aide": "Diamètre de la lentille : il fixe la taille des taches colorées (D |Δf|/f) et celle de la tache d’Airy (2,44 λ/D).",
+"cle": "diametre",
+"dec": 0,
+"defaut": 100.0,
+"libelle": "Diamètre D",
+"log": false,
+"maxi": 300.0,
+"mini": 20.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 100.0
+},
+{
+"aide": "Diamètre de l’instrument, de 5 cm à 10 m : il fixe le flux d’une étoile (∝ D²) et la diffraction λ/D.",
+"cle": "diametre_fd",
+"dec": 0,
+"defaut": 250.0,
+"libelle": "Diamètre D",
+"log": true,
+"maxi": 10000.0,
+"mini": 50.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 250.0
+},
+{
+"aide": "Rapport de la focale au diamètre (« ouverture » f/D). Par défaut f/8 avec 250 mm et des pixels de 3,76 µm, l’exemple du cours (transparent II.37).",
+"cle": "rapport",
+"dec": 1,
+"defaut": 8.0,
+"libelle": "Rapport f/D",
+"log": true,
+"maxi": 30.0,
+"mini": 1.5,
+"type": "curseur",
+"unite": "",
+"valeur": 8.0
+},
+{
+"aide": "Côté d’un pixel du capteur, en micromètres.",
+"cle": "pixel",
+"dec": 2,
+"defaut": 3.76,
+"libelle": "Taille des pixels p",
+"log": false,
+"maxi": 25.0,
+"mini": 1.0,
+"type": "curseur",
+"unite": "µm",
+"valeur": 3.76
+},
+{
+"aide": "Largeur à mi-hauteur de l’image d’une étoile due à la turbulence (2,5″ dans l’exemple du cours ; voir « Seeing contre diffraction »).",
+"cle": "seeing",
+"dec": 2,
+"defaut": 2.5,
+"libelle": "Seeing",
+"log": false,
+"maxi": 5.0,
+"mini": 0.2,
+"type": "curseur",
+"unite": "″",
+"valeur": 2.5
+},
+{
+"aide": "Longueur d’onde de l’observation, pour la diffraction λ/D.",
+"cle": "lambda",
+"dec": 0,
+"defaut": 550.0,
+"libelle": "Longueur d’onde λ",
+"log": false,
+"maxi": 2200.0,
+"mini": 350.0,
+"type": "curseur",
+"unite": "nm",
+"valeur": 550.0
+}
+]
+},
+"lecture_au_depart": false
+},
 "libration": {
 "animee": true,
 "changements": [
@@ -44666,6 +45220,728 @@ true
 "defaut": false,
 "libelle": "Échelle logarithmique",
 "type": "coche"
+}
+]
+},
+"lecture_au_depart": false
+},
+"spectrograph": {
+"animee": false,
+"changements": [
+[
+"montage",
+"resolution"
+],
+[
+"source",
+"oii"
+],
+[
+"reseau",
+"1800"
+],
+[
+"ordre",
+"4"
+],
+[
+"telescope",
+"vlt"
+],
+[
+"incidence",
+71.5
+],
+[
+"longueur",
+43.0
+],
+[
+"fente",
+106.0
+],
+[
+"f_coll",
+813.0
+],
+[
+"f_cam",
+1913.0
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"Lines",
+"Na I: D2 at 588.995 nm and D1 at 589.592 nm (NIST, intensities 2:1)"
+],
+[
+"Exit angle β (m λ ρ = sin α + sin β)",
+"0.0° for λ = 589.29 nm"
+],
+[
+"Illuminated grooves N; R = m N; δ = λ/(m N)",
+"60 000; 60 000; 0.0098 nm"
+],
+[
+"Slit image Δλ; slit R",
+"0.0589 nm; 10 001"
+],
+[
+"Profile: FWHM; R = λ/Δλ; Δv = c/R",
+"0.0591 nm; 9 973; 30.1 km·s⁻¹"
+],
+[
+"What limits",
+"the slit: narrowing it (or lengthening the collimator) sharpens the lines"
+],
+[
+"Separation of the two lines; R needed",
+"0.597 nm; R ≈ 987"
+],
+[
+"The two lines",
+"resolved: the dip goes down to 0% (Rayleigh criterion: 81%)"
+],
+[
+"On the detector: nm per mm; slit image; line separation",
+"1.667 nm per mm; 35 µm; 358 µm"
+],
+[
+"The slit on the sky",
+"0.09″ on the 8.2 m (VLT) telescope, at f/14.1 (35 mm beam)"
+],
+[
+"Intrinsic line width",
+"neglected (lamp: lines much narrower than the profile)"
+],
+[
+"And integral field?",
+"MUSE at the VLT cuts 1′ × 1′ into 90,000 elements of 0.2″, each with its own spectrum (course, II.67)"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Lines",
+"[O II] 372.603 and 372.882 nm (NIST; ratio 1:1.5 chosen, low-density gas)"
+],
+[
+"Exit angle β (m λ ρ = sin α + sin β)",
+"this order does not exist: sin β would be 1.735"
+],
+[
+"Illuminated grooves N; R = m N; δ = λ/(m N)",
+"77 400; 309 600; 0.0012 nm"
+],
+[
+"Slit image Δλ; slit R",
+"0.0057 nm; 64 871"
+],
+[
+"Profile: FWHM; R = λ/Δλ; Δv = c/R",
+"0.0058 nm; 64 545; 4.6 km·s⁻¹"
+],
+[
+"What limits",
+"the slit: narrowing it (or lengthening the collimator) sharpens the lines"
+],
+[
+"Separation of the two lines; R needed",
+"0.278 nm; R ≈ 1 339"
+],
+[
+"The two lines",
+"—"
+],
+[
+"On the detector: nm per mm; slit image; line separation",
+"—"
+],
+[
+"The slit on the sky",
+"0.04″ on the 8.2 m (VLT) telescope, at f/59.6 (14 mm beam)"
+],
+[
+"Intrinsic line width",
+"0.0067 nm (5.4 km·s⁻¹) at 10,000 K, not simulated: here wider than the profile, it would set the observed width"
+],
+[
+"And integral field?",
+"MUSE at the VLT cuts 1′ × 1′ into 90,000 elements of 0.2″, each with its own spectrum (course, II.67)"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Lines",
+"Na I: D2 at 588.995 nm and D1 at 589.592 nm (NIST, intensities 2:1)"
+],
+[
+"Exit angle β (m λ ρ = sin α + sin β)",
+"0.0° for λ = 589.29 nm"
+],
+[
+"Illuminated grooves N; R = m N; δ = λ/(m N)",
+"60 000; 60 000; 0.0098 nm"
+],
+[
+"Slit image Δλ; slit R",
+"0.0589 nm; 10 001"
+],
+[
+"Profile: FWHM; R = λ/Δλ; Δv = c/R",
+"0.0591 nm; 9 973; 30.1 km·s⁻¹"
+],
+[
+"What limits",
+"the slit: narrowing it (or lengthening the collimator) sharpens the lines"
+],
+[
+"Separation of the two lines; R needed",
+"0.597 nm; R ≈ 987"
+],
+[
+"The two lines",
+"resolved: the dip goes down to 0% (Rayleigh criterion: 81%)"
+],
+[
+"On the detector: nm per mm; slit image; line separation",
+"1.667 nm per mm; 35 µm; 358 µm"
+],
+[
+"The slit on the sky",
+"0.09″ on the 8.2 m (VLT) telescope, at f/14.1 (35 mm beam)"
+],
+[
+"Intrinsic line width",
+"neglected (lamp: lines much narrower than the profile)"
+],
+[
+"And integral field?",
+"MUSE at the VLT cuts 1′ × 1′ into 90,000 elements of 0.2″, each with its own spectrum (course, II.67)"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Spectrograph: the light path, from the slit to the detector, and the spectrum obtained. Resolution: how the slit width and the grating limit R = λ/Δλ.",
+"cle": "montage",
+"defaut": "spectrographe",
+"options": [
+[
+"spectrograph and spectrum",
+"spectrographe"
+],
+[
+"resolution versus slit",
+"resolution"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Two close lines to separate: the two lines of the course (slide II.54), the sodium doublet of a lamp, the yellow mercury doublet, Hα and the [N II] lines of a nebula, the [O II] doublet of a galaxy (slide II.69). Air wavelengths from NIST.",
+"cle": "source",
+"defaut": "sodium",
+"options": [
+[
+"two lines of the course (II.54)",
+"cours"
+],
+[
+"sodium lamp: D doublet",
+"sodium"
+],
+[
+"mercury lamp: yellow doublet",
+"mercure"
+],
+[
+"nebula: Hα and [N II]",
+"halpha"
+],
+[
+"galaxy: [O II] doublet",
+"oii"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Number of grooves per millimetre of the grating (common values).",
+"cle": "reseau",
+"defaut": "1200",
+"options": [
+[
+"300 grooves/mm",
+"300"
+],
+[
+"600 grooves/mm",
+"600"
+],
+[
+"1,200 grooves/mm",
+"1200"
+],
+[
+"1,800 grooves/mm",
+"1800"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Diffraction order: R = m N grows with m, but the order exists only if |m λ ρ − sin α| ≤ 1.",
+"cle": "ordre",
+"defaut": "1",
+"options": [
+[
+"1",
+"1"
+],
+[
+"2",
+"2"
+],
+[
+"3",
+"3"
+],
+[
+"4",
+"4"
+]
+],
+"type": "choix"
+},
+{
+"aide": "To turn the slit into arcseconds on the sky: the 1.93 m telescope of Haute-Provence Observatory (ELODIE, SOPHIE) or an 8.2 m VLT telescope, at the focal ratio matched to the collimator.",
+"cle": "telescope",
+"defaut": "vlt",
+"options": [
+[
+"1.93 m (OHP)",
+"t193"
+],
+[
+"8.2 m (VLT)",
+"vlt"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Angle of the collimated beam with the grating normal. Grating equation: m λ ρ = sin α + sin β.",
+"cle": "incidence",
+"dec": 1,
+"defaut": 45.0,
+"libelle": "Incidence α",
+"log": false,
+"maxi": 75.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 45.0
+},
+{
+"aide": "Length of the grating covered by the beam: N = ρ L grooves work together. Course example: 1,200 grooves/mm over 5 cm, 60,000 grooves.",
+"cle": "longueur",
+"dec": 0,
+"defaut": 50.0,
+"libelle": "Illuminated length L",
+"log": false,
+"maxi": 200.0,
+"mini": 5.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 50.0
+},
+{
+"aide": "A wide slit lets more light through, but its image in the spectrum, s cos α/(m ρ f) with f the collimator focal length, broadens each line.",
+"cle": "fente",
+"dec": 0,
+"defaut": 50.0,
+"libelle": "Slit width s",
+"log": true,
+"maxi": 500.0,
+"mini": 5.0,
+"type": "curseur",
+"unite": "µm",
+"valeur": 50.0
+},
+{
+"aide": "The collimator makes the light from the slit parallel; the longer it is, the narrower the slit image in the spectrum.",
+"cle": "f_coll",
+"dec": 0,
+"defaut": 500.0,
+"libelle": "Collimator focal length",
+"log": false,
+"maxi": 2000.0,
+"mini": 100.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 500.0
+},
+{
+"aide": "The camera re-images the spectrum on the detector: it sets the spread in nm per mm, not the resolution.",
+"cle": "f_cam",
+"dec": 0,
+"defaut": 500.0,
+"libelle": "Camera focal length",
+"log": false,
+"maxi": 2000.0,
+"mini": 100.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 500.0
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"Raies",
+"Na I : D2 à 588,995 nm et D1 à 589,592 nm (NIST, intensités 2 : 1)"
+],
+[
+"Angle de sortie β (m λ ρ = sin α + sin β)",
+"0,0° pour λ = 589,29 nm"
+],
+[
+"Traits éclairés N ; R = m N ; δ = λ/(m N)",
+"60 000 ; 60 000 ; 0,0098 nm"
+],
+[
+"Image de la fente Δλ ; R de la fente",
+"0,0589 nm ; 10 001"
+],
+[
+"Profil : largeur à mi-hauteur ; R = λ/Δλ ; Δv = c/R",
+"0,0591 nm ; 9 973 ; 30,1 km·s⁻¹"
+],
+[
+"Ce qui limite",
+"la fente : la rétrécir (ou allonger le collimateur) affine les raies"
+],
+[
+"Écart des deux raies ; R nécessaire",
+"0,597 nm ; R ≈ 987"
+],
+[
+"Les deux raies",
+"résolues : le creux descend à 0 % (critère de Rayleigh : 81 %)"
+],
+[
+"Sur le détecteur : nm par mm ; image de la fente ; écart des raies",
+"1,667 nm par mm ; 35 µm ; 358 µm"
+],
+[
+"La fente sur le ciel",
+"0,09″ au télescope de 8,2 m (VLT), à f/14,1 (faisceau de 35 mm)"
+],
+[
+"Largeur propre des raies",
+"négligée (lampe : raies bien plus fines que le profil)"
+],
+[
+"Et en intégrale de champ ?",
+"MUSE au VLT découpe 1′ × 1′ en 90 000 éléments de 0,2″, chacun avec son spectre (cours, II.67)"
+]
+]
+],
+[
+"reglages",
+[
+[
+"Raies",
+"[O II] 372,603 et 372,882 nm (NIST ; rapport 1 : 1,5 choisi, gaz peu dense)"
+],
+[
+"Angle de sortie β (m λ ρ = sin α + sin β)",
+"cet ordre n’existe pas : sin β vaudrait 1,735"
+],
+[
+"Traits éclairés N ; R = m N ; δ = λ/(m N)",
+"77 400 ; 309 600 ; 0,0012 nm"
+],
+[
+"Image de la fente Δλ ; R de la fente",
+"0,0057 nm ; 64 871"
+],
+[
+"Profil : largeur à mi-hauteur ; R = λ/Δλ ; Δv = c/R",
+"0,0058 nm ; 64 545 ; 4,6 km·s⁻¹"
+],
+[
+"Ce qui limite",
+"la fente : la rétrécir (ou allonger le collimateur) affine les raies"
+],
+[
+"Écart des deux raies ; R nécessaire",
+"0,278 nm ; R ≈ 1 339"
+],
+[
+"Les deux raies",
+"—"
+],
+[
+"Sur le détecteur : nm par mm ; image de la fente ; écart des raies",
+"—"
+],
+[
+"La fente sur le ciel",
+"0,04″ au télescope de 8,2 m (VLT), à f/59,6 (faisceau de 14 mm)"
+],
+[
+"Largeur propre des raies",
+"0,0067 nm (5,4 km·s⁻¹) à 10 000 K, non simulée : ici plus large que le profil, c’est elle qui fixerait la largeur vue"
+],
+[
+"Et en intégrale de champ ?",
+"MUSE au VLT découpe 1′ × 1′ en 90 000 éléments de 0,2″, chacun avec son spectre (cours, II.67)"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"Raies",
+"Na I : D2 à 588,995 nm et D1 à 589,592 nm (NIST, intensités 2 : 1)"
+],
+[
+"Angle de sortie β (m λ ρ = sin α + sin β)",
+"0,0° pour λ = 589,29 nm"
+],
+[
+"Traits éclairés N ; R = m N ; δ = λ/(m N)",
+"60 000 ; 60 000 ; 0,0098 nm"
+],
+[
+"Image de la fente Δλ ; R de la fente",
+"0,0589 nm ; 10 001"
+],
+[
+"Profil : largeur à mi-hauteur ; R = λ/Δλ ; Δv = c/R",
+"0,0591 nm ; 9 973 ; 30,1 km·s⁻¹"
+],
+[
+"Ce qui limite",
+"la fente : la rétrécir (ou allonger le collimateur) affine les raies"
+],
+[
+"Écart des deux raies ; R nécessaire",
+"0,597 nm ; R ≈ 987"
+],
+[
+"Les deux raies",
+"résolues : le creux descend à 0 % (critère de Rayleigh : 81 %)"
+],
+[
+"Sur le détecteur : nm par mm ; image de la fente ; écart des raies",
+"1,667 nm par mm ; 35 µm ; 358 µm"
+],
+[
+"La fente sur le ciel",
+"0,09″ au télescope de 8,2 m (VLT), à f/14,1 (faisceau de 35 mm)"
+],
+[
+"Largeur propre des raies",
+"négligée (lampe : raies bien plus fines que le profil)"
+],
+[
+"Et en intégrale de champ ?",
+"MUSE au VLT découpe 1′ × 1′ en 90 000 éléments de 0,2″, chacun avec son spectre (cours, II.67)"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Spectrographe : le trajet de la lumière, de la fente au détecteur, et le spectre obtenu. Résolution : comment la largeur de la fente et le réseau limitent R = λ/Δλ.",
+"cle": "montage",
+"defaut": "spectrographe",
+"options": [
+[
+"spectrographe et spectre",
+"spectrographe"
+],
+[
+"résolution selon la fente",
+"resolution"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Deux raies proches à séparer : les deux raies du cours (transparent II.54), le doublet du sodium d’une lampe, le doublet jaune du mercure, Hα et les raies [N II] d’une nébuleuse, le doublet [O II] d’une galaxie (transparent II.69). Longueurs d’onde dans l’air du NIST.",
+"cle": "source",
+"defaut": "sodium",
+"options": [
+[
+"deux raies du cours (II.54)",
+"cours"
+],
+[
+"lampe à sodium : doublet D",
+"sodium"
+],
+[
+"lampe à mercure : doublet jaune",
+"mercure"
+],
+[
+"nébuleuse : Hα et [N II]",
+"halpha"
+],
+[
+"galaxie : doublet [O II]",
+"oii"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Nombre de traits par millimètre du réseau (valeurs courantes).",
+"cle": "reseau",
+"defaut": "1200",
+"options": [
+[
+"300 traits/mm",
+"300"
+],
+[
+"600 traits/mm",
+"600"
+],
+[
+"1 200 traits/mm",
+"1200"
+],
+[
+"1 800 traits/mm",
+"1800"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Ordre de diffraction : R = m N grandit avec m, mais l’ordre n’existe que si |m λ ρ − sin α| ≤ 1.",
+"cle": "ordre",
+"defaut": "1",
+"options": [
+[
+"1",
+"1"
+],
+[
+"2",
+"2"
+],
+[
+"3",
+"3"
+],
+[
+"4",
+"4"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Pour traduire la fente en secondes d’arc sur le ciel : le télescope de 1,93 m de l’Observatoire de Haute-Provence (ELODIE, SOPHIE) ou un télescope de 8,2 m du VLT, au rapport f/D adapté au collimateur.",
+"cle": "telescope",
+"defaut": "vlt",
+"options": [
+[
+"1,93 m (OHP)",
+"t193"
+],
+[
+"8,2 m (VLT)",
+"vlt"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Angle du faisceau collimaté avec la normale au réseau. Équation des réseaux : m λ ρ = sin α + sin β.",
+"cle": "incidence",
+"dec": 1,
+"defaut": 45.0,
+"libelle": "Incidence α",
+"log": false,
+"maxi": 75.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "°",
+"valeur": 45.0
+},
+{
+"aide": "Longueur du réseau couverte par le faisceau : N = ρ L traits travaillent ensemble. Exemple du cours : 1 200 traits/mm sur 5 cm, 60 000 traits.",
+"cle": "longueur",
+"dec": 0,
+"defaut": 50.0,
+"libelle": "Longueur éclairée L",
+"log": false,
+"maxi": 200.0,
+"mini": 5.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 50.0
+},
+{
+"aide": "Une fente large laisse passer plus de lumière, mais son image dans le spectre, s cos α/(m ρ f) avec f la focale du collimateur, élargit chaque raie.",
+"cle": "fente",
+"dec": 0,
+"defaut": 50.0,
+"libelle": "Largeur de fente s",
+"log": true,
+"maxi": 500.0,
+"mini": 5.0,
+"type": "curseur",
+"unite": "µm",
+"valeur": 50.0
+},
+{
+"aide": "Le collimateur rend parallèle la lumière issue de la fente ; plus il est long, plus l’image de la fente est fine dans le spectre.",
+"cle": "f_coll",
+"dec": 0,
+"defaut": 500.0,
+"libelle": "Focale du collimateur",
+"log": false,
+"maxi": 2000.0,
+"mini": 100.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 500.0
+},
+{
+"aide": "La caméra refait une image du spectre sur le détecteur : elle fixe l’étalement en nm par mm, pas la résolution.",
+"cle": "f_cam",
+"dec": 0,
+"defaut": 500.0,
+"libelle": "Focale de la caméra",
+"log": false,
+"maxi": 2000.0,
+"mini": 100.0,
+"type": "curseur",
+"unite": "mm",
+"valeur": 500.0
 }
 ]
 },

@@ -1886,8 +1886,8 @@
   ]
  },
  "reel": {
-  "documents": 850,
-  "vocabulaire": 5973,
+  "documents": 852,
+  "vocabulaire": 6011,
   "requetes": [
    [
     "seasons",
@@ -3901,6 +3901,18 @@
       ]
      },
      {
+      "g": "animation",
+      "id": "lenses",
+      "n": 3,
+      "score": 27,
+      "mots": [
+       "decalage",
+       "per",
+       "rouge",
+       "verres"
+      ]
+     },
+     {
       "g": "question",
       "id": "ca_binaryvariablestars_demolitionderby",
       "n": 2,
@@ -3908,16 +3920,6 @@
       "mots": [
        "rouge",
        "verte"
-      ]
-     },
-     {
-      "g": "question",
-      "id": "ca_stellarprops_radtanvelocity",
-      "n": 2,
-      "score": 17,
-      "mots": [
-       "route",
-       "vers"
       ]
      }
     ]
@@ -5812,8 +5814,8 @@
       ]
      },
      {
-      "g": "question",
-      "id": "ca_galaxies_galaxytyperatio",
+      "g": "animation",
+      "id": "lenses",
       "n": 1,
       "score": 22,
       "mots": [
@@ -5821,13 +5823,12 @@
       ]
      },
      {
-      "g": "fiche",
-      "id": "stellarprops_slide3",
+      "g": "question",
+      "id": "ca_galaxies_galaxytyperatio",
       "n": 1,
       "score": 22,
       "mots": [
-       "ratio",
-       "ratios"
+       "ratio"
       ]
      }
     ]
@@ -6051,7 +6052,7 @@
      },
      {
       "g": "animation",
-      "id": "meteoroidtrails",
+      "id": "lenses",
       "n": 1,
       "score": 7,
       "mots": [
@@ -6060,7 +6061,7 @@
      },
      {
       "g": "animation",
-      "id": "pathtracer",
+      "id": "meteoroidtrails",
       "n": 1,
       "score": 7,
       "mots": [
@@ -6254,6 +6255,15 @@
       "mots": [
        "seeing"
       ]
+     },
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "seeing"
+      ]
      }
     ]
    ],
@@ -6436,6 +6446,16 @@
        "foyer",
        "foyers"
       ]
+     },
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "foyer",
+       "foyers"
+      ]
      }
     ]
    ],
@@ -6457,6 +6477,15 @@
       "id": "renaissance_ellipse",
       "n": 1,
       "score": 20,
+      "mots": [
+       "focus"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 1,
+      "score": 10,
       "mots": [
        "focus"
       ]
@@ -7100,6 +7129,640 @@
       "score": 10,
       "mots": [
        "strehl"
+      ]
+     }
+    ]
+   ],
+   [
+    "chromatisme",
+    [
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 1,
+      "score": 37,
+      "mots": [
+       "chromatism",
+       "chromatisme"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_aberration_chromatic",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "chromatic",
+       "chromatique"
+      ]
+     }
+    ]
+   ],
+   [
+    "chromatic aberration",
+    [
+     {
+      "g": "fiche",
+      "id": "telescopes_aberration_chromatic",
+      "n": 2,
+      "score": 78,
+      "mots": [
+       "aberration",
+       "chromatic",
+       "chromatique"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_telescopes_sphericalaberration",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "aberration"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_aberration_spherical",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "aberration"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "aberrationdiagram",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "aberration"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 1,
+      "score": 16,
+      "mots": [
+       "achromatic",
+       "chromatism",
+       "chromatisme"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "telescopefoci",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "aberration"
+      ]
+     }
+    ]
+   ],
+   [
+    "achromatique",
+    [
+     {
+      "g": "fiche",
+      "id": "telescopes_aberration_chromatic",
+      "n": 1,
+      "score": 23,
+      "mots": [
+       "chromatique"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "achromatic",
+       "achromatique"
+      ]
+     }
+    ]
+   ],
+   [
+    "achromat",
+    [
+     {
+      "g": "fiche",
+      "id": "telescopes_aberration_chromatic",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "achromat",
+       "apochromat"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 1,
+      "score": 8,
+      "mots": [
+       "achromatic",
+       "achromatique"
+      ]
+     }
+    ]
+   ],
+   [
+    "rapport f/D",
+    [
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 1,
+      "score": 37,
+      "mots": [
+       "rapport"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "stellarprops_slide3",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "rapport",
+       "rapports"
+      ]
+     },
+     {
+      "g": "table",
+      "id": "maginttable",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "rapport",
+       "rapports"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "adaptiveoptics",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "rapport"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "antikythera",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "rapports"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "bbexplorer",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "rapport"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "jwstmirrors",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "rapport"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "roche",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "rapporte"
+      ]
+     }
+    ]
+   ],
+   [
+    "focal ratio",
+    [
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 2,
+      "score": 68,
+      "mots": [
+       "focal",
+       "focalise",
+       "ratio"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "jwstmirrors",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "focal",
+       "focales",
+       "ratio"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_galaxies_galaxytyperatio",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "ratio"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "stellarprops_slide3",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "ratio",
+       "ratios"
+      ]
+     },
+     {
+      "g": "table",
+      "id": "maginttable",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "ratio",
+       "ratios"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_cosmology_localgroup",
+      "n": 1,
+      "score": 24,
+      "mots": [
+       "local"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "radio"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_200level_lstatnoon",
+      "n": 1,
+      "score": 22,
+      "mots": [
+       "local"
+      ]
+     }
+    ]
+   ],
+   [
+    "échantillonnage",
+    [
+     {
+      "g": "animation",
+      "id": "lenses",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "echantillonnage"
+      ]
+     }
+    ]
+   ],
+   [
+    "spectrographe",
+    [
+     {
+      "g": "animation",
+      "id": "spectrograph",
+      "n": 1,
+      "score": 37,
+      "mots": [
+       "spectrograph",
+       "spectrographe"
+      ]
+     }
+    ]
+   ],
+   [
+    "spectrograph",
+    [
+     {
+      "g": "animation",
+      "id": "spectrograph",
+      "n": 1,
+      "score": 37,
+      "mots": [
+       "spectrograph",
+       "spectrographe"
+      ]
+     }
+    ]
+   ],
+   [
+    "réseau de diffraction",
+    [
+     {
+      "g": "animation",
+      "id": "spectrograph",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "diffraction",
+       "reseau",
+       "reseaux"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_dischargetubespectrum",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "diffraction",
+       "reseau"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "seeing",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "diffraction"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "resolution",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "diffraction"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_resolution",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "diffraction"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "reseau",
+       "reseaux"
+      ]
+     }
+    ]
+   ],
+   [
+    "diffraction grating",
+    [
+     {
+      "g": "animation",
+      "id": "spectrograph",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "diffraction",
+       "grating"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_dischargetubespectrum",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "diffraction",
+       "gratings"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "seeing",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "diffraction"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "resolution",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "diffraction"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_resolution",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "diffraction"
+      ]
+     }
+    ]
+   ],
+   [
+    "résolution spectrale",
+    [
+     {
+      "g": "animation",
+      "id": "spectrograph",
+      "n": 2,
+      "score": 69,
+      "mots": [
+       "resolution",
+       "spectral",
+       "spectrale",
+       "spectre",
+       "spectrum"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "solarspectrum",
+      "n": 2,
+      "score": 48,
+      "mots": [
+       "resolution",
+       "spectre",
+       "spectrum"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_pulsestar",
+      "n": 2,
+      "score": 12,
+      "mots": [
+       "evolution",
+       "spectra",
+       "spectre",
+       "spectres"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_spectroscopicarithmetic",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "spectrale"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "spectralclassification",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "spectral",
+       "spectraux"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_extrasolarplanets_splineshifts",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "spectral"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "resolution",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "resolution"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarprops2_stypenumline",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "spectral",
+       "spectraux"
+      ]
+     }
+    ]
+   ],
+   [
+    "spectral resolution",
+    [
+     {
+      "g": "animation",
+      "id": "spectrograph",
+      "n": 2,
+      "score": 69,
+      "mots": [
+       "resolution",
+       "spectral",
+       "spectrale",
+       "spectre",
+       "spectrum"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "solarspectrum",
+      "n": 2,
+      "score": 48,
+      "mots": [
+       "resolution",
+       "spectre",
+       "spectrum"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_pulsestar",
+      "n": 2,
+      "score": 12,
+      "mots": [
+       "evolution",
+       "spectra",
+       "spectre",
+       "spectres"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_light_spectroscopicarithmetic",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "spectrale"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "spectralclassification",
+      "n": 1,
+      "score": 33,
+      "mots": [
+       "spectral",
+       "spectraux"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_extrasolarplanets_splineshifts",
+      "n": 1,
+      "score": 32,
+      "mots": [
+       "spectral"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "resolution",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "resolution"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarprops2_stypenumline",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "spectral",
+       "spectraux"
       ]
      }
     ]

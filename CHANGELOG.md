@@ -4,6 +4,17 @@
 
 ## Non publié
 
+- **Lentilles, chromatisme et rapport f/D** et **Spectrographe et résolution spectrale** (Télescopes, 122
+  animations), jumelles des nouvelles animations `lenses` et `spectrograph` de Coupole (mêmes valeurs au caractère
+  près ; cours « Ondes et instruments », transparents II.37-II.69). Lentille simple N-BK7 ou F2 (Sellmeier, SCHOTT)
+  ou doublet achromatique, foyers raie par raie, spectre secondaire ; échantillonnage 206 265 p/f face au seeing et à
+  λ/D, objet étendu en (D/f)², étoile en D². Spectrographe à réseau aux angles vrais, R = m N et limite de la fente,
+  profil fente ⊗ sinc², deux raies proches résolues ou non (sodium, mercure, Hα et [N II], [O II], NIST), R selon la
+  fente, intégrale de champ.
+- Tests : `tests/unit/lentilles.test.ts` et `spectrographe.test.ts` (noyaux identiques à ceux de Coupole et à
+  SageMath, durées), `outils/references_lentilles.py` → `tests/references/{lentilles,spectrographe}_reference.json` +
+  `*_sage.json`. Fiches `telescopes_aberration_chromatic`, `telescopes_light_gathering_power` et `light_slide2` liées ;
+  module « Télescopes » complété.
 - **Optique adaptative et étoile laser** (Télescopes, 120 animations), jumelle de la nouvelle animation
   `adaptiveoptics` de Coupole (mêmes valeurs au caractère près ; cours « Ondes et instruments », transparents
   III.20-III.36). Écran de Kolmogorov de `seeing`, analyseur de Shack-Hartmann, miroir déformable à n × n actionneurs,
@@ -623,6 +634,16 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## Unreleased
 
+- **Lenses, Chromatism and Focal Ratio** and **Spectrograph and Spectral Resolution** (Telescopes, 122 animations),
+  twins of Coupole's new `lenses` and `spectrograph` animations (same values to the character; “Waves and
+  instruments” course, slides II.37-II.69). Single N-BK7 or F2 lens (Sellmeier, SCHOTT) or achromatic doublet, foci
+  line by line, secondary spectrum; sampling 206,265 p/f against seeing and λ/D, extended object as (D/f)², star as
+  D². Grating spectrograph at true angles, R = m N and the slit limit, slit ⊗ sinc² profile, two close lines resolved
+  or not (sodium, mercury, Hα and [N II], [O II], NIST), R versus slit, integral field.
+- Tests: `tests/unit/lentilles.test.ts` and `spectrographe.test.ts` (kernels identical to Coupole's and to SageMath,
+  timings), `outils/references_lentilles.py` → `tests/references/{lentilles,spectrographe}_reference.json` +
+  `*_sage.json`. Outlines `telescopes_aberration_chromatic`, `telescopes_light_gathering_power` and `light_slide2`
+  linked; “Telescopes” module completed.
 - **Adaptive Optics and Laser Guide Star** (Telescopes, 120 animations), twin of Coupole's new `adaptiveoptics`
   animation (same values to the character; “Waves and instruments” course, slides III.20-III.36). Kolmogorov screen of
   `seeing`, Shack-Hartmann sensor, deformable mirror with n × n actuators, corrected wavefront; image without and with

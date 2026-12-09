@@ -34,7 +34,7 @@ SORTIE = ICI / 'public' / 'contenu'
 ANIMATIONS_AJOUTEES = {'renaissance': ['gravityorbits', 'newtoncannon', 'orbitalelements', 'hohmann', 'kozai',
                                        'lagrange', 'gravityassist', 'resonances', 'roche'],
                        'telescopes': ['resolution', 'interferometry', 'aperturesynthesis', 'jwstmirrors', 'seeing',
-                                      'telescopefoci', 'adaptiveoptics'],
+                                      'telescopefoci', 'adaptiveoptics', 'lenses', 'spectrograph'],
                        'solarsystemdebris': ['meteorradiant', 'occultation', 'aediagram', 'impactcrater',
                                              'secularprecession', 'meteoroidtrails'],
                        'lunarcycles': ['libration'], 'coordsmotion': ['precession'], 'solar': ['mutualevents']}

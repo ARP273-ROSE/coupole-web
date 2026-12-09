@@ -1019,3 +1019,13 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   comportements, durées) ; `references_animations.py /src adaptiveoptics` ; comptes 120 et « vingt-trois ».
 - `importer_contenu.py` : `telescopefoci` (oublié) et `adaptiveoptics` dans le module « Télescopes ».
 - Performance : pire opération 91 ms (nouveau filtre + images à 8,2 m / 0,5 µm), 16 ms par pas de temps.
+
+## 09/12/2026 — « Lentilles, chromatisme et rapport f/D » (`lenses`) et « Spectrographe et résolution spectrale » (`spectrograph`), 122 animations, non publié
+- Jumelles des nouvelles animations de Coupole : `src/calc/lentilles.ts` (dont une `erf` en double précision, série à
+  termes positifs), `src/calc/spectrographe.ts` (Si : série + fraction continue de Lentz), `src/anim/animations/
+  lentilles.ts` et `spectrographe.ts` (courbe R(s) en cache), textes « Ce qu'il faut voir » dans
+  `src/i18n/a_voir_suite.ts`, textes et catalogue réexportés (`exporter_coupole.py`).
+- Tests : `tests/unit/lentilles.test.ts` (6) et `spectrographe.test.ts` (4) contre les références du bureau
+  (`outils/references_lentilles.py`, écrit aussi celles du spectrographe) et SageMath ; `references_animations.py /src
+  lenses spectrograph` ; comptes 122 et « vingt-cinq ».
+- `importer_contenu.py` : `lenses` et `spectrograph` dans le module « Télescopes » ; fiches réimportées.
