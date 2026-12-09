@@ -556,6 +556,11 @@ export class Anticythere extends Animation {
       this.q = VUES[this.face.currentData() as string] ?? VUES.avant!;
       this.s_fige = null;
     });
+    // l'éclatement écarte les étages en profondeur : invisible de face ou de dos (vue non tournée) → vue de trois quarts
+    this.eclatement.valueChanged.connect((v) => {
+      const f = String(this.face.currentData());
+      if (v > 0 && (f === 'avant' || f === 'arriere') && this.q === VUES[f]) this.face.setCurrentIndex(2);
+    });
     this.bouton('anim_antikythera_lunaison', () => this.regler_jd(this.jd() + M.SYNODIC_MONTH));
     this.bouton('anim_antikythera_annee', () => this.regler_jd(this.jd() + M.TROPICAL_YEAR));
     this.etat_initial();
