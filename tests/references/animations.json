@@ -1,4 +1,810 @@
 {
+"adaptiveoptics": {
+"animee": true,
+"changements": [
+[
+"d",
+6.61
+],
+[
+"r0",
+8.8
+],
+[
+"lambda",
+1.53
+],
+[
+"actionneurs",
+7.0
+],
+[
+"frequence",
+640.0
+],
+[
+"vent",
+13.6
+],
+[
+"theta",
+44.5
+],
+[
+"h",
+5.2
+],
+[
+"guide",
+"laser"
+],
+[
+"tiptilt",
+false
+],
+[
+"etirer",
+true
+]
+],
+"en": {
+"etapes": [
+[
+"creation",
+[
+[
+"r₀ and seeing at λ (diffraction λ/D)",
+"71.0 cm; seeing 0.62″ (55 mas)"
+],
+[
+"Deformable mirror",
+"20 × 20, 316 in the pupil; pitch d = 41.0 cm, d/r₀ = 0.58"
+],
+[
+"Loop",
+"1 000 Hz: delay 1.00 ms; τ₀ = 0.314 r₀/v = 22.3 ms"
+],
+[
+"Guide star",
+"natural, 0.0″ from the target"
+],
+[
+"Isoplanatic angle θ₀ = 0.314 r₀/h",
+"15.3″ (layer at 3.0 km); common footprints: 100%"
+],
+[
+"Model budget (rad² at λ)",
+"fitting 0.112 + delay 0.006 + anisoplanatism 0.000 = 0.118; Strehl exp(−σ²) = 0.889"
+],
+[
+"Simulated residual",
+"111 nm rms, 0.101 rad² (without AO: 18.8 rad²)"
+],
+[
+"Simulated Strehl (peak)",
+"0.036 without AO → 0.904 with AO (Maréchal on the residual: 0.904); peak 0.0 mas from the centre"
+],
+[
+"Simulation assumptions",
+"one frozen layer at h; sensor without noise or aliasing; ideal mirror up to 1/(2d); delay 1/f"
+],
+[
+"Sampling, simulated time",
+"6.41 cm per cell, 130 cells across the pupil; 0.0 ms"
+]
+]
+],
+[
+"pas",
+[
+[
+"r₀ and seeing at λ (diffraction λ/D)",
+"71.0 cm; seeing 0.62″ (55 mas)"
+],
+[
+"Deformable mirror",
+"20 × 20, 316 in the pupil; pitch d = 41.0 cm, d/r₀ = 0.58"
+],
+[
+"Loop",
+"1 000 Hz: delay 1.00 ms; τ₀ = 0.314 r₀/v = 22.3 ms"
+],
+[
+"Guide star",
+"natural, 0.0″ from the target"
+],
+[
+"Isoplanatic angle θ₀ = 0.314 r₀/h",
+"15.3″ (layer at 3.0 km); common footprints: 100%"
+],
+[
+"Model budget (rad² at λ)",
+"fitting 0.112 + delay 0.006 + anisoplanatism 0.000 = 0.118; Strehl exp(−σ²) = 0.889"
+],
+[
+"Simulated residual",
+"105 nm rms, 0.089 rad² (without AO: 19.1 rad²)"
+],
+[
+"Simulated Strehl (peak)",
+"0.037 without AO → 0.914 with AO (Maréchal on the residual: 0.914); peak 0.0 mas from the centre"
+],
+[
+"Simulation assumptions",
+"one frozen layer at h; sensor without noise or aliasing; ideal mirror up to 1/(2d); delay 1/f"
+],
+[
+"Sampling, simulated time",
+"6.41 cm per cell, 130 cells across the pupil; 29.6 ms"
+]
+]
+],
+[
+"reglages",
+[
+[
+"r₀ and seeing at λ (diffraction λ/D)",
+"33.7 cm; seeing 0.91″ (48 mas)"
+],
+[
+"Deformable mirror",
+"7 × 7, 37 in the pupil; pitch d = 94.4 cm, d/r₀ = 2.80"
+],
+[
+"Loop",
+"640 Hz: delay 1.56 ms; τ₀ = 0.314 r₀/v = 7.8 ms"
+],
+[
+"Guide star",
+"laser at 90 km: footprint of 6.23 m in the layer (cone effect); tip-tilt not corrected"
+],
+[
+"Isoplanatic angle θ₀ = 0.314 r₀/h",
+"4.2″ (layer at 5.2 km); common footprints: 89%"
+],
+[
+"Model budget (rad² at λ)",
+"fitting 1.561 + delay 0.069 = 1.630; Strehl exp(−σ²) = 0.196 (cone and tip-tilt: simulated only)"
+],
+[
+"Simulated residual",
+"1 212 nm rms, 24.760 rad² (without AO: 46.5 rad²)"
+],
+[
+"Simulated Strehl (peak)",
+"0.020 without AO → 0.141 with AO (Maréchal on the residual: 0.000); peak 145 mas from the centre"
+],
+[
+"Simulation assumptions",
+"one frozen layer at h; sensor without noise or aliasing; ideal mirror up to 1/(2d); delay 1/f"
+],
+[
+"Sampling, simulated time",
+"5.16 cm per cell, 130 cells across the pupil; 29.6 ms"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"r₀ and seeing at λ (diffraction λ/D)",
+"33.7 cm; seeing 0.91″ (48 mas)"
+],
+[
+"Deformable mirror",
+"7 × 7, 37 in the pupil; pitch d = 94.4 cm, d/r₀ = 2.80"
+],
+[
+"Loop",
+"640 Hz: delay 1.56 ms; τ₀ = 0.314 r₀/v = 7.8 ms"
+],
+[
+"Guide star",
+"laser at 90 km: footprint of 6.23 m in the layer (cone effect); tip-tilt not corrected"
+],
+[
+"Isoplanatic angle θ₀ = 0.314 r₀/h",
+"4.2″ (layer at 5.2 km); common footprints: 89%"
+],
+[
+"Model budget (rad² at λ)",
+"fitting 1.561 + delay 0.069 = 1.630; Strehl exp(−σ²) = 0.196 (cone and tip-tilt: simulated only)"
+],
+[
+"Simulated residual",
+"1 212 nm rms, 24.794 rad² (without AO: 46.3 rad²)"
+],
+[
+"Simulated Strehl (peak)",
+"0.026 without AO → 0.133 with AO (Maréchal on the residual: 0.000); peak 144 mas from the centre"
+],
+[
+"Simulation assumptions",
+"one frozen layer at h; sensor without noise or aliasing; ideal mirror up to 1/(2d); delay 1/f"
+],
+[
+"Sampling, simulated time",
+"5.16 cm per cell, 130 cells across the pupil; 59.2 ms"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"r₀ and seeing at λ (diffraction λ/D)",
+"71.0 cm; seeing 0.62″ (55 mas)"
+],
+[
+"Deformable mirror",
+"20 × 20, 316 in the pupil; pitch d = 41.0 cm, d/r₀ = 0.58"
+],
+[
+"Loop",
+"1 000 Hz: delay 1.00 ms; τ₀ = 0.314 r₀/v = 22.3 ms"
+],
+[
+"Guide star",
+"natural, 0.0″ from the target"
+],
+[
+"Isoplanatic angle θ₀ = 0.314 r₀/h",
+"15.3″ (layer at 3.0 km); common footprints: 100%"
+],
+[
+"Model budget (rad² at λ)",
+"fitting 0.112 + delay 0.006 + anisoplanatism 0.000 = 0.118; Strehl exp(−σ²) = 0.889"
+],
+[
+"Simulated residual",
+"111 nm rms, 0.101 rad² (without AO: 18.8 rad²)"
+],
+[
+"Simulated Strehl (peak)",
+"0.036 without AO → 0.904 with AO (Maréchal on the residual: 0.904); peak 0.0 mas from the centre"
+],
+[
+"Simulation assumptions",
+"one frozen layer at h; sensor without noise or aliasing; ideal mirror up to 1/(2d); delay 1/f"
+],
+[
+"Sampling, simulated time",
+"6.41 cm per cell, 130 cells across the pupil; 0.0 ms"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Animation speed, from 0.1 to 10 times the normal speed (logarithmic scale).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Speed",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "From 50 cm to 8.2 m (a VLT unit telescope). The larger the telescope compared with r₀, the more actuators are needed for the same correction.",
+"cle": "d",
+"dec": 2,
+"defaut": 8.2,
+"libelle": "Telescope diameter D",
+"log": true,
+"maxi": 8.2,
+"mini": 0.5,
+"type": "curseur",
+"unite": "m",
+"valeur": 8.2
+},
+{
+"aide": "Size of the turbulence “cells” at 500 nm: 12 cm by default, the value used in the course (mean seeing of the VLT). At the chosen wavelength, r₀ grows as λ to the power 6/5.",
+"cle": "r0",
+"dec": 1,
+"defaut": 12.0,
+"libelle": "Fried parameter r₀ (at 500 nm)",
+"log": true,
+"maxi": 40.0,
+"mini": 3.0,
+"type": "curseur",
+"unite": "cm",
+"valeur": 12.0
+},
+{
+"aide": "From 0.5 µm (visible) to 2.2 µm (K band). The three errors of the budget vary as 1/λ²: the correction is much better in the infrared, where adaptive optics first took hold.",
+"cle": "lambda",
+"dec": 2,
+"defaut": 2.2,
+"libelle": "Wavelength λ",
+"log": true,
+"maxi": 2.2,
+"mini": 0.5,
+"type": "curseur",
+"unite": "µm",
+"valeur": 2.2
+},
+{
+"aide": "The deformable mirror has n × n actuators, the sensor as many lenslets (assumption: one subaperture per actuator). The mirror only corrects details larger than twice the actuator spacing d (spatial frequencies up to 1/(2d)). For comparison, the deformable secondary mirror of the VLT unit telescope UT4 has 1 170 actuators (ESO).",
+"cle": "actionneurs",
+"dec": 0,
+"defaut": 20.0,
+"libelle": "Actuators across the diameter n",
+"log": false,
+"maxi": 40.0,
+"mini": 2.0,
+"type": "curseur",
+"unite": "",
+"valeur": 20.0
+},
+{
+"aide": "Number of corrections per second (the course: about 1 000). Assumption: the correction applied is the one measured one period earlier (delay τ = 1/f); it must stay small compared with the coherence time τ₀.",
+"cle": "frequence",
+"dec": 0,
+"defaut": 1000.0,
+"libelle": "Loop frequency",
+"log": true,
+"maxi": 3000.0,
+"mini": 50.0,
+"type": "curseur",
+"unite": "Hz",
+"valeur": 1000.0
+},
+{
+"aide": "Speed of the turbulent layer (a single frozen layer: Taylor’s hypothesis; 10 m·s⁻¹ is an order of magnitude). Time runs 50 times slower than in reality: 1 s of animation = 20 ms.",
+"cle": "vent",
+"dec": 1,
+"defaut": 10.0,
+"libelle": "Wind v",
+"log": false,
+"maxi": 30.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "m·s⁻¹",
+"valeur": 10.0
+},
+{
+"aide": "Angular distance between the target and the natural guide star (with the laser: the star that gives the tip-tilt). Beyond the isoplanatic angle θ₀, it no longer probes the same turbulence: the correction degrades (anisoplanatism).",
+"cle": "theta",
+"dec": 1,
+"defaut": 0.0,
+"libelle": "Natural star distance θ",
+"log": false,
+"maxi": 60.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "″",
+"valeur": 0.0
+},
+{
+"aide": "Assumption: all the turbulence in a single layer at this altitude (3 km by default, an order of magnitude, not a measurement). It sets θ₀ = 0.314 r₀/h and the cone effect of the laser star.",
+"cle": "h",
+"dec": 1,
+"defaut": 3.0,
+"libelle": "Altitude of the turbulent layer h",
+"log": false,
+"maxi": 15.0,
+"mini": 0.5,
+"type": "curseur",
+"unite": "km",
+"valeur": 3.0
+},
+{
+"aide": "A natural star at θ from the target, or a laser star lit in the sodium layer, at 90 km, above the telescope.",
+"cle": "guide",
+"defaut": "naturelle",
+"options": [
+[
+"natural",
+"naturelle"
+],
+[
+"sodium laser (90 km)",
+"laser"
+]
+],
+"type": "choix"
+},
+{
+"aide": "With the laser only. The upgoing beam crosses the same turbulence as the light coming back down: the overall tilt measured on the laser star is meaningless. A natural star is needed, even a faint one, at θ from the target; without it, the corrected image stays sharp but dances around the centre.",
+"cle": "tiptilt",
+"defaut": true,
+"libelle": "Natural star for the tip-tilt",
+"type": "coche"
+},
+{
+"aide": "Shows three decades of intensity (otherwise: square root of the intensity); each image is scaled to its own maximum.",
+"cle": "etirer",
+"defaut": false,
+"libelle": "Logarithmic scale",
+"type": "coche"
+}
+]
+},
+"fr": {
+"etapes": [
+[
+"creation",
+[
+[
+"r₀ et seeing à λ (diffraction λ/D)",
+"71,0 cm ; seeing 0,62″ (55 mas)"
+],
+[
+"Miroir déformable",
+"20 × 20, 316 dans la pupille ; pas d = 41,0 cm, d/r₀ = 0,58"
+],
+[
+"Boucle",
+"1 000 Hz : retard 1,00 ms ; τ₀ = 0,314 r₀/v = 22,3 ms"
+],
+[
+"Étoile guide",
+"naturelle, à 0,0″ de la cible"
+],
+[
+"Angle isoplanétique θ₀ = 0,314 r₀/h",
+"15,3″ (couche à 3,0 km) ; empreintes communes : 100 %"
+],
+[
+"Bilan du modèle (rad² à λ)",
+"fitting 0,112 + retard 0,006 + anisoplanétisme 0,000 = 0,118 ; Strehl exp(−σ²) = 0,889"
+],
+[
+"Résidu simulé",
+"111 nm rms, 0,101 rad² (sans OA : 18,8 rad²)"
+],
+[
+"Strehl simulé (pic)",
+"0,036 sans OA → 0,904 avec OA (Maréchal sur le résidu : 0,904) ; pic à 0,0 mas du centre"
+],
+[
+"Hypothèses de la simulation",
+"une couche figée à h ; analyseur sans bruit ni repliement ; miroir idéal jusqu’à 1/(2d) ; retard 1/f"
+],
+[
+"Échantillonnage, temps simulé",
+"6,41 cm par case, 130 cases sur la pupille ; 0,0 ms"
+]
+]
+],
+[
+"pas",
+[
+[
+"r₀ et seeing à λ (diffraction λ/D)",
+"71,0 cm ; seeing 0,62″ (55 mas)"
+],
+[
+"Miroir déformable",
+"20 × 20, 316 dans la pupille ; pas d = 41,0 cm, d/r₀ = 0,58"
+],
+[
+"Boucle",
+"1 000 Hz : retard 1,00 ms ; τ₀ = 0,314 r₀/v = 22,3 ms"
+],
+[
+"Étoile guide",
+"naturelle, à 0,0″ de la cible"
+],
+[
+"Angle isoplanétique θ₀ = 0,314 r₀/h",
+"15,3″ (couche à 3,0 km) ; empreintes communes : 100 %"
+],
+[
+"Bilan du modèle (rad² à λ)",
+"fitting 0,112 + retard 0,006 + anisoplanétisme 0,000 = 0,118 ; Strehl exp(−σ²) = 0,889"
+],
+[
+"Résidu simulé",
+"105 nm rms, 0,089 rad² (sans OA : 19,1 rad²)"
+],
+[
+"Strehl simulé (pic)",
+"0,037 sans OA → 0,914 avec OA (Maréchal sur le résidu : 0,914) ; pic à 0,0 mas du centre"
+],
+[
+"Hypothèses de la simulation",
+"une couche figée à h ; analyseur sans bruit ni repliement ; miroir idéal jusqu’à 1/(2d) ; retard 1/f"
+],
+[
+"Échantillonnage, temps simulé",
+"6,41 cm par case, 130 cases sur la pupille ; 29,6 ms"
+]
+]
+],
+[
+"reglages",
+[
+[
+"r₀ et seeing à λ (diffraction λ/D)",
+"33,7 cm ; seeing 0,91″ (48 mas)"
+],
+[
+"Miroir déformable",
+"7 × 7, 37 dans la pupille ; pas d = 94,4 cm, d/r₀ = 2,80"
+],
+[
+"Boucle",
+"640 Hz : retard 1,56 ms ; τ₀ = 0,314 r₀/v = 7,8 ms"
+],
+[
+"Étoile guide",
+"laser à 90 km : empreinte de 6,23 m dans la couche (effet de cône) ; tip-tilt non corrigé"
+],
+[
+"Angle isoplanétique θ₀ = 0,314 r₀/h",
+"4,2″ (couche à 5,2 km) ; empreintes communes : 89 %"
+],
+[
+"Bilan du modèle (rad² à λ)",
+"fitting 1,561 + retard 0,069 = 1,630 ; Strehl exp(−σ²) = 0,196 (cône et tip-tilt : simulés seulement)"
+],
+[
+"Résidu simulé",
+"1 212 nm rms, 24,760 rad² (sans OA : 46,5 rad²)"
+],
+[
+"Strehl simulé (pic)",
+"0,020 sans OA → 0,141 avec OA (Maréchal sur le résidu : 0,000) ; pic à 145 mas du centre"
+],
+[
+"Hypothèses de la simulation",
+"une couche figée à h ; analyseur sans bruit ni repliement ; miroir idéal jusqu’à 1/(2d) ; retard 1/f"
+],
+[
+"Échantillonnage, temps simulé",
+"5,16 cm par case, 130 cases sur la pupille ; 29,6 ms"
+]
+]
+],
+[
+"reglages_pas",
+[
+[
+"r₀ et seeing à λ (diffraction λ/D)",
+"33,7 cm ; seeing 0,91″ (48 mas)"
+],
+[
+"Miroir déformable",
+"7 × 7, 37 dans la pupille ; pas d = 94,4 cm, d/r₀ = 2,80"
+],
+[
+"Boucle",
+"640 Hz : retard 1,56 ms ; τ₀ = 0,314 r₀/v = 7,8 ms"
+],
+[
+"Étoile guide",
+"laser à 90 km : empreinte de 6,23 m dans la couche (effet de cône) ; tip-tilt non corrigé"
+],
+[
+"Angle isoplanétique θ₀ = 0,314 r₀/h",
+"4,2″ (couche à 5,2 km) ; empreintes communes : 89 %"
+],
+[
+"Bilan du modèle (rad² à λ)",
+"fitting 1,561 + retard 0,069 = 1,630 ; Strehl exp(−σ²) = 0,196 (cône et tip-tilt : simulés seulement)"
+],
+[
+"Résidu simulé",
+"1 212 nm rms, 24,794 rad² (sans OA : 46,3 rad²)"
+],
+[
+"Strehl simulé (pic)",
+"0,026 sans OA → 0,133 avec OA (Maréchal sur le résidu : 0,000) ; pic à 144 mas du centre"
+],
+[
+"Hypothèses de la simulation",
+"une couche figée à h ; analyseur sans bruit ni repliement ; miroir idéal jusqu’à 1/(2d) ; retard 1/f"
+],
+[
+"Échantillonnage, temps simulé",
+"5,16 cm par case, 130 cases sur la pupille ; 59,2 ms"
+]
+]
+],
+[
+"reinitialiser",
+[
+[
+"r₀ et seeing à λ (diffraction λ/D)",
+"71,0 cm ; seeing 0,62″ (55 mas)"
+],
+[
+"Miroir déformable",
+"20 × 20, 316 dans la pupille ; pas d = 41,0 cm, d/r₀ = 0,58"
+],
+[
+"Boucle",
+"1 000 Hz : retard 1,00 ms ; τ₀ = 0,314 r₀/v = 22,3 ms"
+],
+[
+"Étoile guide",
+"naturelle, à 0,0″ de la cible"
+],
+[
+"Angle isoplanétique θ₀ = 0,314 r₀/h",
+"15,3″ (couche à 3,0 km) ; empreintes communes : 100 %"
+],
+[
+"Bilan du modèle (rad² à λ)",
+"fitting 0,112 + retard 0,006 + anisoplanétisme 0,000 = 0,118 ; Strehl exp(−σ²) = 0,889"
+],
+[
+"Résidu simulé",
+"111 nm rms, 0,101 rad² (sans OA : 18,8 rad²)"
+],
+[
+"Strehl simulé (pic)",
+"0,036 sans OA → 0,904 avec OA (Maréchal sur le résidu : 0,904) ; pic à 0,0 mas du centre"
+],
+[
+"Hypothèses de la simulation",
+"une couche figée à h ; analyseur sans bruit ni repliement ; miroir idéal jusqu’à 1/(2d) ; retard 1/f"
+],
+[
+"Échantillonnage, temps simulé",
+"6,41 cm par case, 130 cases sur la pupille ; 0,0 ms"
+]
+]
+]
+],
+"reglages": [
+{
+"aide": "Vitesse de l’animation, de 0,1 à 10 fois la vitesse normale (échelle logarithmique).",
+"cle": "vitesse",
+"dec": 2,
+"defaut": 1.0,
+"libelle": "Vitesse",
+"log": true,
+"maxi": 10.0,
+"mini": 0.1,
+"type": "curseur",
+"unite": "×",
+"valeur": 1.0
+},
+{
+"aide": "De 50 cm à 8,2 m (un télescope du VLT). Plus le télescope est grand devant r₀, plus il faut d’actionneurs pour une même correction.",
+"cle": "d",
+"dec": 2,
+"defaut": 8.2,
+"libelle": "Diamètre du télescope D",
+"log": true,
+"maxi": 8.2,
+"mini": 0.5,
+"type": "curseur",
+"unite": "m",
+"valeur": 8.2
+},
+{
+"aide": "Taille des « cellules » de turbulence à 500 nm : 12 cm par défaut, la valeur du cours (seeing moyen du VLT). À la longueur d’onde choisie, r₀ croît comme λ à la puissance 6/5.",
+"cle": "r0",
+"dec": 1,
+"defaut": 12.0,
+"libelle": "Paramètre de Fried r₀ (à 500 nm)",
+"log": true,
+"maxi": 40.0,
+"mini": 3.0,
+"type": "curseur",
+"unite": "cm",
+"valeur": 12.0
+},
+{
+"aide": "De 0,5 µm (visible) à 2,2 µm (bande K). Les trois erreurs du bilan varient comme 1/λ² : la correction est bien meilleure dans l’infrarouge, où l’optique adaptative s’est d’abord imposée.",
+"cle": "lambda",
+"dec": 2,
+"defaut": 2.2,
+"libelle": "Longueur d’onde λ",
+"log": true,
+"maxi": 2.2,
+"mini": 0.5,
+"type": "curseur",
+"unite": "µm",
+"valeur": 2.2
+},
+{
+"aide": "Le miroir déformable a n × n actionneurs, l’analyseur autant de micro-lentilles (hypothèse : une sous-pupille par actionneur). Le miroir ne corrige que les détails plus grands que deux fois l’écart d entre actionneurs (fréquences spatiales jusqu’à 1/(2d)). Pour comparaison, le miroir secondaire déformable du télescope UT4 du VLT a 1 170 actionneurs (ESO).",
+"cle": "actionneurs",
+"dec": 0,
+"defaut": 20.0,
+"libelle": "Actionneurs sur un diamètre n",
+"log": false,
+"maxi": 40.0,
+"mini": 2.0,
+"type": "curseur",
+"unite": "",
+"valeur": 20.0
+},
+{
+"aide": "Nombre de corrections par seconde (le cours : environ 1 000). Hypothèse : la correction appliquée est celle mesurée une période plus tôt (retard τ = 1/f) ; elle doit rester petite devant le temps de cohérence τ₀.",
+"cle": "frequence",
+"dec": 0,
+"defaut": 1000.0,
+"libelle": "Fréquence de la boucle",
+"log": true,
+"maxi": 3000.0,
+"mini": 50.0,
+"type": "curseur",
+"unite": "Hz",
+"valeur": 1000.0
+},
+{
+"aide": "Vitesse de la couche turbulente (une seule couche, figée : hypothèse de Taylor ; 10 m·s⁻¹ est un ordre de grandeur). Le temps défile 50 fois moins vite qu’en vrai : 1 s d’animation = 20 ms.",
+"cle": "vent",
+"dec": 1,
+"defaut": 10.0,
+"libelle": "Vent v",
+"log": false,
+"maxi": 30.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "m·s⁻¹",
+"valeur": 10.0
+},
+{
+"aide": "Écart angulaire entre la cible et l’étoile guide naturelle (avec le laser : l’étoile qui donne le tip-tilt). Au-delà de l’angle isoplanétique θ₀, elle ne sonde plus la même turbulence : la correction se dégrade (anisoplanétisme).",
+"cle": "theta",
+"dec": 1,
+"defaut": 0.0,
+"libelle": "Distance de l’étoile naturelle θ",
+"log": false,
+"maxi": 60.0,
+"mini": 0.0,
+"type": "curseur",
+"unite": "″",
+"valeur": 0.0
+},
+{
+"aide": "Hypothèse : toute la turbulence dans une seule couche à cette altitude (3 km par défaut, un ordre de grandeur, pas une mesure). Elle fixe θ₀ = 0,314 r₀/h et l’effet de cône de l’étoile laser.",
+"cle": "h",
+"dec": 1,
+"defaut": 3.0,
+"libelle": "Altitude de la couche turbulente h",
+"log": false,
+"maxi": 15.0,
+"mini": 0.5,
+"type": "curseur",
+"unite": "km",
+"valeur": 3.0
+},
+{
+"aide": "Une étoile naturelle à θ de la cible, ou une étoile laser allumée dans la couche de sodium, à 90 km, au-dessus du télescope.",
+"cle": "guide",
+"defaut": "naturelle",
+"options": [
+[
+"naturelle",
+"naturelle"
+],
+[
+"laser sodium (90 km)",
+"laser"
+]
+],
+"type": "choix"
+},
+{
+"aide": "Avec le laser seulement. Le faisceau montant traverse la même turbulence que la lumière qui redescend : le basculement d’ensemble mesuré sur l’étoile laser n’a pas de sens. Il faut une étoile naturelle, même faible, à θ de la cible ; sans elle, l’image corrigée reste nette mais danse autour du centre.",
+"cle": "tiptilt",
+"defaut": true,
+"libelle": "Étoile naturelle pour le tip-tilt",
+"type": "coche"
+},
+{
+"aide": "Montre trois décades d’intensité (sinon : racine carrée de l’intensité) ; chaque image est rapportée à son propre maximum.",
+"cle": "etirer",
+"defaut": false,
+"libelle": "Échelle logarithmique",
+"type": "coche"
+}
+]
+},
+"lecture_au_depart": true
+},
 "aediagram": {
 "animee": true,
 "changements": [

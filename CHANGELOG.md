@@ -4,6 +4,16 @@
 
 ## Non publié
 
+- **Optique adaptative et étoile laser** (Télescopes, 120 animations), jumelle de la nouvelle animation
+  `adaptiveoptics` de Coupole (mêmes valeurs au caractère près ; cours « Ondes et instruments », transparents
+  III.20-III.36). Écran de Kolmogorov de `seeing`, analyseur de Shack-Hartmann, miroir déformable à n × n actionneurs,
+  front d'onde corrigé ; image sans et avec optique adaptative (Strehl) selon les actionneurs, la fréquence de la
+  boucle et λ ; bilan classique (fitting, retard, anisoplanétisme, Maréchal) comparé à la simulation ; étoile laser
+  sodium : effet de cône et tip-tilt.
+- Tests : `tests/unit/optique_adaptative.test.ts` (noyau identique à celui de Coupole et à SageMath, durées),
+  `outils/references_optique_adaptative.py` → `tests/references/optique_adaptative_reference.json` +
+  `optique_adaptative_sage.json`. La fiche `telescopes_resolution` et le module « Télescopes » listent l'animation
+  (le module oubliait aussi `telescopefoci`).
 - **Foyers et trains de miroirs** (Télescopes, 119 animations), jumelle de la nouvelle animation `telescopefoci` de
   Coupole (mêmes valeurs au caractère près ; cours « Ondes et instruments », thèmes II.36-II.43). Un télescope du VLT
   à l'échelle et ses foyers primaire, Cassegrain, Nasmyth et coudé (VLT Reports 58 et 61), focales recalculées
@@ -613,6 +623,15 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 
 ## Unreleased
 
+- **Adaptive Optics and Laser Guide Star** (Telescopes, 120 animations), twin of Coupole's new `adaptiveoptics`
+  animation (same values to the character; “Waves and instruments” course, slides III.20-III.36). Kolmogorov screen of
+  `seeing`, Shack-Hartmann sensor, deformable mirror with n × n actuators, corrected wavefront; image without and with
+  adaptive optics (Strehl) depending on the actuators, the loop frequency and λ; classical budget (fitting, delay,
+  anisoplanatism, Maréchal) compared with the simulation; sodium laser star: cone effect and tip-tilt.
+- Tests: `tests/unit/optique_adaptative.test.ts` (kernel identical to Coupole's and to SageMath, timings),
+  `outils/references_optique_adaptative.py` → `tests/references/optique_adaptative_reference.json` +
+  `optique_adaptative_sage.json`. The `telescopes_resolution` outline and the “Telescopes” module list the animation
+  (the module was also missing `telescopefoci`).
 - **Telescope Foci and Mirror Trains** (Telescopes, 119 animations), twin of Coupole's new `telescopefoci` animation
   (same values to the character; “Waves and instruments” course, themes II.36-II.43). A VLT unit telescope to scale
   and its prime, Cassegrain, Nasmyth and coudé foci (VLT Reports 58 and 61), recomputed focal lengths compared with

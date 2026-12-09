@@ -446,3 +446,19 @@ Déduit / deduced: réflectivité visible de l'argent protégé 0,939 = √(0,75
 borne inférieure. Choix de dessin ou de modèle / drawing or modelling choices: trou de M1 schématique, diagonale du
 Newton à 5 m du foyer, foyer primaire traité comme le Cassegrain pour la rotation, latitude −24,62° (Paranal
 arrondi), focale du coudé publiée (non recalculée), rayons dans le plan méridien. Détail : NOTICE de Coupole.
+
+Optique adaptative et étoile laser / Adaptive Optics and Laser Guide Star (src/calc/optique_adaptative.ts, src/anim/animations/optique_adaptative.ts)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+Jumelle d'une animation propre à Coupole ; code, dessins, textes propres / twin of Coupole's own animation. Écran de
+« Seeing contre diffraction » (src/calc/turbulence.ts), FFT de src/calc/pupille.ts. Formules citées (vérifiées par
+SageMath : outils/verif_anim/optique_adaptative_verif.sage de Coupole) / quoted formulas:
+  - Noll (1976), J. Opt. Soc. Am. 66, 207 : spectre de Kolmogorov de la phase ;
+  - Fried (1966) : D(r) = 6,88 (r/r₀)^(5/3) ; Fried (1982), J. Opt. Soc. Am. 72, 52 : θ₀ = 0,314 r₀/h ;
+  - Fried (1990), J. Opt. Soc. Am. A 7, 1224, et Roddier (dir.), « Adaptive Optics in Astronomy » (1999) :
+    σ² = (τ/τ₀)^(5/3), τ₀ = 0,314 r₀/v ;
+  - Hardy, « Adaptive Optics for Astronomical Telescopes » (1998), p. 196 : fitting ≈ 0,28 (d/r₀)^(5/3) ; filtre idéal
+    0,274 (Sage) ; loi de Maréchal exp(−σ²) ;
+  - couche de sodium à 90 km (cours, III.27) ; ESO : 1 170 actionneurs du secondaire déformable de l'UT4 (aide du
+    réglage) ; communiqué eso1613 (2016) : quatre lasers de 22 W.
+Hypothèses (affichées) / assumptions (shown): une couche figée à h, analyseur sans bruit ni repliement, miroir idéal
+jusqu'à 1/(2d), retard 1/f, étoile laser au-dessus du centre de la pupille. Détail et limites : NOTICE de Coupole.

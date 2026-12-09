@@ -1007,3 +1007,15 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
   et courbes de rotation bien sous 100 ms).
 - « Ce qu'il faut voir » FR/EN, comptes 119, fiche `telescopes_telescopes` réimportée, `recherche_cas.json`, NOTICE,
   CHANGELOG, README.
+
+## 09/12/2026 — « Optique adaptative et étoile laser » (`adaptiveoptics`, 120 animations, non publié)
+- Jumelle de la nouvelle animation de Coupole : `src/calc/optique_adaptative.ts` (noyau identique au caractère près :
+  partie basse de l'écran par FFT élaguée — seules les colonnes kx² ≤ kc² — en cache, échantillonnage bilinéaire,
+  plans pondérés, bilan Hardy/Fried/Maréchal), `src/anim/animations/optique_adaptative.ts` (8 panneaux en 2 × 4 ou
+  4 × 2), texte « Ce qu'il faut voir » dans `src/i18n/a_voir_suite.ts`, textes et catalogue réexportés
+  (`exporter_coupole.py`).
+- Tests : `tests/unit/optique_adaptative.test.ts` (11 : noyau contre `optique_adaptative_reference.json` produit par
+  `outils/references_optique_adaptative.py` dans le conteneur de Coupole, contre `optique_adaptative_sage.json`,
+  comportements, durées) ; `references_animations.py /src adaptiveoptics` ; comptes 120 et « vingt-trois ».
+- `importer_contenu.py` : `telescopefoci` (oublié) et `adaptiveoptics` dans le module « Télescopes ».
+- Performance : pire opération 91 ms (nouveau filtre + images à 8,2 m / 0,5 µm), 16 ms par pas de temps.

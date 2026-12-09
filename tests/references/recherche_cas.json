@@ -1886,8 +1886,8 @@
   ]
  },
  "reel": {
-  "documents": 849,
-  "vocabulaire": 5946,
+  "documents": 850,
+  "vocabulaire": 5973,
   "requetes": [
    [
     "seasons",
@@ -6133,8 +6133,8 @@
       ]
      },
      {
-      "g": "question",
-      "id": "ca_telescopes_hubbletelescope",
+      "g": "animation",
+      "id": "adaptiveoptics",
       "n": 1,
       "score": 10,
       "mots": [
@@ -6143,7 +6143,7 @@
      },
      {
       "g": "question",
-      "id": "ca_telescopes_sphericalaberration",
+      "id": "ca_telescopes_hubbletelescope",
       "n": 1,
       "score": 10,
       "mots": [
@@ -6215,8 +6215,8 @@
       ]
      },
      {
-      "g": "question",
-      "id": "ca_telescopes_hubbletelescope",
+      "g": "animation",
+      "id": "adaptiveoptics",
       "n": 1,
       "score": 10,
       "mots": [
@@ -6225,7 +6225,7 @@
      },
      {
       "g": "question",
-      "id": "ca_telescopes_sphericalaberration",
+      "id": "ca_telescopes_hubbletelescope",
       "n": 1,
       "score": 10,
       "mots": [
@@ -6265,6 +6265,15 @@
       "id": "telescopes_resolution",
       "n": 1,
       "score": 20,
+      "mots": [
+       "turbulence"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "adaptiveoptics",
+      "n": 1,
+      "score": 10,
       "mots": [
        "turbulence"
       ]
@@ -6384,6 +6393,15 @@
    [
     "kolmogorov",
     [
+     {
+      "g": "animation",
+      "id": "adaptiveoptics",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "kolmogorov"
+      ]
+     },
      {
       "g": "animation",
       "id": "seeing",
@@ -6723,6 +6741,365 @@
       "score": 33,
       "mots": [
        "rotation"
+      ]
+     }
+    ]
+   ],
+   [
+    "optique adaptative",
+    [
+     {
+      "g": "animation",
+      "id": "adaptiveoptics",
+      "n": 2,
+      "score": 68,
+      "mots": [
+       "adaptative",
+       "adaptive",
+       "optique"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_resolution",
+      "n": 2,
+      "score": 40,
+      "mots": [
+       "adaptative",
+       "adaptive",
+       "optique"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_binaryvariablestars_demolitionderby",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "optique"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "opticaldoublesandvisualbinaries",
+      "n": 1,
+      "score": 31,
+      "mots": [
+       "optique"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_refraction3",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "optique"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_synthese_ouverture",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "optique"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "optique"
+      ]
+     }
+    ]
+   ],
+   [
+    "adaptive optics",
+    [
+     {
+      "g": "animation",
+      "id": "adaptiveoptics",
+      "n": 2,
+      "score": 68,
+      "mots": [
+       "adaptative",
+       "adaptive",
+       "adaptiveoptics",
+       "optics"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_resolution",
+      "n": 2,
+      "score": 40,
+      "mots": [
+       "adaptative",
+       "adaptive",
+       "optics"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "telescopes_synthese_ouverture",
+      "n": 1,
+      "score": 20,
+      "mots": [
+       "optics"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_intro_specialunits",
+      "n": 1,
+      "score": 18,
+      "mots": [
+       "adaptees"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "aperturesynthesis",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "optics"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "antikythera",
+      "n": 1,
+      "score": 5,
+      "mots": [
+       "adapted",
+       "adaptee"
+      ]
+     }
+    ]
+   ],
+   [
+    "étoile laser",
+    [
+     {
+      "g": "animation",
+      "id": "adaptiveoptics",
+      "n": 2,
+      "score": 68,
+      "mots": [
+       "etoile",
+       "laser",
+       "layer"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_ancientastro_heliacalrising",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "etoile",
+       "later"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_ancientastro_horizontozenith",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "etoiles",
+       "later"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_solarsystemdebris_occultationconclusions",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "etoile",
+       "later"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_pnlifetime",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "etoiles",
+       "layers"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_pnmetals",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "etoile",
+       "layers"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "sunsolarenergy_ideal_gas",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "etoile",
+       "layers"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "hydrostaticequilibrium",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "etoile",
+       "layer",
+       "layers"
+      ]
+     }
+    ]
+   ],
+   [
+    "laser guide star",
+    [
+     {
+      "g": "animation",
+      "id": "adaptiveoptics",
+      "n": 3,
+      "score": 99,
+      "mots": [
+       "guide",
+       "laser",
+       "layer",
+       "star"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_ancientastro_heliacalrising",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "later",
+       "star"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_ancientastro_horizontozenith",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "later",
+       "stars"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_solarsystemdebris_occultationconclusions",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "later",
+       "star"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_pnlifetime",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "layers",
+       "stars"
+      ]
+     },
+     {
+      "g": "question",
+      "id": "ca_stellarevolution_pnmetals",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "layers",
+       "star"
+      ]
+     },
+     {
+      "g": "fiche",
+      "id": "sunsolarenergy_ideal_gas",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "layers",
+       "star"
+      ]
+     },
+     {
+      "g": "image",
+      "id": "hydrostaticequilibrium",
+      "n": 2,
+      "score": 17,
+      "mots": [
+       "layer",
+       "layers",
+       "star"
+      ]
+     }
+    ]
+   ],
+   [
+    "shack-hartmann",
+    [
+     {
+      "g": "animation",
+      "id": "adaptiveoptics",
+      "n": 2,
+      "score": 20,
+      "mots": [
+       "hartmann",
+       "shack"
+      ]
+     }
+    ]
+   ],
+   [
+    "strehl",
+    [
+     {
+      "g": "animation",
+      "id": "adaptiveoptics",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "strehl"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "jwstmirrors",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "strehl"
+      ]
+     },
+     {
+      "g": "animation",
+      "id": "seeing",
+      "n": 1,
+      "score": 10,
+      "mots": [
+       "strehl"
       ]
      }
     ]

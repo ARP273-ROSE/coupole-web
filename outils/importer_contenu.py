@@ -33,7 +33,8 @@ SORTIE = ICI / 'public' / 'contenu'
 # Animations propres à Coupole ajoutées aux modules de ClassAction (l'original ne les connaît pas) : module → ids
 ANIMATIONS_AJOUTEES = {'renaissance': ['gravityorbits', 'newtoncannon', 'orbitalelements', 'hohmann', 'kozai',
                                        'lagrange', 'gravityassist', 'resonances', 'roche'],
-                       'telescopes': ['resolution', 'interferometry', 'aperturesynthesis', 'jwstmirrors', 'seeing'],
+                       'telescopes': ['resolution', 'interferometry', 'aperturesynthesis', 'jwstmirrors', 'seeing',
+                                      'telescopefoci', 'adaptiveoptics'],
                        'solarsystemdebris': ['meteorradiant', 'occultation', 'aediagram', 'impactcrater',
                                              'secularprecession', 'meteoroidtrails'],
                        'lunarcycles': ['libration'], 'coordsmotion': ['precession'], 'solar': ['mutualevents']}
