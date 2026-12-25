@@ -260,7 +260,8 @@ export function pageTrouNoir(): Page {
   let image = 0;
   let detruit = false;
   let dernier = 0;
-  let dernierDessin = 0;             // instant de la dernière image commandée à la carte graphique
+  let dernierDessin = 0;             // instant où l'image en cours de calcul a été commandée (0 : aucune)
+  let reposJusqua = 0;               // instant avant lequel on ne commande pas d'autre image (carte trop lente)
   let echelle = 0.35;                  // part de la résolution de l'écran réellement calculée : on part bas, on affine
   let duree = 1 / IMAGES_PAR_S_VISEES;
   let compte = 0;
@@ -669,8 +670,16 @@ export function pageTrouNoir(): Page {
     // proportionnel au nombre de pixels) ; sinon par petites touches.  Tant que l'image précédente n'est pas finie, on
     // n'en commande pas d'autre (le mouvement, lui, continue).
     const cible = 1 / IMAGES_PAR_S_VISEES;
-    const libre = rendu.pret();
-    if (libre && dernierDessin) duree += 0.3 * (Math.min((t - dernierDessin) / 1000, 2) - duree);
+    // Une image qui coûte plus d'un dixième de seconde est suivie d'un repos aussi long : sinon la carte (ou le
+    // processeur qui en tient lieu) ne fait plus que cela, et défilement comme boutons ne répondent plus.
+    const finie = rendu.pret();
+    if (finie && dernierDessin) {
+      const cout = Math.min(t - dernierDessin, 2000);
+      duree += 0.3 * (cout / 1000 - duree);
+      reposJusqua = cout > 100 ? t + cout : 0;
+      dernierDessin = 0;
+    }
+    const libre = finie && t >= reposJusqua;
     if (libre) dernierDessin = t;
     if (libre && ++compte % 5 === 0) {
       if (duree > 2 * cible && echelle > ECHELLE_MIN) echelle = Math.max(echelle * Math.max(0.4, Math.sqrt(cible / duree)), ECHELLE_MIN);

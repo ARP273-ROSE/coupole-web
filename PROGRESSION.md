@@ -1177,3 +1177,12 @@ du pilotage (« je galère »), meilleur rendu des effets relativistes.
   p. 12, Hummel et al. 2013, Earth Impact Database, Hildebrand et al. 1991 ; NOTICE complété.
 - `animations.json` régénéré pour les 11 animations touchées, `recherche_cas.json` recopié de Coupole ;
   `tests/unit/audit_physique.test.ts` (+11). Vitest 1 625/1 625, tsc.
+
+## 25/12/2026 — page du trou noir : repos entre deux images coûteuses
+
+- Constat : l'intégration dépassait le délai de 180 s sur la tablette Chromium (2 essais sur 503) depuis l'ajout de la
+  Voie lactée : sans carte graphique, les images s'enchaînaient sans pause et la page ne répondait plus.
+- Correction (`src/app/page_trou_noir.ts`) : une image qui coûte plus d'un dixième de seconde est suivie d'un repos de
+  même durée ; le coût est mesuré de la commande à la fin du calcul. Rien ne change sur une machine rapide.
+- Mesuré sur deux cœurs, sans carte graphique : 41 s au lieu de 126 s et 42 s au lieu de 138 s pour les deux essais.
+- Même contenu porté dans l'application de bureau Ergosphère 0.2.0, publiée ce jour.
