@@ -981,6 +981,29 @@ Demande : porter dans Coupole Web le simulateur Ergosphère ; première étape r
 - Essais : `tests/unit/vol_trou_noir.test.ts` (8), second essai de `tests/e2e/trou_noir.spec.ts`.
 - Non porté d'Ergosphère : pilotage libre (orientation à la main), schémas d'espace-temps, mode voyage, cours par phase.
 
+
+## 25/12/2026 — « Autour d'un trou noir » : école de pilotage, trajectoire prévue, potentiel effectif (en local, pas publié)
+
+Demande de l'utilisateur : audit du vol piloté, physique vérifiée, équations du cours visibles, modes d'apprentissage
+du pilotage (« je galère »), meilleur rendu des effets relativistes.
+
+- **Audit** : la physique du cœur était déjà contrôlée (21 essais contre des formules fermées). Ce qui manquait au
+  pilote : savoir où il va (pas de trajectoire prévue), des commandes selon le mouvement (← → poussaient « de côté »,
+  sens dépendant de l'orbite), l'équation qui décide du mouvement radial, et un parcours guidé.
+- **Cœur d'Ergosphère** : `constantes` (E, L_z, Carter Q ; conservation testée sur une orbite inclinée de Kerr),
+  `sens_du_mouvement`, `prevoir`. Module wasm : `prevoir`, `prevu`, valeurs 40–44, disposition 3 (69,5 Ko).
+- **Page** : `src/relativite/potentiel.ts` (V₊(r), R(r) de Carter, bornes), `src/relativite/ecole_vol.ts` (8 leçons),
+  `src/app/vue_dessus.ts` (tirets de la prévision, `dessinerPotentiel`), repères « cap / arrière » posés sur l'image,
+  verdict « moteurs coupés », équation radiale avec formule = mesure. École : toujours Sgr A*, orbite r = 30.
+- **Rendu** : Voie lactée diffuse (`public/trou-noir/voie_lactee.webp`, 48 Ko, cube NASA réduit à 672 px par face),
+  table couleur → température exportée (`table_inverse`) ; table neutre pour poussières/radio (absentes du web).
+  Piège : sans la seconde ligne de la table, le ciel sortait vert.
+- **Formules** : parenthèses appariées étirées autour des fractions (`fermeture()` dans `panneau_equations.ts`).
+- **Essais** : 1 632 unitaires (dont un vol scripté qui réussit les 8 leçons) ; e2e trou noir sur les 9 projets.
+- **Pas fait** : poussée hors du plan de l'orbite ; leçons autour d'un trou en rotation (ergosphère, entraînement) ;
+  vue arrière ; l'application de bureau (Godot) n'a pas encore l'école ni la trajectoire prévue ; Firefox sans WebGL 2
+  dans les essais (sautés).
+
 ## 09/12/2026 — « Les miroirs du JWST » (`jwstmirrors`, 117 animations, non publié)
 - Jumelle de l'animation de Coupole : `src/calc/pupille.ts` (FFT radix 2 écrite ici, élaguée), `src/calc/jwst_optique.ts`,
   `src/anim/animations/jwst.ts` ; textes exportés de Coupole, références `animations.json` régénérées pour

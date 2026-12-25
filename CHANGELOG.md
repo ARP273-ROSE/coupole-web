@@ -2,6 +2,20 @@
 
 *Français, puis [English](#english).*
 
+## Non publié
+
+- **Autour d’un trou noir : on apprend à piloter.** *École de pilotage* en huit leçons (ne rien faire, freiner pour
+  descendre, arrondir l’orbite, monter, rester sur place, dernière orbite stable, s’échapper, franchir l’horizon) :
+  un but vérifié sur le vol, le geste à faire, et « pourquoi ça marche ». Les flèches ← → ne poussent plus « de côté »
+  mais **freinent** et **accélèrent** dans le sens du mouvement, quel que soit le sens de l’orbite.
+- **Trajectoire prévue** : la chute libre à venir est tracée en tirets sur la vue de dessus, avec son verdict (orbite
+  entre deux rayons, horizon ou surface dans tant de temps de bord, fuite). Repères « cap » et « arrière » sur l’image.
+- **L’équation du mouvement radial, vérifiée en direct** : potentiel effectif V(r) dessiné avec le niveau d’énergie E
+  et les points de rebroussement ; la formule du cours (Schwarzschild) ou de Carter (Kerr, avec L_z et Q) est évaluée et
+  comparée au (dr/dτ)² de la trajectoire intégrée.
+- **Voie lactée** déformée par le trou noir (carte NASA sans étoiles, décalée comme un corps noir), en plus des étoiles.
+- Formules : les parenthèses s’étirent autour des fractions, comme `\left( \right)` en LaTeX.
+
 ## 0.15.0 — 2026-12-09 — Planificateur de nuit des météores, aberrations optiques (127 animations), optique de Fourier à bricoler
 
 - **Les aberrations optiques (Seidel)** (Télescopes), 127 animations, jumelle de la nouvelle animation `aberrations`
@@ -689,6 +703,20 @@ Première version de Coupole Web, la version navigateur des animations d’astro
 ---
 
 ## English
+
+## Unreleased
+
+- **Around a black hole: learning to fly.** An eight-lesson *flight school* (hands off, brake to go down, round the
+  orbit off, climb, hover, last stable orbit, escape, cross the horizon): a goal checked on the flight, what to do, and
+  “why it works”. The ← → arrows no longer thrust “sideways”: they **brake** and **speed up** along the motion, whichever
+  way the orbit goes.
+- **Path ahead**: the coming free fall is drawn as dashes in the top view, with its verdict (orbit between two radii,
+  horizon or surface in so much on-board time, escape). “Heading” and “behind” marks on the picture.
+- **The radial equation of motion, checked live**: effective potential V(r) drawn with the energy level E and the
+  turning points; the course formula (Schwarzschild) or Carter’s (Kerr, with L_z and Q) is evaluated and compared with
+  the (dr/dτ)² of the integrated path.
+- **Milky Way** lensed by the black hole (starless NASA map, shifted as a black body), on top of the stars.
+- Formulas: parentheses stretch around fractions, like LaTeX’s `\left( \right)`.
 
 ## 0.15.0 — 2026-12-09 — Meteor night planner, optical aberrations (127 animations), Fourier optics to tinker with
 

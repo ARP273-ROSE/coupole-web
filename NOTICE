@@ -446,6 +446,10 @@ Page « Autour d'un trou noir » : nuanceur de tracé de rayons, scènes, table 
 (public/trou-noir/vol.wasm, cœur de calcul compilé en WebAssembly) repris
 d'Ergosphère (même auteur, licence MIT, https://github.com/ARP273-ROSE/Ergosphere) ; étoiles du Bright Star
 Catalogue, 5e édition (D. Hoffleit et W. H. Warren, 1991, domaine public).
+Voie lactée diffuse (public/trou-noir/voie_lactee.webp) : NASA/Goddard Space Flight Center Scientific Visualization
+Studio, Deep Star Maps 2020 (https://svs.gsfc.nasa.gov/4851, domaine public), carte sans étoiles mise en cube, lissée et
+réduite par Ergosphère. Potentiel effectif de Kerr et constante de Carter : B. Carter, Phys. Rev. 174, 1559 (1968) ;
+orbites circulaires : J. M. Bardeen, W. H. Press, S. A. Teukolsky, ApJ 178, 347 (1972).
 
 Les miroirs du JWST / JWST's Mirrors (src/calc/pupille.ts, src/calc/jwst_optique.ts, src/anim/animations/jwst.ts)
 ---------------------------------------------------------------------------------------------------------------

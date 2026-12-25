@@ -12,7 +12,10 @@ import * as P from '../relativite/vol';
 import { h, icone } from './dom';
 import type { Page } from './page_apropos';
 import { panneauEquations } from './panneau_equations';
-import { dessinerDessus } from './vue_dessus';
+import { dessinerDessus, dessinerPotentiel } from './vue_dessus';
+import { formule } from './panneau_equations';
+import * as E from '../relativite/ecole_vol';
+import { vitesseRadiale2 } from '../relativite/potentiel';
 
 ajouterBilingue(UI_TROU_NOIR);      // les textes de la page arrivent avec elle, pas sur l'accueil
 
@@ -32,6 +35,8 @@ interface Rendu {
   dessiner(camera: number[], scene: V.Scene, r: V.Reglages, largeur: number, hauteur: number): void;
   /** Vrai quand la carte graphique a fini l'image précédente : on n'en empile pas d'autres derrière. */
   pret(): boolean;
+  /** Pose la carte diffuse de la Voie lactée (six faces de cube côte à côte) : le ciel n'est plus fait que d'étoiles. */
+  ciel(image: TexImageSource, face: number, marge: number): void;
   liberer(): void;
 }
 
@@ -78,9 +83,10 @@ function creerRendu(canevas: HTMLCanvasElement, d: V.Donnees, etoiles: Float32Ar
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-  // unité 0 : table des corps noirs (2 lignes ; la seconde ne sert qu'à la photographie du ciel, absente ici)
+  // unité 0 : table des corps noirs (2 lignes ; la seconde donne la température d'un point de la carte du ciel)
   const table = new Float32Array(V.TABLE_N * 2 * 4);
   table.set(d.table_couleur);
+  d.table_inverse.forEach((v, i) => (table[4 * (V.TABLE_N + i)] = v));      // seconde ligne : température d'après la couleur
   const textures = [texture(gl, 0, gl.RGBA32F, gl.RGBA, V.TABLE_N, 2, table),
     texture(gl, 1, gl.RGBA32F, gl.RGBA, 6 * V.CASES_ETOILES, V.CASES_ETOILES, V.textureEtoiles(etoiles))];
   const profils = new Map<V.Scene, WebGLTexture>();
@@ -90,7 +96,14 @@ function creerRendu(canevas: HTMLCanvasElement, d: V.Donnees, etoiles: Float32Ar
 
   const u = (nom: string): WebGLUniformLocation | null => gl.getUniformLocation(prog, nom);
   // réglages fixes ; les textures inutilisées ici (photographie du ciel, poussières, radio) restent sur l'unité 0
-  for (const nom of ['table', 'ciel', 'poussiere', 'table_diffus']) gl.uniform1i(u(nom), 0);
+  // Poussières et rayonnement radio de la Galaxie (visibles seulement aux vitesses extrêmes d'un voyage) : absents ici.
+  // Leur table est neutre (luminance 10⁻⁴⁰, couleur nulle) : la lire ne change rien à l'image.
+  const neutre = new Float32Array(V.TABLE_N * 2 * 4);
+  for (let i = 3; i < neutre.length; i += 4) neutre[i] = -40;
+  textures.push(texture(gl, 4, gl.RGBA32F, gl.RGBA, V.TABLE_N, 2, neutre));
+  gl.uniform1i(u('table'), 0);
+  gl.uniform1i(u('ciel'), 0);      // remplacée par ciel() quand la carte de la Voie lactée est arrivée
+  for (const nom of ['poussiere', 'table_diffus']) gl.uniform1i(u(nom), 4);
   gl.uniform1i(u('etoiles'), 1);
   gl.uniform1i(u('disque_profil'), 2);
   gl.uniform1i(u('table_n'), V.TABLE_N);
@@ -113,6 +126,19 @@ function creerRendu(canevas: HTMLCanvasElement, d: V.Donnees, etoiles: Float32Ar
   let barriere: WebGLSync | null = null;
 
   return {
+    ciel(image, face, marge) {
+      const t = gl.createTexture()!;
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.LINEAR);
+      for (const q of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, q, gl.CLAMP_TO_EDGE);
+      textures.push(t);
+      gl.uniform1i(u('ciel'), 3);
+      gl.uniform1f(u('ciel_face'), face);
+      gl.uniform1f(u('ciel_marge'), marge);
+      gl.uniform1i(u('ciel_diffus'), 1);
+    },
     pret() {
       if (!barriere) return true;
       if (gl.getSyncParameter(barriere, gl.SYNC_STATUS) !== gl.SIGNALED && !gl.isContextLost()) return false;
@@ -165,7 +191,8 @@ export function pageTrouNoir(): Page {
   const bPiloter = h('button', { type: 'button', class: 'bouton tn-piloter' }, tr('tn_piloter'));
   // Manche : quatre boutons à tenir enfoncés (souris, doigt ou clavier), équivalents des flèches du clavier.
   const boutonManche = (touche: string, signe: string, cle: string): HTMLButtonElement =>
-    h('button', { type: 'button', class: 'bouton tn-manche-' + cle, 'data-touche': touche, 'aria-label': tr('tn_pilote_' + cle), title: tr('tn_pilote_' + cle) }, signe);
+    h('button', { type: 'button', class: 'bouton tn-manche-' + cle, 'data-touche': touche, 'aria-label': tr('tn_pilote_' + cle), title: tr('tn_pilote_' + cle) },
+      h('span', { class: 'tn-manche-signe', 'aria-hidden': 'true' }, signe), h('span', { class: 'tn-manche-mot', 'aria-hidden': 'true' }, tr('tn_pilote_mot_' + cle)));
   const manche = h('div', { class: 'tn-manche', role: 'group', 'aria-label': tr('tn_pilote_manche') },
     boutonManche('ArrowUp', '↑', 'vers'), boutonManche('ArrowLeft', '←', 'gauche'), boutonManche('ArrowRight', '→', 'droite'), boutonManche('ArrowDown', '↓', 'oppose'));
   const bPousseeMoins = h('button', { type: 'button', class: 'bouton' }, tr('tn_pilote_poussee_moins'));
@@ -181,18 +208,42 @@ export function pageTrouNoir(): Page {
   const propulsion = h('p', { class: 'tn-pilote-ligne tn-propulsion' });
   const avis = h('p', { class: 'tn-pilote-avis', role: 'status' });
   const dessus = h('canvas', { class: 'tn-dessus', role: 'img', width: '320', height: '320' });
+  const colline = h('canvas', { class: 'tn-colline', role: 'img', width: '320', height: '200' });
+  const verdict = h('p', { class: 'tn-pilote-ligne tn-verdict', role: 'status' });
+  // L'équation du mouvement radial, avec ses valeurs du moment : le calcul du cœur la vérifie en direct.
+  const eqRadiale = h('div', { class: 'tn-eq-radiale' });
+  const eqValeurs = h('p', { class: 'tn-pilote-ligne tn-eq-valeurs' });
+  const eqBloc = h('details', { class: 'tn-eq-bloc', open: true }, h('summary', { text: tr('tn_colline_resume') }), eqRadiale, eqValeurs, h('p', { class: 'tn-eq-aide', text: tr('tn_colline_aide') }));
+  // École de pilotage : une leçon à la fois, un but vérifié sur le vol.
+  const bEcole = h('button', { type: 'button', class: 'bouton tn-ecole-bascule', 'aria-pressed': 'false' }, tr('tn_ecole'));
+  const leconTitre = h('h2', { class: 'tn-ecole-titre' });
+  const leconBut = h('p', { class: 'tn-ecole-but' });
+  const leconGeste = h('p', { class: 'tn-ecole-geste' });
+  const leconPourquoi = h('p', { class: 'tn-ecole-pourquoi' });
+  const leconJauge = h('progress', { class: 'tn-ecole-jauge', max: '1', value: '0' });
+  const leconBravo = h('p', { class: 'tn-ecole-bravo', role: 'status' });
+  const bLeconPrec = h('button', { type: 'button', class: 'bouton' }, tr('tn_ecole_precedente'));
+  const bLeconSuiv = h('button', { type: 'button', class: 'bouton principal tn-ecole-suivante' }, tr('tn_ecole_suivante'));
+  const ecole = h('section', { class: 'tn-ecole', hidden: true, 'aria-label': tr('tn_ecole') },
+    leconTitre, leconBut, leconGeste, h('details', { class: 'tn-ecole-savoir' }, h('summary', { text: tr('tn_ecole_pourquoi') }), leconPourquoi),
+    leconJauge, leconBravo, h('div', { class: 'tn-ecole-boutons' }, bLeconPrec, bLeconSuiv));
   const poste = h('div', { class: 'tn-pilote', hidden: true },
-    h('div', { class: 'tn-pilote-texte' }, etatPilote, horloges, trajet, propulsion, avis,
+    h('div', { class: 'tn-pilote-texte' }, ecole, etatPilote, verdict, horloges, trajet, propulsion, avis,
       h('div', { class: 'tn-pilote-commandes' }, manche,
-        h('div', { class: 'tn-pilote-reglages' }, bOrbite, bSurPlace, bPousseeMoins, bPousseePlus, bTempsMoins, bTempsPlus, bRecommencer))),
-    dessus);
+        h('div', { class: 'tn-pilote-reglages' }, bOrbite, bSurPlace, bPousseeMoins, bPousseePlus, bTempsMoins, bTempsPlus, bRecommencer, bEcole)),
+      eqBloc),
+    h('div', { class: 'tn-pilote-schemas' }, dessus, colline));
+  // Repères posés sur l'image : où va le vaisseau (sens du mouvement) et d'où il vient.
+  const repAvant = h('span', { class: 'tn-repere tn-repere-avant', hidden: true, title: tr('tn_repere_avant') }, h('span', { class: 'tn-repere-nom' }, tr('tn_repere_avant_court')));
+  const repArriere = h('span', { class: 'tn-repere tn-repere-arriere', hidden: true, title: tr('tn_repere_arriere') }, h('span', { class: 'tn-repere-nom' }, tr('tn_repere_arriere_court')));
+  const cadre = h('div', { class: 'tn-cadre' }, canevas, repAvant, repArriere);
   const equations = panneauEquations();
   const tiroir = h('details', { class: 'tn-equations' }, h('summary', { text: tr('tn_eq_ouvrir') }), h('p', { class: 'eq-intro', text: tr('tn_eq_intro') }), equations.el);
   const etat = h('p', { class: 'chargement', role: 'status', text: tr('web_chargement') });
   const el = h('div', { class: 'page page-trou-noir' },
     h('nav', { class: 'fil', 'aria-label': tr('web_retour') }, h('a', { href: '#/' }, icone('retour'), tr('web_nav_modules'))),
     h('h1', { text: tr('tn_titre') }), h('p', { class: 'chapo', text: tr('tn_intro') }),
-    etat, canevas, poste, h('p', { class: 'tn-source', text: tr('tn_geste') }), legende,
+    etat, cadre, poste, h('p', { class: 'tn-source', text: tr('tn_geste') }), legende,
     h('div', { class: 'tn-commandes' }, bPrec, bPause, bSuiv, bPiloter, compteur),
     tiroir,
     h('p', { class: 'tn-source', text: tr('tn_source') }));
@@ -223,6 +274,14 @@ export function pageTrouNoir(): Page {
   let rapidite0 = 0;                 // rapidité au départ (le compteur de propulsion part de zéro)
   let avisJusqua = 0;                // instant (ms) où l'avis s'efface
   const trace = new P.Trace();
+  let prevision: P.Prevision | null = null;
+  let majPrevision = 0;
+  let enEcole = false;               // école de pilotage : leçon en cours, but vérifié
+  let lecon = 0;
+  let leconReussie = false;
+  let angleLecon = 0;                // angle parcouru autour de l'astre depuis le début de la leçon
+  let immobileLecon = 0;             // secondes passées immobile depuis le début de la leçon
+  let dernierePosition: number[] | null = null;
   let rythmeBase = 1;                // temps de bord par seconde réelle (GM/c³ par s), hors ralenti près de l'horizon
   let rythmeDepart = 1;
   let sortVol: P.Sort = P.EN_VOL;
@@ -274,7 +333,7 @@ export function pageTrouNoir(): Page {
     const scene = depart.scene;
     const m = manche_();
     const t = P.tendance(e.vitesseRadiale);
-    const moteur = sortVol !== P.EN_VOL || pause ? 'coupe' : tenue ? 'tenue' : m.versAstre === 0 && m.cote === 0 ? 'coupe' : m.versAstre > 0 ? 'vers' : m.versAstre < 0 ? 'oppose' : 'cote';
+    const moteur = sortVol !== P.EN_VOL || pause ? 'coupe' : tenue ? 'tenue' : m.versAstre === 0 && m.cote === 0 ? 'coupe' : m.versAstre > 0 ? 'vers' : m.versAstre < 0 ? 'oppose' : m.cote > 0 ? 'accelere' : 'freine';
     const sousHorizon = scene.surface === 0 && e.r < e.horizon;
     etatPilote.textContent = (tenue && sortVol === P.EN_VOL ? tr('tn_pilote_immobile') : tr('tn_pilote_' + (t < 0 ? 'approche' : t > 0 ? 'eloigne' : 'stable')))
       + ' · ' + tr('tn_pilote_moteur_' + moteur) + (sousHorizon ? ' · ' + tr('tn_pilote_sous_horizon') : '');
@@ -296,9 +355,56 @@ export function pageTrouNoir(): Page {
       avisJusqua = 0;
     }
     bSurPlace.setAttribute('aria-pressed', String(tenue));
+    // ce qui arrive moteurs coupés
+    const pr = sortVol === P.EN_VOL ? prevision : null;
+    const duree = pr ? dureeLisible(pr.duree * scene.temps_s) : '';
+    verdict.textContent = !pr || pr.issue === 4 ? ''
+      : pr.issue === P.ORBITE ? (E.ovale(pr) < 0.02 ? tr('tn_verdict_cercle', { r: nombre(0.5 * (pr.rMin + pr.rMax), 1) }) : tr('tn_verdict_orbite', { bas: nombre(pr.rMin, 1), haut: nombre(pr.rMax, 1) }))
+        : pr.issue === P.FUITE ? tr('tn_verdict_fuite') : tr(pr.issue === P.CHUTE_SURFACE ? 'tn_verdict_surface' : 'tn_verdict_horizon', { duree });
+    verdict.dataset.issue = pr ? String(pr.issue) : '';
+    // l'équation radiale, vérifiée en direct : (dr/dτ)² calculé par la formule, et mesuré sur la trajectoire
+    const cst = { a: scene.rotation, energie: e.energie, momentZ: e.momentZ, carter: e.carter };
+    const cosTheta = e.position[2]! / Math.max(e.r, 1e-9);
+    const attendu = vitesseRadiale2(e.r, cosTheta, cst);
+    const sci = (v: number): string => (Math.abs(v) < 5e-7 ? '0' : Math.abs(v) < 1e-3 ? v.toExponential(2).replace('e-', '·10^−').replace('.', langue() === 'fr' ? ',' : '.') : nombre(v, 5));
+    eqValeurs.textContent = tr(scene.rotation === 0 ? 'tn_colline_valeurs' : 'tn_colline_valeurs_kerr', {
+      e: nombre(e.energie, 5), l: nombre(Math.sqrt(Math.max(e.momentZ ** 2 + e.carter, 0)), 4), lz: nombre(e.momentZ, 4), q: nombre(e.carter, 3),
+      formule: sci(attendu), mesure: sci(e.vitesseRadiale ** 2),
+    });
+    colline.setAttribute('aria-label', tr('tn_colline_titre') + ' : ' + verdict.textContent);
+    if (enEcole) afficherLecon();
     dessus.setAttribute('aria-label', tr('tn_dessus_titre') + ' : ' + trajet.textContent);
   };
-  /** Dessine la vue de dessus à la taille affichée (pixels de l'écran). */
+  const situation = (): E.Situation | null => (vol ? { etat: vol.etat(), prevision, angle: angleLecon, immobile: immobileLecon } : null);
+  const afficherLecon = (): void => {
+    const l = E.LECONS[lecon]!;
+    const s = situation();
+    const a = s && sortVol === P.EN_VOL || (s && l.cle === 'plonger') ? l.avancement(s) : 0;
+    if (a >= 1 && !leconReussie) {
+      leconReussie = true;
+      leconBravo.textContent = tr('tn_ecole_' + l.cle + '_bravo');
+    }
+    leconJauge.value = leconReussie ? 1 : a;
+    leconJauge.setAttribute('aria-label', tr('tn_ecole_avancement'));
+    ecole.classList.toggle('reussie', leconReussie);
+    bLeconSuiv.disabled = lecon >= E.LECONS.length - 1;
+    bLeconSuiv.classList.toggle('principal', leconReussie);
+    bLeconPrec.disabled = lecon === 0;
+  };
+  const poserLecon = (n: number): void => {
+    lecon = Math.min(Math.max(n, 0), E.LECONS.length - 1);
+    leconReussie = false;
+    angleLecon = 0;
+    immobileLecon = 0;
+    const cle = E.LECONS[lecon]!.cle;
+    leconTitre.textContent = tr('tn_ecole_lecon', { n: lecon + 1, total: E.LECONS.length }) + ' — ' + tr('tn_ecole_' + cle + '_titre');
+    leconBut.textContent = tr('tn_ecole_' + cle + '_but');
+    leconGeste.textContent = tr('tn_ecole_' + cle + '_geste');
+    leconPourquoi.textContent = tr('tn_ecole_' + cle + '_pourquoi');
+    leconBravo.textContent = '';
+    afficherLecon();
+  };
+  /** Dessine la vue de dessus et le potentiel effectif à la taille affichée (pixels de l'écran). */
   const dessinerTrajet = (ici: readonly number[]): void => {
     if (!depart) return;
     const rapport = Math.min(window.devicePixelRatio || 1, 2);
@@ -309,7 +415,36 @@ export function pageTrouNoir(): Page {
     }
     const ctx = dessus.getContext('2d');
     if (!ctx) return;
-    dessinerDessus(ctx, cote, cote, { scene: depart.scene, trace: trace.points, ici: [ici[0]!, ici[1]!], portee: trace.portee(), police: getComputedStyle(dessus).fontFamily });
+    const police = getComputedStyle(dessus).fontFamily;
+    const pr = sortVol === P.EN_VOL ? prevision : null;
+    dessinerDessus(ctx, cote, cote, {
+      scene: depart.scene, trace: trace.points, ici: [ici[0]!, ici[1]!], portee: trace.portee(), police,
+      ...(pr ? { prevue: pr.points, chute: pr.issue === P.CHUTE_HORIZON || pr.issue === P.CHUTE_SURFACE } : {}),
+    });
+    const [lc, hc] = [Math.max(Math.round(colline.clientWidth * rapport), 160), Math.max(Math.round(colline.clientHeight * rapport), 100)];
+    if (colline.width !== lc || colline.height !== hc) {
+      colline.width = lc;
+      colline.height = hc;
+    }
+    const ctx2 = colline.getContext('2d');
+    if (!ctx2 || !vol) return;
+    const e = vol.etat();
+    dessinerPotentiel(ctx2, lc, hc, { constantes: { a: depart.scene.rotation, energie: e.energie, momentZ: e.momentZ, carter: e.carter }, r: e.r, surface: depart.scene.surface, police });
+  };
+  /** Place un repère sur l'image, pour une direction (droite, haut, avant) du repère de bord ; caché hors champ. */
+  const placerRepere = (el: HTMLElement, d: readonly number[], signe: number): void => {
+    const [cl, sl, ct, st] = [Math.cos(lacet), Math.sin(lacet), Math.cos(tangage), Math.sin(tangage)];
+    const [x, y, z] = [signe * d[0]!, signe * d[1]!, signe * d[2]!];
+    const a1 = z * cl + x * sl;
+    const [dx, dy, dz] = [x * cl - z * sl, y * ct - a1 * st, a1 * ct + y * st];
+    const aspect = canevas.clientWidth / Math.max(canevas.clientHeight, 1);
+    const [px, py] = [dx / (dz * V.TAN_DEMI_CHAMP * aspect), dy / (dz * V.TAN_DEMI_CHAMP)];
+    const visible = dz > 0.05 && Math.abs(px) < 0.97 && Math.abs(py) < 0.94;
+    el.hidden = !visible;
+    if (visible) {
+      el.style.left = (50 + 50 * px).toFixed(2) + '%';
+      el.style.top = (50 - 50 * py).toFixed(2) + '%';
+    }
   };
   const lancerVol = (): boolean => {
     if (!vol || !depart || !vol.demarrer(depart.scene, depart.image)) return false;
@@ -322,6 +457,11 @@ export function pageTrouNoir(): Page {
     rapidite0 = e.rapidite;
     trace.vider();
     trace.ajouter(e.position[0]!, e.position[1]!, e.r);
+    prevision = vol.prevoir();
+    majPrevision = 0;
+    dernierePosition = null;
+    eqRadiale.replaceChildren(formule(tr(depart.scene.rotation === 0 ? 'tn_colline_eq' : 'tn_colline_eq_kerr')));
+    if (enEcole) poserLecon(lecon);
     avis.textContent = '';
     avisJusqua = 0;
     touches.clear();
@@ -330,6 +470,10 @@ export function pageTrouNoir(): Page {
   const quitterPilote = (): void => {
     if (!pilote) return;
     pilote = false;
+    enEcole = false;
+    ecole.hidden = true;
+    bEcole.setAttribute('aria-pressed', 'false');
+    repAvant.hidden = repArriere.hidden = true;
     touches.clear();
     vol?.arreter();
   };
@@ -364,6 +508,39 @@ export function pageTrouNoir(): Page {
         indisponible(erreur);
       }
     })();
+  });
+  // École : toujours autour de Sagittarius A* (sans rotation), départ en orbite circulaire à r = 30.
+  const departEcole = (): void => {
+    if (!donnees) return;
+    const scene = donnees.scenes[0]!;
+    depart = { scene, image: V.cameraFilm(scene, 0) };
+    etape = 0;
+  };
+  bEcole.addEventListener('click', () => {
+    if (!pilote || !donnees) return;
+    enEcole = !enEcole;
+    ecole.hidden = !enEcole;
+    bEcole.setAttribute('aria-pressed', String(enEcole));
+    if (enEcole) {
+      departEcole();
+      lecon = 0;
+      if (lancerVol()) {
+        afficher();
+        afficherPilote();
+        ecole.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  });
+  bLeconSuiv.addEventListener('click', () => {
+    poserLecon(lecon + 1);
+    // les leçons 5 et suivantes se reprennent de l'orbite de départ si le vaisseau est perdu
+    if (sortVol !== P.EN_VOL && lancerVol()) afficher();
+    afficherPilote();
+  });
+  bLeconPrec.addEventListener('click', () => {
+    poserLecon(lecon - 1);
+    if (lancerVol()) afficher();
+    afficherPilote();
   });
   bRecommencer.addEventListener('click', () => {
     if (pilote && lancerVol()) {
@@ -525,6 +702,7 @@ export function pageTrouNoir(): Page {
               signaler('tn_pilote_sur_place_impossible');
             } else sortVol = reponse;
           } else sortVol = vol.avancer(duree, (pousseeG * P.G0) / scene.acceleration_ms2, m);
+          if (tenue) immobileLecon += dt;
           if (sortVol !== P.EN_VOL) afficher();
         }
         // les invariants de courbure ne sont calculés qu'à l'instant où le panneau des équations les lit
@@ -532,6 +710,19 @@ export function pageTrouNoir(): Page {
         cam = vol.image(lire);
         if (lire) moteurs = vol.moteurs();
         trace.ajouter(cam[0]!, cam[1]!, Math.hypot(cam[0]!, cam[1]!, cam[2]!));
+        const ici = [cam[0]!, cam[1]!, cam[2]!];
+        if (dernierePosition) angleLecon += E.angleEntre(dernierePosition, ici);
+        dernierePosition = ici;
+        // trajectoire prévue moteurs coupés : recalculée deux à trois fois par seconde
+        if (t - majPrevision > 400) {
+          majPrevision = t;
+          prevision = sortVol === P.EN_VOL ? vol.prevoir() : null;
+        }
+        const sens = sortVol === P.EN_VOL ? vol.etat().sens : [0, 0, 0];
+        if (Math.hypot(sens[0]!, sens[1]!, sens[2]!) > 0.5) {
+          placerRepere(repAvant, sens, 1);
+          placerRepere(repArriere, sens, -1);
+        } else repAvant.hidden = repArriere.hidden = true;
       } catch (erreur) {
         indisponible(erreur);
         afficher();
@@ -564,6 +755,13 @@ export function pageTrouNoir(): Page {
       donnees = json.default as unknown as V.Donnees;
       V.rattacherFilms(donnees, films);
       rendu = creerRendu(canevas, donnees, etoiles);
+      // La Voie lactée diffuse arrive ensuite, sans retarder la première image ; sans elle, le ciel reste étoilé.
+      const carte = new Image();
+      carte.decoding = 'async';
+      carte.onload = (): void => {
+        if (!detruit && carte.naturalWidth === 6 * carte.naturalHeight) rendu?.ciel(carte, carte.naturalHeight - 32, 16);
+      };
+      carte.src = 'trou-noir/voie_lactee.webp';
     } catch (erreur) {
       console.error(erreur);
     }

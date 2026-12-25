@@ -11,9 +11,9 @@ import { VOL_OCTETS, VOL_SHA256 } from './genere/vol';
 import { VALEURS_PAR_IMAGE, type Scene } from './visite';
 
 /** Disposition des valeurs attendue du module (crates/ergosphere-web d'Ergosphère). */
-const DISPOSITION = 2;
-const NOMBRE_VALEURS = 40;
-const EXPORTS = ['arreter', 'avancer', 'demarrer', 'disposition', 'memory', 'nombre_valeurs', 'orbite', 'sur_place', 'valeur'];
+const DISPOSITION = 3;
+const NOMBRE_VALEURS = 45;
+const EXPORTS = ['arreter', 'avancer', 'demarrer', 'disposition', 'memory', 'nombre_valeurs', 'orbite', 'prevoir', 'prevu', 'sur_place', 'valeur'];
 /** Pesanteur terrestre normale (m/s²). */
 export const G0 = 9.80665;
 
@@ -23,10 +23,31 @@ export const EN_VOL = 0;
 /** Réponse de `surPlace` là où nul ne peut rester immobile (sous l'horizon, dans l'ergosphère). */
 export const IMPOSSIBLE = 3;
 
-/** Poussée demandée dans le repère de bord : vers l'astre (+1) ou à l'opposé (−1), vers la droite (+1) ou la gauche. */
+/**
+ * Poussée demandée : vers l'astre (+1) ou à l'opposé (−1) ; dans le sens du mouvement (+1, on accélère) ou contre lui
+ * (−1, on freine).  Vaisseau immobile, « le sens du mouvement » est la droite du vaisseau.
+ */
 export interface Manche {
   versAstre: number;
   cote: number;
+}
+
+/** Ce que devient le vaisseau moteurs coupés : 0 orbite liée, 1 surface, 2 horizon, 3 fuite, 4 indécis. */
+export type Issue = 0 | 1 | 2 | 3 | 4;
+export const ORBITE = 0;
+export const CHUTE_SURFACE = 1;
+export const CHUTE_HORIZON = 2;
+export const FUITE = 3;
+
+/** Trajectoire de chute libre calculée à l'avance par le cœur. */
+export interface Prevision {
+  issue: Issue;
+  rMin: number;
+  rMax: number;
+  /** temps de bord couvert (GM/c³) */
+  duree: number;
+  /** points (x, y) vus de dessus, à plat */
+  points: number[];
 }
 
 export interface EtatVol {
@@ -52,6 +73,14 @@ export interface EtatVol {
   tLoin: number;
   /** temps de bord par seconde lointaine (dτ/dt) ; 0 sous l'horizon */
   taux: number;
+  /** moment cinétique L_z autour de l'axe de rotation (par unité de masse, GM/c) */
+  momentZ: number;
+  /** constante de Carter Q (nulle dans le plan équatorial ; sans rotation, L² = L_z² + Q) */
+  carter: number;
+  /** sens du mouvement dans le repère de bord (droite, haut, avant) ; nul si le vaisseau est immobile */
+  sens: number[];
+  /** vitesse mesurée par un observateur immobile sur place (c) ; NaN là où nul ne peut l'être */
+  vitesse: number;
 }
 
 export interface Vol {
@@ -63,6 +92,8 @@ export interface Vol {
   orbite(): boolean;
   /** Reste immobile pendant `duree` (moteurs réglés pour compenser la gravitation) ; IMPOSSIBLE sous l'horizon ou dans l'ergosphère. */
   surPlace(duree: number): Sort | typeof IMPOSSIBLE;
+  /** Trajectoire moteurs coupés, en au plus `n` points ; null si le vol est terminé. */
+  prevoir(n?: number): Prevision | null;
   /**
    * L'état courant, dans la disposition d'une image de film (25 valeurs).  `courbure` faux : les deux invariants de
    * courbure (coûteux, utiles au seul panneau des équations) ne sont pas calculés et valent NaN.
@@ -81,6 +112,8 @@ interface ExportsVol {
   avancer(duree: number, acceleration: number, dx: number, dy: number, dz: number, assiste: number): number;
   orbite(): number;
   sur_place(duree: number): number;
+  prevoir(n: number): number;
+  prevu(i: number): number;
   valeur(i: number): number;
   disposition(): number;
   nombre_valeurs(): number;
@@ -116,12 +149,25 @@ export async function instancier(octets: ArrayBuffer, empreinte = VOL_SHA256, ta
       const d = Number.isFinite(duree) ? Math.min(Math.max(duree, 0), 1e4) : 0;
       const a = Number.isFinite(acceleration) ? Math.min(Math.max(acceleration, 0), 1e4) : 0;
       const [c, v] = [Math.sign(manche.cote) || 0, Math.sign(manche.versAstre) || 0];
-      return e.avancer(d, c === 0 && v === 0 ? 0 : a, c, 0, v, 1) as Sort;
+      // sens du mouvement dans le repère de bord ; immobile : la droite du vaisseau
+      let s = [e.valeur(40), e.valeur(41), e.valeur(42)];
+      if (!(Math.hypot(s[0]!, s[1]!, s[2]!) > 0.5)) s = [1, 0, 0];
+      return e.avancer(d, c === 0 && v === 0 ? 0 : a, c * s[0]!, c * s[1]!, v + c * s[2]!, 1) as Sort;
     },
     orbite: () => e.orbite() === 1,
     surPlace(duree) {
       const r = e.sur_place(Number.isFinite(duree) ? Math.min(Math.max(duree, 0), 1e4) : 0);
       return (r === 1 || r === 2 || r === IMPOSSIBLE ? r : EN_VOL) as Sort | typeof IMPOSSIBLE;
+    },
+    prevoir(n = 600) {
+      const k = e.prevoir(Number.isFinite(n) ? Math.min(Math.max(Math.round(n), 2), 900) : 600);
+      if (k <= 0) return null;
+      const points = new Array<number>(2 * k);
+      for (let i = 0; i < k; i++) {
+        points[2 * i] = e.prevu(4 + 3 * i);
+        points[2 * i + 1] = e.prevu(5 + 3 * i);
+      }
+      return { issue: e.prevu(0) as Issue, rMin: e.prevu(1), rMax: e.prevu(2), duree: e.prevu(3), points };
     },
     image(courbure = true) {
       const r = new Array<number>(VALEURS_PAR_IMAGE);
@@ -136,7 +182,8 @@ export async function instancier(octets: ArrayBuffer, empreinte = VOL_SHA256, ta
         moteurs: [e.valeur(28), e.valeur(29), e.valeur(30), e.valeur(31)],
         surPlace: e.valeur(32), horizon: e.valeur(37), sort: e.valeur(36) as Sort,
         position: [e.valeur(0), e.valeur(1), e.valeur(2)], energie: -e.valeur(3), rapidite: e.valeur(35),
-        tLoin: e.valeur(38), taux: e.valeur(39),
+        tLoin: e.valeur(38), taux: e.valeur(39), momentZ: e.valeur(43), carter: e.valeur(44),
+        sens: [e.valeur(40), e.valeur(41), e.valeur(42)], vitesse: e.valeur(33),
       };
     },
     arreter: () => e.arreter(),

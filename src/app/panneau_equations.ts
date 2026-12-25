@@ -29,6 +29,17 @@ function groupe(car: string[], i: number): [string, number] {
   return [car.slice(i + 1).join(''), car.length];
 }
 
+/** Indice de la parenthèse ou du crochet qui ferme celui ouvert en `i` ; −1 s'il n'est pas refermé. */
+function fermeture(car: string[], i: number): number {
+  const [ouvre, ferme] = car[i] === '(' ? ['(', ')'] : ['[', ']'];
+  let niveau = 0;
+  for (let k = i; k < car.length; k++) {
+    if (car[k] === ouvre) niveau++;
+    else if (car[k] === ferme && --niveau === 0) return k;
+  }
+  return -1;
+}
+
 /** Les atomes MathML d'une formule : lettres en italique, indices et exposants superposés, fractions empilées. */
 function atomes(texte: string): Element[] {
   const car = [...texte];
@@ -70,6 +81,21 @@ function atomes(texte: string): Element[] {
       if (/[Α-Ω]/u.test(c)) lettre.setAttribute('mathvariant', 'normal');     // capitales grecques droites, comme en LaTeX
       out.push(lettre);
       i++;
+    } else if ((c === '(' || c === '[') && fermeture(car, i) > 0) {
+      // Parenthèses appariées : un groupe, comme \left( … \right) en LaTeX.  Autour d'une fraction elles s'étirent à
+      // sa hauteur (et l'exposant qui suit se pose en haut du groupe) ; autour d'une ligne simple elles gardent leur taille.
+      const j = fermeture(car, i);
+      const dedans = car.slice(i + 1, j).join('');
+      const haut = dedans.includes('\\frac');
+      const borne = (signe: string): Element => {
+        const op = m('mo', signe);
+        op.setAttribute('fence', 'true');
+        op.setAttribute('stretchy', haut ? 'true' : 'false');
+        if (haut) op.setAttribute('symmetric', 'true');
+        return op;
+      };
+      out.push(m('mrow', borne(c), ...atomes(dedans), borne(car[j]!)));
+      i = j + 1;
     } else {
       const op = m('mo', c);
       if ('()|'.includes(c)) {

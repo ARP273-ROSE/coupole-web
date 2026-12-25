@@ -21,7 +21,7 @@ describe('vol piloté : le module', () => {
     expect(createHash('sha256').update(fichier).digest('hex')).toBe(VOL_SHA256);
     const module = new WebAssembly.Module(octets());
     expect(WebAssembly.Module.imports(module)).toEqual([]);
-    expect(WebAssembly.Module.exports(module).map((e) => e.name).sort()).toEqual(['arreter', 'avancer', 'demarrer', 'disposition', 'memory', 'nombre_valeurs', 'orbite', 'sur_place', 'valeur']);
+    expect(WebAssembly.Module.exports(module).map((e) => e.name).sort()).toEqual(['arreter', 'avancer', 'demarrer', 'disposition', 'memory', 'nombre_valeurs', 'orbite', 'prevoir', 'prevu', 'sur_place', 'valeur']);
   });
 
   it('un module altéré, tronqué ou d’une autre empreinte est refusé avant toute exécution', async () => {

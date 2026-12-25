@@ -38,6 +38,8 @@ export interface Scene {
 
 export interface Donnees {
   table_couleur: number[];
+  /** indice de couleur (R − B)/(R + B), de −0,3 à 1 → log₁₀ de la température du corps noir de cette couleur */
+  table_inverse: number[];
   log_cd_table: number;
   scenes: Scene[];
 }

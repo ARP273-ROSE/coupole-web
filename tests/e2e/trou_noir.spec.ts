@@ -168,3 +168,62 @@ test('Autour d’un trou noir : prendre les commandes (cœur d’Ergosphère en 
   await expect(page.locator('.tn-compteur')).toBeVisible();
   expect(erreurs).toEqual([]);
 });
+
+test('Autour d’un trou noir : école de pilotage, trajectoire prévue, potentiel effectif', async ({ page }, info) => {
+  test.setTimeout(180_000);
+  const erreurs: string[] = [];
+  page.on('pageerror', (e) => erreurs.push(String(e)));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/Refused to apply a stylesheet/i.test(m.text())) erreurs.push(m.text());
+  });
+  await page.goto('./#/trou-noir');
+  const pret = page.locator('canvas.tn-vue[data-pret]');
+  const repli = page.locator('.tn-sans-webgl');
+  await expect(pret.or(repli)).toBeVisible({ timeout: 90_000 });
+  test.skip((await repli.count()) > 0, 'pas de WebGL 2');
+  await page.locator('.tn-piloter').click();
+  await expect(page.locator('.tn-pilote')).toBeVisible({ timeout: 30_000 });
+  // verdict moteurs coupés, équation radiale vérifiée (formule = mesure), potentiel dessiné
+  const verdict = page.locator('.tn-verdict');
+  await expect(verdict).toHaveText(/orbite circulaire à r = 30|circular orbit at r = 30/, { timeout: 20_000 });
+  await expect(page.locator('.tn-eq-radiale math')).toBeVisible();
+  await expect(page.locator('.tn-eq-valeurs')).toHaveText(/E = 0[.,]98\d+/);
+  expect((await page.locator('canvas.tn-colline').screenshot()).length).toBeGreaterThan(2000);
+  // école : leçon 1, puis leçon 2 (freiner : la prévision devient un ovale qui plonge)
+  await page.locator('.tn-ecole-bascule').click();
+  const ecole = page.locator('.tn-ecole');
+  await expect(ecole).toBeVisible();
+  await expect(ecole.locator('.tn-ecole-titre')).toHaveText(/^(Leçon 1 sur 8|Lesson 1 of 8)/);
+  await page.locator('.tn-ecole-suivante').click();
+  await expect(ecole.locator('.tn-ecole-titre')).toHaveText(/^(Leçon 2 sur 8|Lesson 2 of 8)/);
+  const jauge = ecole.locator('progress');
+  expect(Number(await jauge.getAttribute('value') ?? (await jauge.evaluate((p: HTMLProgressElement) => p.value)))).toBeLessThan(0.2);
+  const frein = page.locator('.tn-manche-gauche');
+  await expect(frein).toHaveAccessibleName(/Freiner|Brake/);
+  // freiner par à-coups jusqu'à ce que la leçon soit réussie (la poussée ×10 abrège l'essai)
+  await page.getByRole('button', { name: /^(Poussée × 10|Thrust × 10)$/ }).click();
+  const bureau = info.project.name.endsWith('bureau');
+  await expect(async () => {
+    if (bureau) {
+      await page.keyboard.down('ArrowLeft');
+      await page.waitForTimeout(700);
+      await page.keyboard.up('ArrowLeft');
+    } else {
+      await frein.dispatchEvent('pointerdown', { pointerId: 1, isPrimary: true });
+      await page.waitForTimeout(700);
+      await frein.dispatchEvent('pointerup', { pointerId: 1, isPrimary: true });
+    }
+    await page.waitForTimeout(600);
+    expect(await ecole.evaluate((el) => el.classList.contains('reussie'))).toBe(true);
+  }).toPass({ timeout: 90_000 });
+  await expect(ecole.locator('.tn-ecole-bravo')).toHaveText(/r = 20/);
+  await expect(verdict).toHaveText(/entre r = |between r = /);
+  await page.screenshot({ path: `test-results/captures/trou-noir-ecole-${info.project.name}.png`, fullPage: true });
+  // quitter l'école puis le pilotage : la visite reprend, plus de repère sur l'image
+  await page.locator('.tn-ecole-bascule').click();
+  await expect(ecole).toBeHidden();
+  await page.locator('.tn-piloter').click();
+  await expect(page.locator('.tn-pilote')).toBeHidden();
+  await expect(page.locator('.tn-repere-avant')).toBeHidden();
+  expect(erreurs).toEqual([]);
+});

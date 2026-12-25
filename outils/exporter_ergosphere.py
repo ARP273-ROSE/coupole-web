@@ -70,6 +70,7 @@ def principal() -> None:
     scenes = json.loads(subprocess.run([str(outil), 'visite'], capture_output=True, check=True, timeout=120).stdout)
     # flottants simple précision : sept chiffres suffisent (textures et uniformes sont sur 32 bits)
     scenes['table_couleur'] = [float(f'{v:.7g}') for v in scenes['table_couleur']]
+    scenes['table_inverse'] = [float(f'{v:.6g}') for v in scenes['table_inverse']]
     films = array.array('f')
     for scene in scenes['scenes']:
         scene['disque_profil'] = [float(f'{v:.7g}') for v in scene['disque_profil']]
